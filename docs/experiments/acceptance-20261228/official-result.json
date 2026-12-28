@@ -1,0 +1,90 @@
+{
+  "freeze": {
+    "utc": "2026-12-27T18:44:57.015100+00:00",
+    "git_head": "a1454cd4b6e146885b9543bfe18f4dfd52dead08",
+    "candidate": {
+      "candidate_id": "ma13_cov3_sf0",
+      "method": "ma13",
+      "coverage_weeks": 3.0,
+      "safety_factor": 0.0
+    },
+    "benchmark_target": 4334.0,
+    "tolerance": 0.1,
+    "protocol": "official play once per fixed policy; score weeks 3-8; candidate observes only organizer round history through week k-1; compare frozen project advance using same order and realized demand, 9 fields per combo/week; no tuning, no historical holdout, no models; raw traces not published",
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "sha256": {
+      "evaluator.py": "f0d2aee19776258413452ea11f2cc044f939c9b643eb8a4b9f68a58db8041ecf",
+      "frozen.tar": "78c5feda2070d5dd79e96a2b03c2b51959e9dd59aa6e39a608e9c9ad53fdaa31",
+      "vn2_benchmark.py": "0a1d98748b4f948bceb232edf0b620306f77e88a85be4e5b59c83d0da175658c",
+      "vn2_play.py": "949c976cca141516f9f0909e54f1066285596d7352670ec5eecb49bb9692152c",
+      "vn2_simulate.py": "a3af155dec2e95ed4e75050302307789c684d2664a5e9ca885d88f01e1d45ed8"
+    },
+    "archive_sha256": "582fb9a3849ae3a9250c2108a65562ef9d45abd653cc3e79d28f8b8f9cfdba81"
+  },
+  "source_match": {
+    "vn2_play.py": true,
+    "vn2_simulate.py": true,
+    "vn2_benchmark.py": true
+  },
+  "benchmark_target_met": true,
+  "results": {
+    "benchmark": {
+      "cost_eur": 4334.0,
+      "holding_eur": 3256.0,
+      "lost_eur": 1078.0,
+      "lost_units": 1078,
+      "fulfilled_units": 9438,
+      "fill_rate": 0.897489539748954,
+      "parity": {
+        "checked_fields": 43128,
+        "mismatch_fields": 0,
+        "project_cost": {
+          "holding": "3256",
+          "lost": "1078",
+          "total": "4334",
+          "scored_weeks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fill_rate": "0.8974895397489539748953974895",
+          "lost_units": 1078,
+          "ending_units": 2962
+        }
+      }
+    },
+    "candidate": {
+      "cost_eur": 5271.6,
+      "holding_eur": 4533.6,
+      "lost_eur": 738.0,
+      "lost_units": 738,
+      "fulfilled_units": 9778,
+      "fill_rate": 0.9298212248003043,
+      "parity": {
+        "checked_fields": 43128,
+        "mismatch_fields": 0,
+        "project_cost": {
+          "holding": "4533.6",
+          "lost": "738",
+          "total": "5271.6",
+          "scored_weeks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fill_rate": "0.9298212248003042982122480030",
+          "lost_units": 738,
+          "ending_units": 4619
+        }
+      }
+    }
+  }
+}

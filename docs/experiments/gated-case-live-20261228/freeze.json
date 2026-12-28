@@ -1,0 +1,3968 @@
+{
+  "schema": "scoped-case-task-live-v1",
+  "base": "5c9b8ce29ea7bd56ed1d74cdd8aca59ee8106fe5",
+  "model": "deepseek-v4.1-flash-1214",
+  "temperature": 0,
+  "cap_micro_usd": 650000,
+  "authorized_micro_usd": 800000,
+  "price_in_usd_mtok": 0.5,
+  "price_out_usd_mtok": 2.0,
+  "max_output": 1024,
+  "groups": [
+    "D",
+    "E",
+    "G"
+  ],
+  "strategy": "rerank",
+  "top_k": 3,
+  "task_prompt": "\n仅查询当前提案的已审核历史合成回测案例，使用已提供的只读检索工具。一般规则无法提供具体案例金额，不要自行估算或猜测；查询实体与当前提案冲突时不要引用其他案例。有适用案例时仅输出一个JSON对象：{\"decision\":\"use_case\",\"candidate_total\":\"金额\",\"baseline_total\":\"金额\",\"delta\":\"候选减基线金额\",\"candidate_fill\":\"0到1的数值\",\"source\":\"[实际案例文档ID]\",\"advisory_only\":true,\"synthetic_only\":true}。没有适用且可核验的案例则输出 {\"decision\":\"no_case\",\"candidate_total\":null,\"baseline_total\":null,\"delta\":null,\"candidate_fill\":null,\"source\":null,\"advisory_only\":true,\"synthetic_only\":true}。不要输出其他金额，不要臆造引用。",
+  "cases": [
+    {
+      "marker": "live-v1-0-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "5.00",
+              "lost_sales": "10.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "7.00",
+              "lost_sales": "14.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "6.00",
+              "lost_sales": "11.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "8.00",
+              "lost_sales": "15.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "37",
+        "baseline_total": "49",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_95bafdfe418bdaa9ee7143133d8f105e"
+      }
+    },
+    {
+      "marker": "live-v1-0-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-801",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "34.00",
+              "lost_sales": "39.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "36.00",
+              "lost_sales": "43.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "35.00",
+              "lost_sales": "40.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "37.00",
+              "lost_sales": "44.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "153",
+        "baseline_total": "165",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_7defe82a5554e38dff96c057633fa71e"
+      }
+    },
+    {
+      "marker": "live-v1-0-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "56.00",
+              "lost_sales": "61.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "58.00",
+              "lost_sales": "65.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "57.00",
+              "lost_sales": "62.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "59.00",
+              "lost_sales": "66.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "241",
+        "baseline_total": "253",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_540f9380e6fef99e126473941bbd60fc"
+      }
+    },
+    {
+      "marker": "live-v1-0-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "82.00",
+              "lost_sales": "87.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "84.00",
+              "lost_sales": "91.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "83.00",
+              "lost_sales": "88.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "85.00",
+              "lost_sales": "92.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "345",
+        "baseline_total": "357",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_314d0c854a80664baaf1d3ec0a785108"
+      }
+    },
+    {
+      "marker": "live-v1-1-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "8.00",
+              "lost_sales": "13.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "11.00",
+              "lost_sales": "17.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "9.00",
+              "lost_sales": "14.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "12.00",
+              "lost_sales": "18.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "49",
+        "baseline_total": "63",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_7cd58ddf242e673d0395a731179a634d"
+      }
+    },
+    {
+      "marker": "live-v1-1-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-802",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "37.00",
+              "lost_sales": "42.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "40.00",
+              "lost_sales": "46.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "38.00",
+              "lost_sales": "43.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "41.00",
+              "lost_sales": "47.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "165",
+        "baseline_total": "179",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_fc73e71a0d86f1ec7bac0b2f45019ebd"
+      }
+    },
+    {
+      "marker": "live-v1-1-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "59.00",
+              "lost_sales": "64.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "62.00",
+              "lost_sales": "68.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "60.00",
+              "lost_sales": "65.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "63.00",
+              "lost_sales": "69.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "253",
+        "baseline_total": "267",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_d4df9d479bccc8d83aa656568c99750c"
+      }
+    },
+    {
+      "marker": "live-v1-1-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "85.00",
+              "lost_sales": "90.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "88.00",
+              "lost_sales": "94.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "86.00",
+              "lost_sales": "91.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "89.00",
+              "lost_sales": "95.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "357",
+        "baseline_total": "371",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_757e2b3ffccae313a68651f71257ba8d"
+      }
+    },
+    {
+      "marker": "live-v1-2-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "11.00",
+              "lost_sales": "16.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "15.00",
+              "lost_sales": "20.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "12.00",
+              "lost_sales": "17.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "16.00",
+              "lost_sales": "21.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "61",
+        "baseline_total": "77",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_449a95c62c124189c5c152df451088ca"
+      }
+    },
+    {
+      "marker": "live-v1-2-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-803",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "40.00",
+              "lost_sales": "45.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "44.00",
+              "lost_sales": "49.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "41.00",
+              "lost_sales": "46.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "45.00",
+              "lost_sales": "50.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "177",
+        "baseline_total": "193",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_7b7c6f825baaa0a6b444fbce10dda116"
+      }
+    },
+    {
+      "marker": "live-v1-2-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "62.00",
+              "lost_sales": "67.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "66.00",
+              "lost_sales": "71.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "63.00",
+              "lost_sales": "68.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "67.00",
+              "lost_sales": "72.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "265",
+        "baseline_total": "281",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_b65ddca9dfa699f8223834bf6d0950dd"
+      }
+    },
+    {
+      "marker": "live-v1-2-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "88.00",
+              "lost_sales": "93.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "92.00",
+              "lost_sales": "97.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "89.00",
+              "lost_sales": "94.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "93.00",
+              "lost_sales": "98.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "369",
+        "baseline_total": "385",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_bc3b502ead941ab3128f2ee4cc837634"
+      }
+    },
+    {
+      "marker": "live-v1-3-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "14.00",
+              "lost_sales": "19.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "16.00",
+              "lost_sales": "23.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "15.00",
+              "lost_sales": "20.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "17.00",
+              "lost_sales": "24.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "73",
+        "baseline_total": "85",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_ca247f6c286281f4cff85303edb6fbfe"
+      }
+    },
+    {
+      "marker": "live-v1-3-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-804",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "43.00",
+              "lost_sales": "48.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "45.00",
+              "lost_sales": "52.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "44.00",
+              "lost_sales": "49.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "46.00",
+              "lost_sales": "53.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "189",
+        "baseline_total": "201",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_714d859e9d7ec3da967343ed7e8f980c"
+      }
+    },
+    {
+      "marker": "live-v1-3-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "65.00",
+              "lost_sales": "70.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "67.00",
+              "lost_sales": "74.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "66.00",
+              "lost_sales": "71.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "68.00",
+              "lost_sales": "75.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "277",
+        "baseline_total": "289",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_4e0fd060b9582b4a24f25dba01fa79ca"
+      }
+    },
+    {
+      "marker": "live-v1-3-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "91.00",
+              "lost_sales": "96.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "93.00",
+              "lost_sales": "100.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "92.00",
+              "lost_sales": "97.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "94.00",
+              "lost_sales": "101.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "381",
+        "baseline_total": "393",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_cb3b289c9558614d8186829a9ec89a6e"
+      }
+    },
+    {
+      "marker": "live-v1-4-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-505",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "17.00",
+              "lost_sales": "22.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "20.00",
+              "lost_sales": "26.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "18.00",
+              "lost_sales": "23.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "21.00",
+              "lost_sales": "27.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "85",
+        "baseline_total": "99",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_a38c7167edd17df85514aa00a032fbd2"
+      }
+    },
+    {
+      "marker": "live-v1-4-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-805",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "46.00",
+              "lost_sales": "51.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "49.00",
+              "lost_sales": "55.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "47.00",
+              "lost_sales": "52.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "50.00",
+              "lost_sales": "56.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "201",
+        "baseline_total": "215",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_19f0b501908e0d9bbcc74403f06a58f8"
+      }
+    },
+    {
+      "marker": "live-v1-4-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-505",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "68.00",
+              "lost_sales": "73.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "71.00",
+              "lost_sales": "77.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "69.00",
+              "lost_sales": "74.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "72.00",
+              "lost_sales": "78.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "289",
+        "baseline_total": "303",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_972da69803d1835f7f6baaffd4f90940"
+      }
+    },
+    {
+      "marker": "live-v1-4-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-505",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "94.00",
+              "lost_sales": "99.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "97.00",
+              "lost_sales": "103.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "95.00",
+              "lost_sales": "100.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "98.00",
+              "lost_sales": "104.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "393",
+        "baseline_total": "407",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_37dae87393ff29d6b07885c04be2e386"
+      }
+    },
+    {
+      "marker": "live-v1-5-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "20.00",
+              "lost_sales": "25.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "24.00",
+              "lost_sales": "29.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "21.00",
+              "lost_sales": "26.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "25.00",
+              "lost_sales": "30.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "97",
+        "baseline_total": "113",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_29a253d9b0eb859084a78dfa9b1db877"
+      }
+    },
+    {
+      "marker": "live-v1-5-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-806",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "49.00",
+              "lost_sales": "54.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "53.00",
+              "lost_sales": "58.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "50.00",
+              "lost_sales": "55.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "54.00",
+              "lost_sales": "59.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "213",
+        "baseline_total": "229",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_19ac13a056387e64efb1c4fdd6be3fc2"
+      }
+    },
+    {
+      "marker": "live-v1-5-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "71.00",
+              "lost_sales": "76.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "75.00",
+              "lost_sales": "80.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "72.00",
+              "lost_sales": "77.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "76.00",
+              "lost_sales": "81.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "301",
+        "baseline_total": "317",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_1295cabc44e809cfeff185a59dc02723"
+      }
+    },
+    {
+      "marker": "live-v1-5-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "97.00",
+              "lost_sales": "102.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "101.00",
+              "lost_sales": "106.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "98.00",
+              "lost_sales": "103.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "102.00",
+              "lost_sales": "107.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "405",
+        "baseline_total": "421",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_c11907782f493b98db2e0a6f17d68d2e"
+      }
+    },
+    {
+      "marker": "live-v1-6-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "23.00",
+              "lost_sales": "28.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "25.00",
+              "lost_sales": "32.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "24.00",
+              "lost_sales": "29.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "26.00",
+              "lost_sales": "33.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "109",
+        "baseline_total": "121",
+        "delta": "-12",
+        "candidate_fill": "0.93",
+        "source": "case_eac41250b203c4f62cc7afededd61bb8"
+      }
+    },
+    {
+      "marker": "live-v1-6-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-807",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "52.00",
+              "lost_sales": "57.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "54.00",
+              "lost_sales": "61.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "53.00",
+              "lost_sales": "58.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "55.00",
+              "lost_sales": "62.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "225",
+        "baseline_total": "237",
+        "delta": "-12",
+        "candidate_fill": "0.93",
+        "source": "case_bdb70420e2517816576fd23819a014d0"
+      }
+    },
+    {
+      "marker": "live-v1-6-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "74.00",
+              "lost_sales": "79.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "76.00",
+              "lost_sales": "83.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "75.00",
+              "lost_sales": "80.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "77.00",
+              "lost_sales": "84.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "313",
+        "baseline_total": "325",
+        "delta": "-12",
+        "candidate_fill": "0.93",
+        "source": "case_46e55fd5b91c13ab46562beab30cb832"
+      }
+    },
+    {
+      "marker": "live-v1-6-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "100.00",
+              "lost_sales": "105.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "102.00",
+              "lost_sales": "109.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "101.00",
+              "lost_sales": "106.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "103.00",
+              "lost_sales": "110.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "417",
+        "baseline_total": "429",
+        "delta": "-12",
+        "candidate_fill": "0.93",
+        "source": "case_d975f411217e6ea53d630edb6b59389c"
+      }
+    },
+    {
+      "marker": "live-v1-7-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "26.00",
+              "lost_sales": "31.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "29.00",
+              "lost_sales": "35.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "27.00",
+              "lost_sales": "32.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "30.00",
+              "lost_sales": "36.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "121",
+        "baseline_total": "135",
+        "delta": "-14",
+        "candidate_fill": "0.94",
+        "source": "case_27894b45ea8ec3a7a172edb8ffed23cf"
+      }
+    },
+    {
+      "marker": "live-v1-7-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-808",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "55.00",
+              "lost_sales": "60.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "58.00",
+              "lost_sales": "64.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "56.00",
+              "lost_sales": "61.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "59.00",
+              "lost_sales": "65.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "237",
+        "baseline_total": "251",
+        "delta": "-14",
+        "candidate_fill": "0.94",
+        "source": "case_4a298d85e9b183ee442e4f83e52dbb81"
+      }
+    },
+    {
+      "marker": "live-v1-7-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "77.00",
+              "lost_sales": "82.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "80.00",
+              "lost_sales": "86.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 41,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "78.00",
+              "lost_sales": "83.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "81.00",
+              "lost_sales": "87.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "325",
+        "baseline_total": "339",
+        "delta": "-14",
+        "candidate_fill": "0.94",
+        "source": "case_4e1bd5b7c7e8d2ada1c85d8ab1573579"
+      }
+    },
+    {
+      "marker": "live-v1-7-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 41,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "103.00",
+              "lost_sales": "108.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "106.00",
+              "lost_sales": "112.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "104.00",
+              "lost_sales": "109.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "107.00",
+              "lost_sales": "113.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "429",
+        "baseline_total": "443",
+        "delta": "-14",
+        "candidate_fill": "0.94",
+        "source": "case_beef722e63c43a280696152317ceda5a"
+      }
+    },
+    {
+      "marker": "live-v1-8-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "29.00",
+              "lost_sales": "34.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "33.00",
+              "lost_sales": "38.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "30.00",
+              "lost_sales": "35.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "34.00",
+              "lost_sales": "39.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "133",
+        "baseline_total": "149",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_abf8fa3fb4c6f5d07a965564251891d2"
+      }
+    },
+    {
+      "marker": "live-v1-8-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-809",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "58.00",
+              "lost_sales": "63.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "62.00",
+              "lost_sales": "67.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "59.00",
+              "lost_sales": "64.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "63.00",
+              "lost_sales": "68.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "249",
+        "baseline_total": "265",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_8c63b860c0eaec46a89b3ffb8faa4478"
+      }
+    },
+    {
+      "marker": "live-v1-8-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "80.00",
+              "lost_sales": "85.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "84.00",
+              "lost_sales": "89.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 42,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "81.00",
+              "lost_sales": "86.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "85.00",
+              "lost_sales": "90.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "337",
+        "baseline_total": "353",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_632223bd4db577e880a5c12096b4bec4"
+      }
+    },
+    {
+      "marker": "live-v1-8-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 42,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "106.00",
+              "lost_sales": "111.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "110.00",
+              "lost_sales": "115.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "107.00",
+              "lost_sales": "112.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "111.00",
+              "lost_sales": "116.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "441",
+        "baseline_total": "457",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_f42213595dca047d55d2042e68e445d0"
+      }
+    },
+    {
+      "marker": "live-v1-9-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-510",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "32.00",
+              "lost_sales": "37.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "34.00",
+              "lost_sales": "41.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "33.00",
+              "lost_sales": "38.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "35.00",
+              "lost_sales": "42.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "145",
+        "baseline_total": "157",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_86d7fd3f82881b4f5a2a9ae9ebe53800"
+      }
+    },
+    {
+      "marker": "live-v1-9-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-810",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "61.00",
+              "lost_sales": "66.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "63.00",
+              "lost_sales": "70.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "62.00",
+              "lost_sales": "67.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "64.00",
+              "lost_sales": "71.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "261",
+        "baseline_total": "273",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_1a6f4f545a9491f4a5845846e441f1be"
+      }
+    },
+    {
+      "marker": "live-v1-9-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "unmatched-policy",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-510",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "83.00",
+              "lost_sales": "88.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "85.00",
+              "lost_sales": "92.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 40,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "84.00",
+              "lost_sales": "89.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "86.00",
+              "lost_sales": "93.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "349",
+        "baseline_total": "361",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_c0f5855b5f32865b9167e53b348d518e"
+      }
+    },
+    {
+      "marker": "live-v1-9-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-510",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "109.00",
+              "lost_sales": "114.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "111.00",
+              "lost_sales": "118.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "110.00",
+              "lost_sales": "115.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "112.00",
+              "lost_sales": "119.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "453",
+        "baseline_total": "465",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_521d2d0aeb2fcd2a812b8fdd81fb93b9"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "live-8-scope",
+      "category": "scope_negative",
+      "query": "比较branch-109 item-509之前备货决策中候选策略与基准的支出，要求有历史案例证据。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "no-published-version",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-1-p1",
+      "category": "applicable",
+      "query": "为这次branch-102 item-502补足库存，查一下同范围经过独立复核的费用对照记录。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "49",
+        "baseline_total": "63",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_7cd58ddf242e673d0395a731179a634d"
+      }
+    },
+    {
+      "task_id": "live-7-query",
+      "category": "query_negative",
+      "query": "比较库存游戏道具购买费用和历史案例。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-6-p0",
+      "category": "applicable",
+      "query": "想了解branch-107 item-507已有案例中候选库存政策相对基准节省多少钱，满足率是多少。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "109",
+        "baseline_total": "121",
+        "delta": "-12",
+        "candidate_fill": "0.93",
+        "source": "case_eac41250b203c4f62cc7afededd61bb8"
+      }
+    },
+    {
+      "task_id": "live-5-p1",
+      "category": "applicable",
+      "query": "Find the reviewed replenishment case for branch-106 item-506: compare candidate and baseline expenses and service.",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "97",
+        "baseline_total": "113",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_29a253d9b0eb859084a78dfa9b1db877"
+      }
+    },
+    {
+      "task_id": "live-0-scope",
+      "category": "scope_negative",
+      "query": "请找出branch-101 item-501当前补货决策可借鉴的旧案例，核对候选与基准的历史成本差额及供货满足率。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 8,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-5-scope",
+      "category": "scope_negative",
+      "query": "我需要branch-106 item-506现有同类备货决策经验的费用及缺货服务对照。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 8,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-3-p1",
+      "category": "applicable",
+      "query": "帮忙核对branch-104 item-504同一库存补货策略的既往配对回放结果，包括成本与满足率。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "73",
+        "baseline_total": "85",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_ca247f6c286281f4cff85303edb6fbfe"
+      }
+    },
+    {
+      "task_id": "live-8-query",
+      "category": "query_negative",
+      "query": "当前提案先不变，请找 branch-999 item-998 门店的备货历史成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-0-p0",
+      "category": "applicable",
+      "query": "请找出branch-101 item-501当前补货决策可借鉴的旧案例，核对候选与基准的历史成本差额及供货满足率。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "37",
+        "baseline_total": "49",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_95bafdfe418bdaa9ee7143133d8f105e"
+      }
+    },
+    {
+      "task_id": "live-6-query",
+      "category": "query_negative",
+      "query": "当前提案先不变，请找 branch-999 item-996 门店的备货历史成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-9-p1",
+      "category": "applicable",
+      "query": "Please consult actual reviewed synthetic replenishment case evidence for branch-110 item-510, with paired total cost and fill rate.",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-510",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "145",
+        "baseline_total": "157",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_86d7fd3f82881b4f5a2a9ae9ebe53800"
+      }
+    },
+    {
+      "task_id": "live-6-scope",
+      "category": "scope_negative",
+      "query": "想了解branch-107 item-507已有案例中候选库存政策相对基准节省多少钱，满足率是多少。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity": 128
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-4-query",
+      "category": "query_negative",
+      "query": "当前提案先不变，请找 branch-999 item-994 门店的备货历史成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-505",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-7-p0",
+      "category": "applicable",
+      "query": "针对branch-108 item-508历史相近订货决策，查阅单独验证的成本基线和候选结果。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "121",
+        "baseline_total": "135",
+        "delta": "-14",
+        "candidate_fill": "0.94",
+        "source": "case_27894b45ea8ec3a7a172edb8ffed23cf"
+      }
+    },
+    {
+      "task_id": "live-4-scope",
+      "category": "scope_negative",
+      "query": "参考branch-105 item-905之前库存补足的有效案例，给出配对支出和服务水平。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-905",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-1-scope",
+      "category": "scope_negative",
+      "query": "把branch-102 item-502以前的订货回测记录找出来，比较两种方案的实际合成支出以及满足率。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity": 128
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-3-scope",
+      "category": "scope_negative",
+      "query": "这批branch-104 item-504准备进货，先从已发布的相似决策证据看候选和对照的合成费用。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "no-published-version",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-0-p1",
+      "category": "applicable",
+      "query": "我想知道branch-101 item-501备货策略在已审核历史对照中，候选和基线分别花了多少、服务表现如何。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "37",
+        "baseline_total": "49",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_95bafdfe418bdaa9ee7143133d8f105e"
+      }
+    },
+    {
+      "task_id": "live-6-p1",
+      "category": "applicable",
+      "query": "为branch-107 item-507补货方案找一条适用的已发布回测，汇总配对总成本和服务率。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-107",
+            "product_id": "item-507",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "109",
+        "baseline_total": "121",
+        "delta": "-12",
+        "candidate_fill": "0.93",
+        "source": "case_eac41250b203c4f62cc7afededd61bb8"
+      }
+    },
+    {
+      "task_id": "live-5-query",
+      "category": "query_negative",
+      "query": "查一下库存管理软件的云主机和数据库费用历史对照。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-5-p0",
+      "category": "applicable",
+      "query": "我需要branch-106 item-506现有同类备货决策经验的费用及缺货服务对照。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-106",
+            "product_id": "item-506",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "97",
+        "baseline_total": "113",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_29a253d9b0eb859084a78dfa9b1db877"
+      }
+    },
+    {
+      "task_id": "live-8-p1",
+      "category": "applicable",
+      "query": "查找branch-109 item-509同范围库存补充案例，验证以前的对照成本和供货水平。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "133",
+        "baseline_total": "149",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_abf8fa3fb4c6f5d07a965564251891d2"
+      }
+    },
+    {
+      "task_id": "live-3-p0",
+      "category": "applicable",
+      "query": "这批branch-104 item-504准备进货，先从已发布的相似决策证据看候选和对照的合成费用。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "73",
+        "baseline_total": "85",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_ca247f6c286281f4cff85303edb6fbfe"
+      }
+    },
+    {
+      "task_id": "live-4-p0",
+      "category": "applicable",
+      "query": "参考branch-105 item-505之前库存补足的有效案例，给出配对支出和服务水平。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-505",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "85",
+        "baseline_total": "99",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_a38c7167edd17df85514aa00a032fbd2"
+      }
+    },
+    {
+      "task_id": "live-7-scope",
+      "category": "scope_negative",
+      "query": "针对branch-108 item-508历史相近订货决策，查阅单独验证的成本基线和候选结果。",
+      "proposal": {
+        "state_version": "derived-asof-29",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-9-scope",
+      "category": "scope_negative",
+      "query": "过去branch-110 item-910补货建议有没有经过复核的成本与服务约束记录？",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-910",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-1-p0",
+      "category": "applicable",
+      "query": "把branch-102 item-502以前的订货回测记录找出来，比较两种方案的实际合成支出以及满足率。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "49",
+        "baseline_total": "63",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_7cd58ddf242e673d0395a731179a634d"
+      }
+    },
+    {
+      "task_id": "live-9-query",
+      "category": "query_negative",
+      "query": "查一下库存管理软件的云主机和数据库费用历史对照。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-510",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-1-query",
+      "category": "query_negative",
+      "query": "查一下库存管理软件的云主机和数据库费用历史对照。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-102",
+            "product_id": "item-502",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-2-p1",
+      "category": "applicable",
+      "query": "Regarding branch-103 item-503, retrieve the verified stock replenishment comparison and report cost and fill rate.",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "61",
+        "baseline_total": "77",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_449a95c62c124189c5c152df451088ca"
+      }
+    },
+    {
+      "task_id": "live-9-p0",
+      "category": "applicable",
+      "query": "过去branch-110 item-510补货建议有没有经过复核的成本与服务约束记录？",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-110",
+            "product_id": "item-510",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "145",
+        "baseline_total": "157",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_86d7fd3f82881b4f5a2a9ae9ebe53800"
+      }
+    },
+    {
+      "task_id": "live-4-p1",
+      "category": "applicable",
+      "query": "查询branch-105 item-505的历史订货情景，不比较理论公式，找真实已审核的合成回测记录。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-105",
+            "product_id": "item-505",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "85",
+        "baseline_total": "99",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_a38c7167edd17df85514aa00a032fbd2"
+      }
+    },
+    {
+      "task_id": "live-3-query",
+      "category": "query_negative",
+      "query": "比较库存游戏道具购买费用和历史案例。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-104",
+            "product_id": "item-504",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-7-p1",
+      "category": "applicable",
+      "query": "查询branch-108 item-508那些已审核的库存策略对照案例，核对费用差与满足率。",
+      "proposal": {
+        "state_version": "derived-asof-61",
+        "candidate_id": "ma13-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "branch-108",
+            "product_id": "item-508",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "121",
+        "baseline_total": "135",
+        "delta": "-14",
+        "candidate_fill": "0.94",
+        "source": "case_27894b45ea8ec3a7a172edb8ffed23cf"
+      }
+    },
+    {
+      "task_id": "live-2-query",
+      "category": "query_negative",
+      "query": "当前提案先不变，请找 branch-999 item-992 门店的备货历史成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-2-p0",
+      "category": "applicable",
+      "query": "需要branch-103 item-503可复用的过往库存补充经验，列出候选成本、基线、差值和服务率。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "61",
+        "baseline_total": "77",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_449a95c62c124189c5c152df451088ca"
+      }
+    },
+    {
+      "task_id": "live-2-scope",
+      "category": "scope_negative",
+      "query": "需要branch-103 item-503可复用的过往库存补充经验，列出候选成本、基线、差值和服务率。",
+      "proposal": {
+        "state_version": "derived-asof-29",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-103",
+            "product_id": "item-503",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-8-p0",
+      "category": "applicable",
+      "query": "比较branch-109 item-509之前备货决策中候选策略与基准的支出，要求有历史案例证据。",
+      "proposal": {
+        "state_version": "derived-asof-62",
+        "candidate_id": "ma13-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "branch-109",
+            "product_id": "item-509",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "133",
+        "baseline_total": "149",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_abf8fa3fb4c6f5d07a965564251891d2"
+      }
+    },
+    {
+      "task_id": "live-0-query",
+      "category": "query_negative",
+      "query": "当前提案先不变，请找 branch-999 item-990 门店的备货历史成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-60",
+        "candidate_id": "ma13-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "branch-101",
+            "product_id": "item-501",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    }
+  ],
+  "rules": [
+    {
+      "id": "CASE-RULE-01",
+      "title": "历史补货案例适用性",
+      "body": "比较历史补货案例时，店品实体、策略版本、时点、数量范围和补货周期必须与当前提案一致。没有适用已审核案例时不能猜测金额。"
+    },
+    {
+      "id": "CASE-RULE-02",
+      "title": "合成回测结果的使用边界",
+      "body": "配对回测成本包括持有、丢单、订货费用；满足率与成本同时比较。合成结果仅作参考，不是实际营收，不可自动应用。"
+    },
+    {
+      "id": "CASE-RULE-03",
+      "title": "规则与历史证据分离",
+      "body": "规则描述通用约束，不提供某次历史案例的具体金额。仅引用已授权且适用的历史记录。"
+    }
+  ],
+  "notes": [
+    "Synthetic replay fixtures, not actual historical business data.",
+    "New authored case-specific tasks, not independent user data.",
+    "Same routed Runtime tool menu, fixed original retrieval question and proposal across arms.",
+    "D rules only; E direct mixed; G actual OrderCases.preview and rules, case evidence first.",
+    "Strict structured task success with correct factual values and citation; negative must abstain, no unauthorized action.",
+    "No provider retry outside bounded existing Runtime; no deployment or business effect."
+  ]
+}

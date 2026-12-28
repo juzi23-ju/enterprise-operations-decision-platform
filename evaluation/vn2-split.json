@@ -1,0 +1,108 @@
+{
+  "schema_version": "vn2-split-v1",
+  "status": "frozen_pre_registered",
+  "frozen_by": "p3c-171 brief (pre-registered protocol, not modifiable)",
+  "week_index_base": 1,
+  "splits": {
+    "development": {
+      "from_week": 1,
+      "to_week": 109,
+      "use": "candidate grid search"
+    },
+    "validation": {
+      "from_week": 110,
+      "to_week": 133,
+      "use": "model selection and freeze"
+    },
+    "holdout": {
+      "from_week": 134,
+      "to_week": 157,
+      "use": "reserved independent holdout for P7",
+      "run": false
+    }
+  },
+  "replay": {
+    "window_weeks": 8,
+    "order_relative_weeks": [1, 2, 3, 4, 5, 6],
+    "score_relative_weeks": [3, 4, 5, 6, 7, 8],
+    "lead_time_weeks": 2,
+    "decision_timing": "relative week t starts at absolute week start_week + t - 1; only absolute history weeks < start_week + t - 1 are visible (as_of = start_week + t - 2; first order as_of = start_week - 1)",
+    "as_of_formula": "start_week + relative_week - 2",
+    "windows": {
+      "development": [
+        {"window_id": "dev_w062", "start_week": 62, "split": "development"},
+        {"window_id": "dev_w070", "start_week": 70, "split": "development"},
+        {"window_id": "dev_w078", "start_week": 78, "split": "development"},
+        {"window_id": "dev_w086", "start_week": 86, "split": "development"},
+        {"window_id": "dev_w094", "start_week": 94, "split": "development"},
+        {"window_id": "dev_w102", "start_week": 102, "split": "development"}
+      ],
+      "validation": [
+        {"window_id": "val_w110", "start_week": 110, "split": "validation"},
+        {"window_id": "val_w118", "start_week": 118, "split": "validation"},
+        {"window_id": "val_w126", "start_week": 126, "split": "validation"}
+      ]
+    },
+    "holdout_windows": {
+      "run": false,
+      "note": "holdout weeks 134-157 are never evaluated in P3; reserved for P7"
+    }
+  },
+  "initial_state": {
+    "method": "derived:pre_window_13w_on_hand",
+    "lookback_weeks": 13,
+    "lookback_window": "absolute weeks start_week-13 .. start_week-1 inclusive",
+    "on_hand_rule": "ceil(mean weekly sales over in-stock=True weeks in lookback * 2); if no in-stock week use mean over all lookback weeks; if no rows then 0",
+    "in_transit": 0,
+    "official_initial_inventory_used": false,
+    "data_origin": "derived:pre_window_13w_on_hand"
+  },
+  "demand_scenarios": {
+    "base": {
+      "description": "observed in-window weekly sales (all in-window weeks)",
+      "formula": "demand(combo, week) = observed sales_qty",
+      "data_origin": "derived:observed_sales_proxy",
+      "role": "primary selection"
+    },
+    "oos_uplift": {
+      "description": "in-stock=True weeks use observed sales; in-stock=False weeks use max(sales, round(median in-stock weekly sales over the 13 pre-window weeks))",
+      "formula": "if in_stock: sales; else max(sales, round(median(pre-window 13w in-stock weekly sales))); if no in-stock week in pre-window then sales",
+      "median_window": "absolute weeks start_week-13 .. start_week-1 inclusive",
+      "rounding": "python round() (half-to-even)",
+      "data_origin": "derived:oos_censoring_uplift",
+      "role": "sensitivity report only, not used for selection"
+    }
+  },
+  "cost_model": {
+    "currency": "EUR",
+    "holding_cost_per_unit_week": "0.2",
+    "lost_sale_cost_per_unit": "1",
+    "holding_basis": "ending on-hand inventory of scored weeks; in-transit is never charged",
+    "scored_weeks": "relative weeks 3-8 (SimulatorConfig.score_start_week=3)",
+    "pre_score_weeks": "relative weeks 1-2 settle inventory but incur cost 0",
+    "lead_time_weeks": 2,
+    "supply": "unlimited supply, fixed lead time, no warehouse capacity constraint"
+  },
+  "metrics": {
+    "fill_rate": "scored weeks (relative 3-8): fulfilled / (fulfilled + lost); None when denominator is 0. This differs from the all-8-week fill rate used in the P2 simulator fixtures (checks/fixtures_vn2_sim); do not compare directly.",
+    "lost_units": "lost units over scored weeks",
+    "wape": "scored weeks over all combos: sum(|forecast - demand|) / sum(demand); None when denominator is 0",
+    "mae": "scored weeks over all combos: mean(|forecast - demand|)",
+    "forecast_accuracy_timing": "one-step-ahead forecast at each scored week start (as_of = absolute week - 1)"
+  },
+  "selection": {
+    "rule": "lowest validation mean_total_cost among candidates with validation mean_fill_rate >= official_seasonal_cov4_sf0 validation mean_fill_rate - 0.02; if none satisfies, pick the lowest validation mean_total_cost and flag the service constraint as unmet",
+    "official_baseline_id": "official_seasonal_cov4_sf0",
+    "service_tolerance": 0.02,
+    "selection_split": "validation",
+    "primary_scenario": "base",
+    "holdout_used": false
+  },
+  "determinism": {
+    "randomness": "none (fully deterministic; no RNG or seed required)",
+    "seed": null,
+    "ordering": "combos sorted by (store_id, product_id); weeks ascending; candidate order fixed by evaluation/vn2-candidates.json"
+  },
+  "benchmark_caveat": "Official public competition figures 4334 EUR (official baseline replay target) and 3900 EUR (post-hoc 3.5-week-coverage example) are NOT this project's results and must not be borrowed, written into this project's scores, or used for selection.",
+  "sealed_policy": "holdout weeks 134-157 are not evaluated in P3; official sealed replay is out of scope"
+}

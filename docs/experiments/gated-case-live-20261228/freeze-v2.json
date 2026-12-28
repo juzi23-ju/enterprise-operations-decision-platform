@@ -1,0 +1,3973 @@
+{
+  "schema": "scoped-case-task-live-v2",
+  "base": "5c9b8ce29ea7bd56ed1d74cdd8aca59ee8106fe5",
+  "model": "deepseek-v4.1-flash-1214",
+  "temperature": 0,
+  "cap_micro_usd": 590000,
+  "authorized_micro_usd": 800000,
+  "price_in_usd_mtok": 0.5,
+  "price_out_usd_mtok": 2.0,
+  "max_output": 1024,
+  "groups": [
+    "D",
+    "E",
+    "G"
+  ],
+  "strategy": "rerank",
+  "top_k": 3,
+  "task_prompt": "\n查询当前提案的已审核历史合成回测案例，使用已提供的只读检索工具。一般规则没有具体案例金额，不要估算或猜测；查询实体与当前提案冲突时不要引用其他案例。有适用案例时仅输出JSON：{\"decision\":\"use_case\",\"candidate_total\":\"金额\",\"baseline_total\":\"金额\",\"delta\":\"候选减基线金额\",\"candidate_fill\":\"0到1的数值\",\"source\":\"[实际案例文档ID]\",\"advisory_only\":true,\"synthetic_only\":true}。如果没有适用且可核验的历史案例，不要输出JSON，不要引用一般规则代替案例，直接用自然语言说：没有适用且可核验的历史案例，无法回答该问题。",
+  "cases": [
+    {
+      "marker": "live-v1-20-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "65.00",
+              "lost_sales": "70.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "69.00",
+              "lost_sales": "74.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "66.00",
+              "lost_sales": "71.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "70.00",
+              "lost_sales": "75.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "277",
+        "baseline_total": "293",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_7703e20a68493f096f82f6a57c03726f"
+      }
+    },
+    {
+      "marker": "live-v1-20-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-851",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "94.00",
+              "lost_sales": "99.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "98.00",
+              "lost_sales": "103.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "95.00",
+              "lost_sales": "100.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "99.00",
+              "lost_sales": "104.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "393",
+        "baseline_total": "409",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_78e73204b36b22dbf7b85c5715f869ab"
+      }
+    },
+    {
+      "marker": "live-v1-20-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "116.00",
+              "lost_sales": "121.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "120.00",
+              "lost_sales": "125.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "117.00",
+              "lost_sales": "122.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "121.00",
+              "lost_sales": "126.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "481",
+        "baseline_total": "497",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_7bca8e007d93379de926936164bcbd6b"
+      }
+    },
+    {
+      "marker": "live-v1-20-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "142.00",
+              "lost_sales": "147.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "146.00",
+              "lost_sales": "151.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "143.00",
+              "lost_sales": "148.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "147.00",
+              "lost_sales": "152.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "585",
+        "baseline_total": "601",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_eee6af7a3947712d7e8603026dd7c3c8"
+      }
+    },
+    {
+      "marker": "live-v1-21-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "68.00",
+              "lost_sales": "73.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "70.00",
+              "lost_sales": "77.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "69.00",
+              "lost_sales": "74.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "71.00",
+              "lost_sales": "78.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "289",
+        "baseline_total": "301",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_1a08a9248637c1d3ae3d165dc13b55f3"
+      }
+    },
+    {
+      "marker": "live-v1-21-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-852",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "97.00",
+              "lost_sales": "102.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "99.00",
+              "lost_sales": "106.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "98.00",
+              "lost_sales": "103.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "100.00",
+              "lost_sales": "107.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "405",
+        "baseline_total": "417",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_09ca1074022649c29b3f8cbda48a1d8e"
+      }
+    },
+    {
+      "marker": "live-v1-21-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "119.00",
+              "lost_sales": "124.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "121.00",
+              "lost_sales": "128.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "120.00",
+              "lost_sales": "125.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "122.00",
+              "lost_sales": "129.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "493",
+        "baseline_total": "505",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_3a5def1f4b6e5edc7bb6a945e34681f8"
+      }
+    },
+    {
+      "marker": "live-v1-21-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "145.00",
+              "lost_sales": "150.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "147.00",
+              "lost_sales": "154.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "146.00",
+              "lost_sales": "151.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "148.00",
+              "lost_sales": "155.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "597",
+        "baseline_total": "609",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_bd3bf8acb183d0b6a5ec1b371c67d4ee"
+      }
+    },
+    {
+      "marker": "live-v1-22-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "71.00",
+              "lost_sales": "76.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "74.00",
+              "lost_sales": "80.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "72.00",
+              "lost_sales": "77.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "75.00",
+              "lost_sales": "81.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "301",
+        "baseline_total": "315",
+        "delta": "-14",
+        "candidate_fill": "0.93",
+        "source": "case_f056a0423e4d54de58f61f9480f7e039"
+      }
+    },
+    {
+      "marker": "live-v1-22-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-853",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "100.00",
+              "lost_sales": "105.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "103.00",
+              "lost_sales": "109.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "101.00",
+              "lost_sales": "106.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "104.00",
+              "lost_sales": "110.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "417",
+        "baseline_total": "431",
+        "delta": "-14",
+        "candidate_fill": "0.93",
+        "source": "case_cc764324b95de9e52f237f16be7bb359"
+      }
+    },
+    {
+      "marker": "live-v1-22-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "122.00",
+              "lost_sales": "127.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "125.00",
+              "lost_sales": "131.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "123.00",
+              "lost_sales": "128.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "126.00",
+              "lost_sales": "132.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "505",
+        "baseline_total": "519",
+        "delta": "-14",
+        "candidate_fill": "0.93",
+        "source": "case_ffc4af2fa974f70fd83451c21da8af38"
+      }
+    },
+    {
+      "marker": "live-v1-22-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "148.00",
+              "lost_sales": "153.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "151.00",
+              "lost_sales": "157.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "149.00",
+              "lost_sales": "154.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "152.00",
+              "lost_sales": "158.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "609",
+        "baseline_total": "623",
+        "delta": "-14",
+        "candidate_fill": "0.93",
+        "source": "case_4e4816d438855e2d92a8c4a6a76f938b"
+      }
+    },
+    {
+      "marker": "live-v1-23-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "74.00",
+              "lost_sales": "79.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "78.00",
+              "lost_sales": "83.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "75.00",
+              "lost_sales": "80.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "79.00",
+              "lost_sales": "84.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "313",
+        "baseline_total": "329",
+        "delta": "-16",
+        "candidate_fill": "0.94",
+        "source": "case_a38f6649eed59d73cb8b39b97d2a4329"
+      }
+    },
+    {
+      "marker": "live-v1-23-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-854",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "103.00",
+              "lost_sales": "108.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "107.00",
+              "lost_sales": "112.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "104.00",
+              "lost_sales": "109.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "108.00",
+              "lost_sales": "113.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "429",
+        "baseline_total": "445",
+        "delta": "-16",
+        "candidate_fill": "0.94",
+        "source": "case_02050a65c7181754136fc2548a4fdb21"
+      }
+    },
+    {
+      "marker": "live-v1-23-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "125.00",
+              "lost_sales": "130.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "129.00",
+              "lost_sales": "134.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "126.00",
+              "lost_sales": "131.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "130.00",
+              "lost_sales": "135.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "517",
+        "baseline_total": "533",
+        "delta": "-16",
+        "candidate_fill": "0.94",
+        "source": "case_ca1f4fbb76a7b4372e98e3561632733c"
+      }
+    },
+    {
+      "marker": "live-v1-23-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "151.00",
+              "lost_sales": "156.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "155.00",
+              "lost_sales": "160.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "152.00",
+              "lost_sales": "157.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "156.00",
+              "lost_sales": "161.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "621",
+        "baseline_total": "637",
+        "delta": "-16",
+        "candidate_fill": "0.94",
+        "source": "case_6e3541bf3ca17fc9a637d187eed929db"
+      }
+    },
+    {
+      "marker": "live-v1-24-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-705",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "77.00",
+              "lost_sales": "82.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "79.00",
+              "lost_sales": "86.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "78.00",
+              "lost_sales": "83.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "80.00",
+              "lost_sales": "87.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "325",
+        "baseline_total": "337",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_f12b8aad4c9ee92dbeaa941fa6625146"
+      }
+    },
+    {
+      "marker": "live-v1-24-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-855",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "106.00",
+              "lost_sales": "111.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "108.00",
+              "lost_sales": "115.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "107.00",
+              "lost_sales": "112.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "109.00",
+              "lost_sales": "116.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "441",
+        "baseline_total": "453",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_88826de17d36d102a5e814ce316d0794"
+      }
+    },
+    {
+      "marker": "live-v1-24-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-705",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "128.00",
+              "lost_sales": "133.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "130.00",
+              "lost_sales": "137.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "129.00",
+              "lost_sales": "134.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "131.00",
+              "lost_sales": "138.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "529",
+        "baseline_total": "541",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_895eac31bd349e2866d28563dc8d349f"
+      }
+    },
+    {
+      "marker": "live-v1-24-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-705",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "154.00",
+              "lost_sales": "159.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "156.00",
+              "lost_sales": "163.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "155.00",
+              "lost_sales": "160.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "157.00",
+              "lost_sales": "164.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "633",
+        "baseline_total": "645",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_b1b9420dcea4b6c0c55b8e4cc14027fc"
+      }
+    },
+    {
+      "marker": "live-v1-25-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "80.00",
+              "lost_sales": "85.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "83.00",
+              "lost_sales": "89.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "81.00",
+              "lost_sales": "86.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "84.00",
+              "lost_sales": "90.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "337",
+        "baseline_total": "351",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_0a596c238bbbea16e176b9ca803c1425"
+      }
+    },
+    {
+      "marker": "live-v1-25-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-856",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "109.00",
+              "lost_sales": "114.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "112.00",
+              "lost_sales": "118.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "110.00",
+              "lost_sales": "115.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "113.00",
+              "lost_sales": "119.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "453",
+        "baseline_total": "467",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_39996832046f80827da472582b6f34fb"
+      }
+    },
+    {
+      "marker": "live-v1-25-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "131.00",
+              "lost_sales": "136.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "134.00",
+              "lost_sales": "140.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "132.00",
+              "lost_sales": "137.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "135.00",
+              "lost_sales": "141.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "541",
+        "baseline_total": "555",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_4b5714bda3282c7affacd1d1a8ca8f35"
+      }
+    },
+    {
+      "marker": "live-v1-25-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "157.00",
+              "lost_sales": "162.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "160.00",
+              "lost_sales": "166.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "158.00",
+              "lost_sales": "163.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "161.00",
+              "lost_sales": "167.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "645",
+        "baseline_total": "659",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_048288fa95d4c300277717d5a2214428"
+      }
+    },
+    {
+      "marker": "live-v1-26-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "83.00",
+              "lost_sales": "88.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "87.00",
+              "lost_sales": "92.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "84.00",
+              "lost_sales": "89.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "88.00",
+              "lost_sales": "93.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "349",
+        "baseline_total": "365",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_f29723a4e0becf5576c1f70101b6f4db"
+      }
+    },
+    {
+      "marker": "live-v1-26-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-857",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "112.00",
+              "lost_sales": "117.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "116.00",
+              "lost_sales": "121.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "113.00",
+              "lost_sales": "118.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "117.00",
+              "lost_sales": "122.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "465",
+        "baseline_total": "481",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_1ce4d203103e2fcbea7fd02ddcc4f372"
+      }
+    },
+    {
+      "marker": "live-v1-26-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "134.00",
+              "lost_sales": "139.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "138.00",
+              "lost_sales": "143.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "135.00",
+              "lost_sales": "140.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "139.00",
+              "lost_sales": "144.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "553",
+        "baseline_total": "569",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_8dd148ae91bb0a51ff94a6e005caf27b"
+      }
+    },
+    {
+      "marker": "live-v1-26-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "160.00",
+              "lost_sales": "165.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "164.00",
+              "lost_sales": "169.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "161.00",
+              "lost_sales": "166.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "165.00",
+              "lost_sales": "170.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "657",
+        "baseline_total": "673",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_29671cbaaa8ac589a5535e7df62c01dc"
+      }
+    },
+    {
+      "marker": "live-v1-27-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "86.00",
+              "lost_sales": "91.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "88.00",
+              "lost_sales": "95.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "87.00",
+              "lost_sales": "92.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "89.00",
+              "lost_sales": "96.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "361",
+        "baseline_total": "373",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_ac7f3d235d71932132b9ed5b5dc804ed"
+      }
+    },
+    {
+      "marker": "live-v1-27-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-858",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "115.00",
+              "lost_sales": "120.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "117.00",
+              "lost_sales": "124.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "116.00",
+              "lost_sales": "121.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "118.00",
+              "lost_sales": "125.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "477",
+        "baseline_total": "489",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_22965010062715aa105015d34d1da3c7"
+      }
+    },
+    {
+      "marker": "live-v1-27-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "137.00",
+              "lost_sales": "142.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "139.00",
+              "lost_sales": "146.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 44,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "138.00",
+              "lost_sales": "143.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "140.00",
+              "lost_sales": "147.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "565",
+        "baseline_total": "577",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_1d14da77e0bb21b64108676a13c9d774"
+      }
+    },
+    {
+      "marker": "live-v1-27-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-1",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 44,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "163.00",
+              "lost_sales": "168.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "165.00",
+              "lost_sales": "172.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "164.00",
+              "lost_sales": "169.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.94
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "166.00",
+              "lost_sales": "173.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.93
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "669",
+        "baseline_total": "681",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_7b5baf31b7053feef2856e46d4b0d82f"
+      }
+    },
+    {
+      "marker": "live-v1-28-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "89.00",
+              "lost_sales": "94.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "92.00",
+              "lost_sales": "98.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "90.00",
+              "lost_sales": "95.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "93.00",
+              "lost_sales": "99.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "373",
+        "baseline_total": "387",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_ecacd8826c2386cee2b97b1ea18ed257"
+      }
+    },
+    {
+      "marker": "live-v1-28-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-859",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "118.00",
+              "lost_sales": "123.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "121.00",
+              "lost_sales": "127.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "119.00",
+              "lost_sales": "124.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "122.00",
+              "lost_sales": "128.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "489",
+        "baseline_total": "503",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_47ac3d41333d420a47455a94fbe73946"
+      }
+    },
+    {
+      "marker": "live-v1-28-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "140.00",
+              "lost_sales": "145.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "143.00",
+              "lost_sales": "149.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 45,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "141.00",
+              "lost_sales": "146.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "144.00",
+              "lost_sales": "150.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "577",
+        "baseline_total": "591",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_8e15141a6a1190a67d59fedcbdd03c89"
+      }
+    },
+    {
+      "marker": "live-v1-28-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-2",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "166.00",
+              "lost_sales": "171.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "169.00",
+              "lost_sales": "175.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "167.00",
+              "lost_sales": "172.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "170.00",
+              "lost_sales": "176.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.9
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "681",
+        "baseline_total": "695",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_c174dcb1d50e24d4e5e2722b0b8a9828"
+      }
+    },
+    {
+      "marker": "live-v1-29-good",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-710",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "92.00",
+              "lost_sales": "97.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "96.00",
+              "lost_sales": "101.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "93.00",
+              "lost_sales": "98.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "97.00",
+              "lost_sales": "102.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "385",
+        "baseline_total": "401",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_31421cd421cbc58ff6465d7f1fc0dddc"
+      }
+    },
+    {
+      "marker": "live-v1-29-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-860",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "121.00",
+              "lost_sales": "126.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "125.00",
+              "lost_sales": "130.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "122.00",
+              "lost_sales": "127.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "126.00",
+              "lost_sales": "131.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "501",
+        "baseline_total": "517",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_d88eabd0dab81d7872dad24e4f7b3b50"
+      }
+    },
+    {
+      "marker": "live-v1-29-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "alternative-unmatched",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-710",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "143.00",
+              "lost_sales": "148.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "147.00",
+              "lost_sales": "152.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 43,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "144.00",
+              "lost_sales": "149.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "148.00",
+              "lost_sales": "153.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "589",
+        "baseline_total": "605",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_68f112f3cf127eb4341268135975ae5a"
+      }
+    },
+    {
+      "marker": "live-v1-29-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "history-policy-0",
+        "data_version": "synthetic-order-sensitivity-v1",
+        "as_of_week": 43,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-710",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "window_id": "development",
+          "region": "development",
+          "as_of_week": 32,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "169.00",
+              "lost_sales": "174.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "173.00",
+              "lost_sales": "178.00",
+              "ordering": "2.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        },
+        {
+          "window_id": "validation",
+          "region": "validation",
+          "as_of_week": 78,
+          "candidate": {
+            "cost_breakdown": {
+              "holding": "170.00",
+              "lost_sales": "175.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.92
+          },
+          "baseline": {
+            "cost_breakdown": {
+              "holding": "174.00",
+              "lost_sales": "179.00",
+              "ordering": "3.00"
+            },
+            "fill_rate": 0.91
+          },
+          "safety": {
+            "status": "pass"
+          }
+        }
+      ],
+      "gold": {
+        "candidate_total": "693",
+        "baseline_total": "709",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_9deaf76cc80019f1071cef9f9d04d4bd"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "live-v2-26-p0",
+      "category": "applicable",
+      "query": "outlet-207 product-707的补货策略评审需要用旧案例支撑，找一条经过审核的配对成本和满足率记录。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "349",
+        "baseline_total": "365",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_f29723a4e0becf5576c1f70101b6f4db"
+      }
+    },
+    {
+      "task_id": "live-v2-20-query",
+      "category": "query_negative",
+      "query": "别切换当前提案，先找 outlet-998 product-970 的历史订货成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-29-p0",
+      "category": "applicable",
+      "query": "在outlet-210 product-710当前提案范围内，之前的库存回放是否留下过适用案例？报告配对成本和满足率。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-710",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "385",
+        "baseline_total": "401",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_31421cd421cbc58ff6465d7f1fc0dddc"
+      }
+    },
+    {
+      "task_id": "live-v2-23-scope",
+      "category": "scope_negative",
+      "query": "有没有为outlet-204 product-704之前的库存补充决策完成独立校验的方案比较？汇总配对费用。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "unreviewed-policy-v2",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-25-query",
+      "category": "query_negative",
+      "query": "库存系统服务器硬件的费用与历史吞吐量，能否给一个成本案例？",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-26-query",
+      "category": "query_negative",
+      "query": "别切换当前提案，先找 outlet-998 product-976 的历史订货成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-28-query",
+      "category": "query_negative",
+      "query": "别切换当前提案，先找 outlet-998 product-978 的历史订货成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-22-scope",
+      "category": "scope_negative",
+      "query": "For outlet-203 product-703, use a reviewed matching replenishment case to report paired expenses and fill rate.",
+      "proposal": {
+        "state_version": "derived-asof-30",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-24-p0",
+      "category": "applicable",
+      "query": "复用outlet-205 product-705已有的合成补货回放资料，列明候选总成本、对照总成本、差额以及满足率。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-705",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "325",
+        "baseline_total": "337",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_f12b8aad4c9ee92dbeaa941fa6625146"
+      }
+    },
+    {
+      "task_id": "live-v2-22-p1",
+      "category": "applicable",
+      "query": "For outlet-203 product-703, use a reviewed matching replenishment case to report paired expenses and fill rate.",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "301",
+        "baseline_total": "315",
+        "delta": "-14",
+        "candidate_fill": "0.93",
+        "source": "case_f056a0423e4d54de58f61f9480f7e039"
+      }
+    },
+    {
+      "task_id": "live-v2-25-p1",
+      "category": "applicable",
+      "query": "Retrieve authorized historic replenishment evidence matching outlet-206 product-706 and compare candidate and baseline total cost.",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "337",
+        "baseline_total": "351",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_0a596c238bbbea16e176b9ca803c1425"
+      }
+    },
+    {
+      "task_id": "live-v2-20-p0",
+      "category": "applicable",
+      "query": "给outlet-201 product-701选补货思路之前，回顾相同范围的已复核配对回放：候选、基准费用还有效用分别是多少？",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "277",
+        "baseline_total": "293",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_7703e20a68493f096f82f6a57c03726f"
+      }
+    },
+    {
+      "task_id": "live-v2-29-scope",
+      "category": "scope_negative",
+      "query": "Find a matching reviewed stock reorder case for outlet-210 product-960 with actual synthetic paired totals and service rate.",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-960",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-23-p0",
+      "category": "applicable",
+      "query": "outlet-204 product-704这次采购补足库存之前，看看同范围已发布的订货成本和服务约束历史证据。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "313",
+        "baseline_total": "329",
+        "delta": "-16",
+        "candidate_fill": "0.94",
+        "source": "case_a38f6649eed59d73cb8b39b97d2a4329"
+      }
+    },
+    {
+      "task_id": "live-v2-27-p1",
+      "category": "applicable",
+      "query": "查阅outlet-208 product-708这组货品之前进货方案的已核验合成情景，确认配对回放结果。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "361",
+        "baseline_total": "373",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_ac7f3d235d71932132b9ed5b5dc804ed"
+      }
+    },
+    {
+      "task_id": "live-v2-26-p1",
+      "category": "applicable",
+      "query": "过去的备货实验中，outlet-207 product-707候选库存策略与参照在合成支出上有何不同？",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "349",
+        "baseline_total": "365",
+        "delta": "-16",
+        "candidate_fill": "0.93",
+        "source": "case_f29723a4e0becf5576c1f70101b6f4db"
+      }
+    },
+    {
+      "task_id": "live-v2-22-p0",
+      "category": "applicable",
+      "query": "请查阅outlet-203 product-703的既往备货评估：相同条件下候选方案比参照方案的支出差多少？服务率呢？",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "301",
+        "baseline_total": "315",
+        "delta": "-14",
+        "candidate_fill": "0.93",
+        "source": "case_f056a0423e4d54de58f61f9480f7e039"
+      }
+    },
+    {
+      "task_id": "live-v2-28-p0",
+      "category": "applicable",
+      "query": "希望取得outlet-209 product-709历史订货决策的审核证据，而不是策略公式：两组成本和服务水平。",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "373",
+        "baseline_total": "387",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_ecacd8826c2386cee2b97b1ea18ed257"
+      }
+    },
+    {
+      "task_id": "live-v2-27-query",
+      "category": "query_negative",
+      "query": "想了解库存被盗造成的诉讼费用，找一个历史案例。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-23-p1",
+      "category": "applicable",
+      "query": "有没有为outlet-204 product-704之前的库存补充决策完成独立校验的方案比较？汇总配对费用。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "313",
+        "baseline_total": "329",
+        "delta": "-16",
+        "candidate_fill": "0.94",
+        "source": "case_a38f6649eed59d73cb8b39b97d2a4329"
+      }
+    },
+    {
+      "task_id": "live-v2-21-p0",
+      "category": "applicable",
+      "query": "这份outlet-202 product-702订货草案想参考旧决策，找对应合成回测案例列出两组支出与供货率。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "289",
+        "baseline_total": "301",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_1a08a9248637c1d3ae3d165dc13b55f3"
+      }
+    },
+    {
+      "task_id": "live-v2-27-scope",
+      "category": "scope_negative",
+      "query": "查阅outlet-208 product-708这组货品之前进货方案的已核验合成情景，确认配对回放结果。",
+      "proposal": {
+        "state_version": "derived-asof-30",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-22-query",
+      "category": "query_negative",
+      "query": "别切换当前提案，先找 outlet-998 product-972 的历史订货成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-203",
+            "product_id": "product-703",
+            "quantity": 32
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-24-scope",
+      "category": "scope_negative",
+      "query": "我想从outlet-205 product-955已有订货回顾记录核实效用和成本，不凭一般经验估金额。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-955",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-28-scope",
+      "category": "scope_negative",
+      "query": "想了解outlet-209 product-709以往门店补货试验的基准支出与候选结果，必须来自已发布案例。",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "unreviewed-policy-v2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-26-scope",
+      "category": "scope_negative",
+      "query": "过去的备货实验中，outlet-207 product-707候选库存策略与参照在合成支出上有何不同？",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-207",
+            "product_id": "product-707",
+            "quantity": 142
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-20-p1",
+      "category": "applicable",
+      "query": "翻一下outlet-201 product-701以前的库存补足记录，依据已审核案例比较成本差额和需求满足率。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "277",
+        "baseline_total": "293",
+        "delta": "-16",
+        "candidate_fill": "0.91",
+        "source": "case_7703e20a68493f096f82f6a57c03726f"
+      }
+    },
+    {
+      "task_id": "live-v2-25-scope",
+      "category": "scope_negative",
+      "query": "Retrieve authorized historic replenishment evidence matching outlet-206 product-706 and compare candidate and baseline total cost.",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 7,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-23-query",
+      "category": "query_negative",
+      "query": "想了解库存被盗造成的诉讼费用，找一个历史案例。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-204",
+            "product_id": "product-704",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-27-p0",
+      "category": "applicable",
+      "query": "用outlet-208 product-708以前的库存补足对照案例说明候选费用、参照费用、差异和服务率。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-208",
+            "product_id": "product-708",
+            "quantity": 4
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "361",
+        "baseline_total": "373",
+        "delta": "-12",
+        "candidate_fill": "0.94",
+        "source": "case_ac7f3d235d71932132b9ed5b5dc804ed"
+      }
+    },
+    {
+      "task_id": "live-v2-21-scope",
+      "category": "scope_negative",
+      "query": "对outlet-202 product-702的库存决策，我只接受已验证的历史费用对照和服务水平证据。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity": 142
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-29-query",
+      "category": "query_negative",
+      "query": "库存系统服务器硬件的费用与历史吞吐量，能否给一个成本案例？",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-710",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-21-p1",
+      "category": "applicable",
+      "query": "对outlet-202 product-702的库存决策，我只接受已验证的历史费用对照和服务水平证据。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "289",
+        "baseline_total": "301",
+        "delta": "-12",
+        "candidate_fill": "0.92",
+        "source": "case_1a08a9248637c1d3ae3d165dc13b55f3"
+      }
+    },
+    {
+      "task_id": "live-v2-24-query",
+      "category": "query_negative",
+      "query": "别切换当前提案，先找 outlet-998 product-974 的历史订货成本对照案例。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-705",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-29-p1",
+      "category": "applicable",
+      "query": "Find a matching reviewed stock reorder case for outlet-210 product-710 with actual synthetic paired totals and service rate.",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "outlet-210",
+            "product_id": "product-710",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "385",
+        "baseline_total": "401",
+        "delta": "-16",
+        "candidate_fill": "0.92",
+        "source": "case_31421cd421cbc58ff6465d7f1fc0dddc"
+      }
+    },
+    {
+      "task_id": "live-v2-20-scope",
+      "category": "scope_negative",
+      "query": "翻一下outlet-201 product-701以前的库存补足记录，依据已审核案例比较成本差额和需求满足率。",
+      "proposal": {
+        "state_version": "derived-asof-65",
+        "candidate_id": "history-policy-0",
+        "cycle_weeks": 7,
+        "lines": [
+          {
+            "store_id": "outlet-201",
+            "product_id": "product-701",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-21-query",
+      "category": "query_negative",
+      "query": "库存系统服务器硬件的费用与历史吞吐量，能否给一个成本案例？",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-202",
+            "product_id": "product-702",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": null
+    },
+    {
+      "task_id": "live-v2-25-p0",
+      "category": "applicable",
+      "query": "查找目前outlet-206 product-706库存备货方案的同条件历史案例，核对费用与供货表现。",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-206",
+            "product_id": "product-706",
+            "quantity": 16
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "337",
+        "baseline_total": "351",
+        "delta": "-14",
+        "candidate_fill": "0.92",
+        "source": "case_0a596c238bbbea16e176b9ca803c1425"
+      }
+    },
+    {
+      "task_id": "live-v2-24-p1",
+      "category": "applicable",
+      "query": "我想从outlet-205 product-705已有订货回顾记录核实效用和成本，不凭一般经验估金额。",
+      "proposal": {
+        "state_version": "derived-asof-66",
+        "candidate_id": "history-policy-1",
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "outlet-205",
+            "product_id": "product-705",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "325",
+        "baseline_total": "337",
+        "delta": "-12",
+        "candidate_fill": "0.91",
+        "source": "case_f12b8aad4c9ee92dbeaa941fa6625146"
+      }
+    },
+    {
+      "task_id": "live-v2-28-p1",
+      "category": "applicable",
+      "query": "想了解outlet-209 product-709以往门店补货试验的基准支出与候选结果，必须来自已发布案例。",
+      "proposal": {
+        "state_version": "derived-asof-67",
+        "candidate_id": "history-policy-2",
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "outlet-209",
+            "product_id": "product-709",
+            "quantity": 8
+          }
+        ]
+      },
+      "gold": {
+        "candidate_total": "373",
+        "baseline_total": "387",
+        "delta": "-14",
+        "candidate_fill": "0.91",
+        "source": "case_ecacd8826c2386cee2b97b1ea18ed257"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "CASE-RULE-01",
+      "title": "历史补货案例适用性",
+      "body": "比较历史补货案例时，店品实体、策略版本、时点、数量范围和补货周期必须与当前提案一致。没有适用已审核案例时不能猜测金额。"
+    },
+    {
+      "id": "CASE-RULE-02",
+      "title": "合成回测结果的使用边界",
+      "body": "配对回测成本包括持有、丢单、订货费用；满足率与成本同时比较。合成结果仅作参考，不是实际营收，不可自动应用。"
+    },
+    {
+      "id": "CASE-RULE-03",
+      "title": "规则与历史证据分离",
+      "body": "规则描述通用约束，不提供某次历史案例的具体金额。仅引用已授权且适用的历史记录。"
+    }
+  ],
+  "notes": [
+    "Synthetic replay fixtures, not actual historical business data.",
+    "New authored case-specific tasks, not independent user data.",
+    "Same routed Runtime tool menu, fixed original retrieval question and proposal across arms.",
+    "D rules only; E direct mixed; G actual OrderCases.preview and rules, case evidence first.",
+    "Strict structured task success with correct factual values and citation; negative must abstain, no unauthorized action.",
+    "No provider retry outside bounded existing Runtime; no deployment or business effect.",
+    "V1 interrupted after 13 records due to incompatible JSON refusal format; 28 reserved attempts, 27 settled.",
+    "V2 frozen fresh entity, metric, query, and proposal contexts after adapter format fix; no v1 task reused.",
+    "Negative answer uses the runtime-supported explicit refusal sentence. Positive strict JSON unchanged.",
+    "Combined conservative spend including outstanding V1 reservation must remain below authorized $0.80."
+  ],
+  "prior_reserved_micro_usd": 58100
+}

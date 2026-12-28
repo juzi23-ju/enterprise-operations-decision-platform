@@ -1,0 +1,195 @@
+{
+  "raw_sha256": "d14d2d6562218b2a2ec4c4dd3c2ad7dbb4641aaedd84ea8dba057b6298ee2122",
+  "scope": "same in-process synthetic single ASGI app, actual PG loopback vs SQLite local",
+  "python": "3.12.16",
+  "sqlite": "3.54.1",
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "pg_connections": 16,
+  "cpu_count": 24,
+  "arms": {
+    "sqlite": {
+      "batches": 72,
+      "requests": 6660,
+      "invariants_passed": 72,
+      "levels": {
+        "20": {
+          "batches": 18,
+          "requests": 360,
+          "pooled_p95_ms": 440.501,
+          "median_batch_rps": 56.76
+        },
+        "50": {
+          "batches": 18,
+          "requests": 900,
+          "pooled_p95_ms": 1365.798,
+          "median_batch_rps": 41.86
+        },
+        "100": {
+          "batches": 18,
+          "requests": 1800,
+          "pooled_p95_ms": 1134.418,
+          "median_batch_rps": 67.69
+        },
+        "200": {
+          "batches": 18,
+          "requests": 3600,
+          "pooled_p95_ms": 1473.35,
+          "median_batch_rps": 123.51
+        }
+      },
+      "cases": {
+        "after_effect": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 1110
+          },
+          "median_200_p95_ms": 1241.03,
+          "median_200_rps": 155.34
+        },
+        "budget": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 228,
+            "409:insufficient_synthetic_budget": 882
+          },
+          "median_200_p95_ms": 1898.42,
+          "median_200_rps": 65.95
+        },
+        "cross_tenant": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 555,
+            "404:proposal_not_found": 555
+          },
+          "median_200_p95_ms": 1024.84,
+          "median_200_rps": 167.38
+        },
+        "duplicate_approval": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "409:invalid_approval_transition": 1098,
+            "200:ok": 12
+          },
+          "median_200_p95_ms": 1403.22,
+          "median_200_rps": 96.94
+        },
+        "duplicate_execute": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 1110
+          },
+          "median_200_p95_ms": 1578.54,
+          "median_200_rps": 122.23
+        },
+        "stale": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "409:stale_state_version": 1110
+          },
+          "median_200_p95_ms": 1231.96,
+          "median_200_rps": 156.08
+        }
+      }
+    },
+    "postgres": {
+      "batches": 72,
+      "requests": 6660,
+      "invariants_passed": 72,
+      "levels": {
+        "20": {
+          "batches": 18,
+          "requests": 360,
+          "pooled_p95_ms": 158.943,
+          "median_batch_rps": 162.32
+        },
+        "50": {
+          "batches": 18,
+          "requests": 900,
+          "pooled_p95_ms": 323.926,
+          "median_batch_rps": 176.3
+        },
+        "100": {
+          "batches": 18,
+          "requests": 1800,
+          "pooled_p95_ms": 558.129,
+          "median_batch_rps": 186.41
+        },
+        "200": {
+          "batches": 18,
+          "requests": 3600,
+          "pooled_p95_ms": 1142.874,
+          "median_batch_rps": 208.92
+        }
+      },
+      "cases": {
+        "after_effect": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 1110
+          },
+          "median_200_p95_ms": 1210.57,
+          "median_200_rps": 146.68
+        },
+        "budget": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 228,
+            "409:insufficient_synthetic_budget": 882
+          },
+          "median_200_p95_ms": 894.27,
+          "median_200_rps": 207.96
+        },
+        "cross_tenant": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 555,
+            "404:proposal_not_found": 555
+          },
+          "median_200_p95_ms": 763.11,
+          "median_200_rps": 241.88
+        },
+        "duplicate_approval": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "409:invalid_approval_transition": 1098,
+            "200:ok": 12
+          },
+          "median_200_p95_ms": 760.62,
+          "median_200_rps": 245.43
+        },
+        "duplicate_execute": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "200:ok": 1110
+          },
+          "median_200_p95_ms": 1156.28,
+          "median_200_rps": 159.42
+        },
+        "stale": {
+          "batches": 12,
+          "requests": 1110,
+          "outcomes": {
+            "409:stale_state_version": 1110
+          },
+          "median_200_p95_ms": 883.12,
+          "median_200_rps": 209.87
+        }
+      }
+    }
+  },
+  "delta_200": {
+    "median_batch_rps_pct": 69.15,
+    "pooled_p95_pct": -22.43
+  }
+}

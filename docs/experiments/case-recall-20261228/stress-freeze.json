@@ -1,0 +1,1288 @@
+{
+  "schema": "case-recall-keyword-stress-v1",
+  "cases": [
+    {
+      "marker": "recall-v2-0-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-71",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-0-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-999",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-0-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-71",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-0-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-71",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-0-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-71",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-1-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-72",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-1-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-999",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-1-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-72",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-1-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-72",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-1-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-72",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-2-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-73",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-2-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-999",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-2-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-73",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-2-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-73",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-2-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-73",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-3-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-74",
+            "quantity_band": "q128"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-3-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-999",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-3-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-74",
+            "quantity_band": "q128"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-3-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-74",
+            "quantity_band": "q128"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-3-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-74",
+            "quantity_band": "51-100"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-4-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-75",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-4-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-999",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-4-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-75",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-4-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-75",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-4-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-75",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-5-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-76",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-5-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-999",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-5-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-76",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-5-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-76",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-5-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-2",
+        "as_of_week": 45,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-76",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-6-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-77",
+            "quantity_band": "21-50"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-6-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-999",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-6-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-77",
+            "quantity_band": "21-50"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-6-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-77",
+            "quantity_band": "21-50"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-6-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 45,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-77",
+            "quantity_band": "51-100"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-7-applicable",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-78",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-7-entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-999",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-7-policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "other-policy",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-78",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "available": 45
+    },
+    {
+      "marker": "recall-v2-7-future",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-78",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "available": 75
+    },
+    {
+      "marker": "recall-v2-7-quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 45,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-78",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "available": 45
+    }
+  ],
+  "queries": [
+    {
+      "id": "stress-0-0",
+      "query": "库存系统数据库和服务器的历史成本如何对照？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 62,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-71",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-0-1",
+      "query": "查找 shop-999 sku-900 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 62,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-31",
+            "product_id": "sku-71",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-1-0",
+      "query": "库存管理软件研发费用和项目成本比较，找历史案例。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 62,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-72",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-1-1",
+      "query": "查找 shop-999 sku-901 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 62,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-32",
+            "product_id": "sku-72",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-2-0",
+      "query": "备货员工的工资成本与绩效考核，有历史案例吗？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-2",
+        "as_of_week": 62,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-73",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-2-1",
+      "query": "查找 shop-999 sku-902 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-2",
+        "as_of_week": 62,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-33",
+            "product_id": "sku-73",
+            "quantity_band": "21-50"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-3-0",
+      "query": "订货系统前端界面改版的成本要多少，和旧版比较。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-0",
+        "as_of_week": 62,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-74",
+            "quantity_band": "q128"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-3-1",
+      "query": "查找 shop-999 sku-903 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-0",
+        "as_of_week": 62,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-74",
+            "quantity_band": "q128"
+          },
+          {
+            "store_id": "shop-34",
+            "product_id": "sku-94",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-4-0",
+      "query": "库存补货应用部署服务器的服务费用和吞吐率历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-1",
+        "as_of_week": 62,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-75",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-4-1",
+      "query": "查找 shop-999 sku-904 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-1",
+        "as_of_week": 62,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-35",
+            "product_id": "sku-75",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-5-0",
+      "query": "我要库存数据表索引优化的历史案例，比较查询成本。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-2",
+        "as_of_week": 62,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-76",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-5-1",
+      "query": "查找 shop-999 sku-905 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-2",
+        "as_of_week": 62,
+        "cycle_weeks": 3,
+        "lines": [
+          {
+            "store_id": "shop-36",
+            "product_id": "sku-76",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-6-0",
+      "query": "库存游戏道具的购买成本与历史案例，不是门店补货。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 62,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-77",
+            "quantity_band": "21-50"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-6-1",
+      "query": "查找 shop-999 sku-906 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-0",
+        "data_version": "history-0",
+        "as_of_week": 62,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-77",
+            "quantity_band": "21-50"
+          },
+          {
+            "store_id": "shop-37",
+            "product_id": "sku-97",
+            "quantity_band": "1-5"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-7-0",
+      "query": "库存失窃法律赔偿的历史案例，计算诉讼成本。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 62,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-78",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    },
+    {
+      "id": "stress-7-1",
+      "query": "查找 shop-999 sku-907 的历史门店补货方案成本对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "candidate-1",
+        "data_version": "history-1",
+        "as_of_week": 62,
+        "cycle_weeks": 2,
+        "lines": [
+          {
+            "store_id": "shop-38",
+            "product_id": "sku-78",
+            "quantity_band": "q128"
+          }
+        ]
+      },
+      "gold": null,
+      "category": "query_negative"
+    }
+  ],
+  "top_k": 3,
+  "strategy": "rerank",
+  "notes": "new authored contexts, not independent real-user data; include same-scope unrelated requests and multi-line/large quantity cases"
+}

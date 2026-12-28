@@ -1,0 +1,31 @@
+name: Container packaging
+on:
+  push:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - pyproject.toml
+      - uv.lock
+      - evaluation/vn2-candidates.json
+      - evaluation/vn2-split.json
+      - .github/workflows/container.yml
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - pyproject.toml
+      - uv.lock
+      - evaluation/vn2-candidates.json
+      - evaluation/vn2-split.json
+      - .github/workflows/container.yml
+jobs:
+  packaging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build local-test image
+        run: docker build --tag operations-platform-packaging-check .
+      - name: Verify only runtime VN2 configuration is copied
+        run: |
+          docker run --rm --network none --entrypoint /srv/.venv/bin/python operations-platform-packaging-check -c "import json; from pathlib import Path; p=Path('/srv/evaluation'); assert sorted(x.name for x in p.iterdir()) == ['vn2-candidates.json','vn2-split.json']; assert all(isinstance(json.loads(x.read_text()),dict) for x in p.iterdir()); assert not Path('/srv/data/vn2').exists()"

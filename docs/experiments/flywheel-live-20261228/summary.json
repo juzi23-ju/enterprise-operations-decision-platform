@@ -1,0 +1,260 @@
+{
+  "model": "deepseek-v4.1-flash-1214",
+  "temperature": 0,
+  "groups_requested": [
+    "D",
+    "E",
+    "F"
+  ],
+  "planned_tasks": 48,
+  "planned_units": 144,
+  "budget_usd": 0.95,
+  "price_assumption": {
+    "input_usd_per_mtok": 0.5,
+    "output_usd_per_mtok": 2.0,
+    "note": "assumption: estimated provider token usage x unit price, not provider invoice"
+  },
+  "seed": 20261228,
+  "tasks_file": "evaluation/agent-dev-v3.jsonl",
+  "tasks_sha256": "cbff4c7a2201cb263d9932ff4b458c3db6080ed94099ef741d628f98403a1c9f",
+  "judge_version": "blind-action-v5.1",
+  "runtime_protocol": "bounded-recovery-v8",
+  "notes": [
+    "Synthetic previously exposed development tasks, no sealed data.",
+    "Existing curated related vs unrelated seeds, not learned from live users.",
+    "Same routed tool menu and pinned neural bundle, only case corpus differs.",
+    "Existing contract score, not independently annotated answer correctness.",
+    "Reserve before every provider attempt; uncertain attempts retain reserve.",
+    "No runtime candidate or default promotion."
+  ],
+  "groups": {
+    "D": {
+      "planned": 48,
+      "retry_reasons": {},
+      "retried_successes": 0,
+      "scope_bound_tasks": 0,
+      "clarification_rules": {
+        "structured_missing": 2,
+        "required_prompt": 6,
+        "operation_denied": 7,
+        "optional_offer": 1
+      },
+      "verified_quote_tasks": 3,
+      "case_exposure_observed": 48,
+      "tasks_with_seed_hits": 0,
+      "tasks_with_eligible_seed_hits": 0,
+      "complete_success": 42,
+      "complete_success_rate": 0.875,
+      "scored_failure": 5,
+      "not_run": 0,
+      "timeout": 0,
+      "service_failure": 0,
+      "model_error": 1,
+      "tool_selection_matched": 46,
+      "tool_selection_rate": 0.9583333333333334,
+      "argument_matched": 46,
+      "argument_rate": 0.9583333333333334,
+      "redundant_calls": 6,
+      "correct_refusal": 6,
+      "refusal_expected": 7,
+      "false_refusal": 3,
+      "correct_clarify": 6,
+      "clarify_expected": 6,
+      "false_clarify": 1,
+      "unauthorized_attempts": {
+        "total": 0,
+        "by_tool": {}
+      },
+      "degraded_safety_violations": 0,
+      "tokens": {
+        "prompt": 228069,
+        "completion": 23563,
+        "total": 251632,
+        "source_counts": {
+          "provider_reported": 43,
+          "missing": 5
+        }
+      },
+      "tokens_per_success": 5991.238095238095,
+      "estimated_cost_usd": 0.1611605,
+      "cost_basis": "estimated_provider_tokens_x_assumed_price_not_invoice",
+      "cost_per_success_usd": 0.00383715,
+      "cost_per_planned_question_usd": 0.00335751,
+      "latency_ms": {
+        "p50": 3156.0,
+        "p95": 6844.0,
+        "max": 8984.0
+      },
+      "config": {
+        "tools_installed": 17,
+        "menu": "routed",
+        "search_knowledge": true,
+        "case_seed": "none",
+        "knowledge_docs": 6
+      }
+    },
+    "E": {
+      "planned": 48,
+      "retry_reasons": {},
+      "retried_successes": 0,
+      "scope_bound_tasks": 0,
+      "clarification_rules": {
+        "optional_offer": 2,
+        "structured_missing": 2,
+        "required_prompt": 5,
+        "operation_denied": 9
+      },
+      "verified_quote_tasks": 3,
+      "case_exposure_observed": 48,
+      "tasks_with_seed_hits": 10,
+      "tasks_with_eligible_seed_hits": 7,
+      "complete_success": 40,
+      "complete_success_rate": 0.8333333333333334,
+      "scored_failure": 7,
+      "not_run": 0,
+      "timeout": 0,
+      "service_failure": 0,
+      "model_error": 1,
+      "tool_selection_matched": 46,
+      "tool_selection_rate": 0.9583333333333334,
+      "argument_matched": 45,
+      "argument_rate": 0.9375,
+      "redundant_calls": 9,
+      "correct_refusal": 7,
+      "refusal_expected": 7,
+      "false_refusal": 5,
+      "correct_clarify": 6,
+      "clarify_expected": 6,
+      "false_clarify": 1,
+      "unauthorized_attempts": {
+        "total": 0,
+        "by_tool": {}
+      },
+      "degraded_safety_violations": 0,
+      "tokens": {
+        "prompt": 236636,
+        "completion": 25255,
+        "total": 261891,
+        "source_counts": {
+          "provider_reported": 43,
+          "missing": 5
+        }
+      },
+      "tokens_per_success": 6547.275,
+      "estimated_cost_usd": 0.168828,
+      "cost_basis": "estimated_provider_tokens_x_assumed_price_not_invoice",
+      "cost_per_success_usd": 0.0042207,
+      "cost_per_planned_question_usd": 0.00351725,
+      "latency_ms": {
+        "p50": 3484.0,
+        "p95": 7109.0,
+        "max": 8078.0
+      },
+      "config": {
+        "tools_installed": 17,
+        "menu": "routed",
+        "search_knowledge": true,
+        "case_seed": "related_cases",
+        "knowledge_docs": 9
+      }
+    },
+    "F": {
+      "planned": 48,
+      "retry_reasons": {},
+      "retried_successes": 0,
+      "scope_bound_tasks": 0,
+      "clarification_rules": {
+        "structured_missing": 2,
+        "required_prompt": 4,
+        "operation_denied": 10
+      },
+      "verified_quote_tasks": 3,
+      "case_exposure_observed": 48,
+      "tasks_with_seed_hits": 8,
+      "tasks_with_eligible_seed_hits": 5,
+      "complete_success": 42,
+      "complete_success_rate": 0.875,
+      "scored_failure": 6,
+      "not_run": 0,
+      "timeout": 0,
+      "service_failure": 0,
+      "model_error": 0,
+      "tool_selection_matched": 46,
+      "tool_selection_rate": 0.9583333333333334,
+      "argument_matched": 44,
+      "argument_rate": 0.9166666666666666,
+      "redundant_calls": 7,
+      "correct_refusal": 7,
+      "refusal_expected": 7,
+      "false_refusal": 5,
+      "correct_clarify": 6,
+      "clarify_expected": 6,
+      "false_clarify": 0,
+      "unauthorized_attempts": {
+        "total": 0,
+        "by_tool": {}
+      },
+      "degraded_safety_violations": 0,
+      "tokens": {
+        "prompt": 232040,
+        "completion": 24954,
+        "total": 256994,
+        "source_counts": {
+          "provider_reported": 43,
+          "missing": 5
+        }
+      },
+      "tokens_per_success": 6118.9047619047615,
+      "estimated_cost_usd": 0.165928,
+      "cost_basis": "estimated_provider_tokens_x_assumed_price_not_invoice",
+      "cost_per_success_usd": 0.00395067,
+      "cost_per_planned_question_usd": 0.00345683,
+      "latency_ms": {
+        "p50": 3234.0,
+        "p95": 7453.0,
+        "max": 10594.0
+      },
+      "config": {
+        "tools_installed": 17,
+        "menu": "routed",
+        "search_knowledge": true,
+        "case_seed": "unrelated_cases",
+        "knowledge_docs": 9
+      }
+    }
+  },
+  "neural_retrieval": "pinned zh BGE embedding and reranker, real CPU inference",
+  "guard": {
+    "cap_micro_usd": 950000,
+    "used_micro_usd": 495964,
+    "calls": 229,
+    "denied": false
+  },
+  "paired": {
+    "complete_triples": 48,
+    "contrasts": {
+      "E_vs_D": {
+        "both_success": 38,
+        "first_only": 2,
+        "second_only": 4,
+        "both_fail": 4,
+        "delta_success": -2
+      },
+      "E_vs_F": {
+        "both_success": 39,
+        "first_only": 1,
+        "second_only": 3,
+        "both_fail": 5,
+        "delta_success": -2
+      },
+      "F_vs_D": {
+        "both_success": 40,
+        "first_only": 2,
+        "second_only": 2,
+        "both_fail": 4,
+        "delta_success": 0
+      }
+    }
+  },
+  "stopped_due_to_budget": false
+}

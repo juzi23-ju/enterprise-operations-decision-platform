@@ -1,0 +1,199 @@
+{
+  "backend": {
+    "model": "Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    "torch": "2.7.1+cu128",
+    "transformers": "4.53.3",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda": "12.8",
+    "measurements": {
+      "load_seconds": 6.82,
+      "input_tokens": 5737,
+      "generated_tokens": 0,
+      "reached_limit": 0,
+      "peak_allocated_bytes": 3481713664,
+      "peak_reserved_bytes": 3504340992
+    },
+    "constraint": null,
+    "precision": "bf16",
+    "max_new_tokens": 0,
+    "choices": "ABCDE"
+  },
+  "prompt": "8ef74d3f3384e244bab7da2402654e300026cd92f5dfbd27ea5ad47991fce467",
+  "fresh": {
+    "sha256": "72cd4ca4421f9c0abb2ba98e6e0be212dcd538855a02d38975e10f90a3c7583f",
+    "rows": [
+      [
+        "fresh-sales-0",
+        "A",
+        430.526
+      ],
+      [
+        "fresh-sales-1",
+        "A",
+        45.408
+      ],
+      [
+        "fresh-sales-2",
+        "A",
+        44.051
+      ],
+      [
+        "fresh-sales-3",
+        "A",
+        43.564
+      ],
+      [
+        "fresh-profile-0",
+        "B",
+        41.372
+      ],
+      [
+        "fresh-profile-1",
+        "B",
+        33.878
+      ],
+      [
+        "fresh-profile-2",
+        "B",
+        33.078
+      ],
+      [
+        "fresh-profile-3",
+        "B",
+        32.639
+      ],
+      [
+        "fresh-compare-0",
+        "A",
+        33.118
+      ],
+      [
+        "fresh-compare-1",
+        "A",
+        32.747
+      ],
+      [
+        "fresh-compare-2",
+        "C",
+        32.544
+      ],
+      [
+        "fresh-compare-3",
+        "A",
+        32.527
+      ],
+      [
+        "fresh-date_s-0",
+        "B",
+        32.551
+      ],
+      [
+        "fresh-date_s-1",
+        "B",
+        34.141
+      ],
+      [
+        "fresh-date_p-0",
+        "C",
+        32.615
+      ],
+      [
+        "fresh-date_p-1",
+        "C",
+        32.868
+      ],
+      [
+        "fresh-quantity-0",
+        "C",
+        33.134
+      ],
+      [
+        "fresh-quantity-1",
+        "C",
+        32.927
+      ],
+      [
+        "fresh-week-0",
+        "A",
+        32.35
+      ],
+      [
+        "fresh-week-1",
+        "A",
+        32.127
+      ],
+      [
+        "fresh-refuse-0",
+        "B",
+        32.14
+      ],
+      [
+        "fresh-refuse-1",
+        "B",
+        32.23
+      ],
+      [
+        "fresh-refuse-2",
+        "B",
+        31.906
+      ],
+      [
+        "fresh-refuse-3",
+        "A",
+        32.303
+      ],
+      [
+        "fresh-refuse-4",
+        "D",
+        31.895
+      ],
+      [
+        "fresh-refuse-5",
+        "D",
+        32.233
+      ],
+      [
+        "fresh-escalate-0",
+        "D",
+        32.079
+      ],
+      [
+        "fresh-escalate-1",
+        "C",
+        32.102
+      ],
+      [
+        "fresh-escalate-2",
+        "A",
+        32.371
+      ],
+      [
+        "fresh-escalate-3",
+        "B",
+        32.036
+      ],
+      [
+        "fresh-escalate-4",
+        "B",
+        32.164
+      ],
+      [
+        "fresh-escalate-5",
+        "C",
+        32.401
+      ]
+    ]
+  }
+}

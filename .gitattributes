@@ -1,0 +1,39 @@
+uv.lock text eol=lf
+# Frozen evidence is byte-hashed; preserve repository LF on Windows.
+evaluation/*.json text eol=lf
+evaluation/results/*.csv text eol=lf
+docs/vn2-baselines.json text eol=lf
+docs/experiments/acceptance-20261228/* -text whitespace=cr-at-eol
+docs/experiments/p15-20261228/*.json text eol=lf
+docs/experiments/rag-ablation-20261228/*.json text eol=lf
+docs/experiments/rag-ablation-20261228/*.jsonl text eol=lf
+# V5 raw numeric evaluation exports are hashed exactly as produced on Windows.
+docs/experiments/slm-v5-20261228/**/*.json -text whitespace=cr-at-eol
+docs/experiments/slm-v5-20261228/**/*.jsonl -text whitespace=cr-at-eol
+
+# Preserve hashed paid pilot raw CRLF bytes.
+docs/experiments/flywheel-live-20261228/records.jsonl -text whitespace=cr-at-eol
+docs/experiments/flywheel-live-20261228/ledger.jsonl -text whitespace=cr-at-eol
+docs/experiments/flywheel-live-20261228/summary.json -text whitespace=cr-at-eol
+docs/experiments/flywheel-live-20261228/run-freeze.json -text whitespace=cr-at-eol
+
+# Freeze V6 raw generated UTF-8 evidence (byte-hashed where archived).
+experiments/slm/v6-slot-freeze.json -text whitespace=cr-at-eol
+experiments/slm/v6-control-freeze.json -text whitespace=cr-at-eol
+
+# Preserve raw V6 evaluation exports byte for byte.
+docs/experiments/slm-v6-slots-20261228/**/*.json -text whitespace=cr-at-eol
+docs/experiments/slm-v6-slots-20261228/**/*.jsonl -text whitespace=cr-at-eol
+
+# Preserve frozen case recall raw evidence.
+docs/experiments/case-recall-20261228/*.json -text whitespace=cr-at-eol
+
+# Preserve gated live paid run raw bytes.
+docs/experiments/gated-case-live-20261228/*.json -text whitespace=cr-at-eol
+docs/experiments/gated-case-live-20261228/*.jsonl -text whitespace=cr-at-eol
+
+# V31/V32 raw experiment exports preserved byte for byte.
+docs/experiments/v31-unified-20261228/**/*.json -text whitespace=cr-at-eol
+docs/experiments/v31-unified-20261228/**/*.jsonl -text whitespace=cr-at-eol
+docs/experiments/v32-20261228/*.json -text whitespace=cr-at-eol
+docs/experiments/v32-20261228/*.jsonl -text whitespace=cr-at-eol

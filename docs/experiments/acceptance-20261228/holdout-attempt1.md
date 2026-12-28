@@ -1,0 +1,1 @@
+Initial attempt exited 1 during source CSV parsing (KeyError: week_idx); no policy was evaluated. Adapter corrected using frozen ETL _parse_fact; synthetic schema/parity/future perturbation checks reran, then evaluator re-frozen. Original attempt hashes are in holdout-freeze.json; no candidate selection changed. One completed evaluation.

@@ -1,0 +1,11 @@
+{
+  "data_origin": "synthetic:exposed_v32_development",
+  "task_count": 20,
+  "prior_combined_prompt_blocked_unique_tasks": 4,
+  "raw_query_blocked_after_fix_unique_tasks": 0,
+  "prior_bare_source_answers": 5,
+  "reformatted_verified_source_answers": 5,
+  "negative_or_already_cited_answers_reformatted": 0,
+  "provider_calls": 0,
+  "scope": "Offline formatting and input-policy replay only; no new model task accuracy."
+}

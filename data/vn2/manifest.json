@@ -1,0 +1,435 @@
+{
+  "data_origin": "real:vn2",
+  "output_hash": "a0fef00a184ef9ee4154f8bbb24498f92443d0688f0c74198678fcd334ab26ae",
+  "quality": {
+    "duplicate_keys": 0,
+    "initial_in_transit_total": 1699,
+    "initial_on_hand_total": 2225,
+    "null_values": 0,
+    "out_of_stock_pct": 11.1832,
+    "out_of_stock_rows": 10517,
+    "products": 297,
+    "rows": 94043,
+    "store_products": 599,
+    "stores": 67,
+    "week_max": 157,
+    "week_min": 1,
+    "weeks": 157,
+    "zero_sales_pct": 43.1866,
+    "zero_sales_rows": 40614
+  },
+  "rule_version": "vn2-etl-v1",
+  "schema_version": "vn2-dataset-v1",
+  "sealed": {
+    "ingested": false,
+    "note": "identity and pinned hash from package manifest only; content never opened",
+    "path": "01-vn2-derived/sealed/eval_demand_long.csv",
+    "readable": false,
+    "rows": 4792,
+    "sealed": true,
+    "sha256": "573c3bcd37a01f7c4be4ee8a83b46e2463d8da0cb03a690f7ba173d3214e55b5"
+  },
+  "source_files": {
+    "01-vn2-derived/dim_combo.csv": {
+      "columns": [
+        "combo_id",
+        "store_id",
+        "product_id",
+        "data_origin"
+      ],
+      "rows": 599,
+      "sha256": "d041a5a6fbb541c9a9b0f9884e0a08b0be498ea156ea4d27e3a6a5c80285af40",
+      "table": "dim_combo"
+    },
+    "01-vn2-derived/dim_product.csv": {
+      "columns": [
+        "product_id",
+        "product_group",
+        "division",
+        "department",
+        "department_group",
+        "data_origin"
+      ],
+      "rows": 297,
+      "sha256": "622e25c448d37cdeb0f1f02811953efe5fe086e2ae9224e246237d3ed3dc8f35",
+      "table": "dim_product"
+    },
+    "01-vn2-derived/dim_store.csv": {
+      "columns": [
+        "store_id",
+        "store_format",
+        "format",
+        "data_origin"
+      ],
+      "rows": 67,
+      "sha256": "1600ecd84e281f59db204afdac7f096090257349ebcd3387e87dab4c7720f8e3",
+      "table": "dim_store"
+    },
+    "01-vn2-derived/fact_weekly_sales.csv": {
+      "columns": [
+        "combo_id",
+        "store_id",
+        "product_id",
+        "week_date",
+        "units_sold",
+        "in_stock",
+        "data_origin"
+      ],
+      "rows": 94043,
+      "sha256": "6480a66d92f2f7a4ac328e0b2ed654be78cefc4bdbe49e6e7c2f3c04bead741c",
+      "table": "fact_weekly_sales"
+    },
+    "01-vn2-derived/inventory_initial.csv": {
+      "columns": [
+        "combo_id",
+        "store_id",
+        "product_id",
+        "end_inventory",
+        "in_transit_w1",
+        "in_transit_w2",
+        "data_origin"
+      ],
+      "rows": 599,
+      "sha256": "250a37ab6909f110e096b8eb3c959cea2c25c53be7879ec6a231489075a021ab",
+      "table": "inventory_initial"
+    }
+  },
+  "tables": {
+    "dim_combo": {
+      "columns": [
+        "combo_id",
+        "store_id",
+        "product_id",
+        "data_origin"
+      ],
+      "data_origin": "real:vn2",
+      "file": "dim_combo.csv",
+      "granularity": "store_id x product_id",
+      "rows": 599,
+      "schema_mapping": {
+        "dropped_extra_columns": [],
+        "retained_extra_columns": [
+          "combo_id",
+          "data_origin"
+        ]
+      },
+      "sha256": "fd9af059ae378b0e8989cd0686dac4a07ec24a8faa2fc0b5673e5a10688a13d4",
+      "unique_key": [
+        "store_id",
+        "product_id"
+      ]
+    },
+    "dim_product": {
+      "columns": [
+        "product_id",
+        "product_group",
+        "division",
+        "department",
+        "department_group",
+        "data_origin"
+      ],
+      "data_origin": "real:vn2",
+      "file": "dim_product.csv",
+      "granularity": "product_id",
+      "rows": 297,
+      "schema_mapping": {
+        "dropped_extra_columns": [],
+        "retained_extra_columns": [
+          "product_group",
+          "division",
+          "department",
+          "department_group",
+          "data_origin"
+        ]
+      },
+      "sha256": "9d7f5ad5a8fb0d5a90ae47382e6ce541f671b7652c2039a9188964b5e25f5766",
+      "unique_key": [
+        "product_id"
+      ]
+    },
+    "dim_store": {
+      "columns": [
+        "store_id",
+        "store_format",
+        "format",
+        "data_origin"
+      ],
+      "data_origin": "real:vn2",
+      "file": "dim_store.csv",
+      "granularity": "store_id",
+      "rows": 67,
+      "schema_mapping": {
+        "dropped_extra_columns": [],
+        "retained_extra_columns": [
+          "store_format",
+          "format",
+          "data_origin"
+        ]
+      },
+      "sha256": "56c65094c68e25ad27ec21cf7f6bbfb9d4610786ccb9c49cf51dd5dd7b46a7c1",
+      "unique_key": [
+        "store_id"
+      ]
+    },
+    "fact_weekly_sales": {
+      "columns": [
+        "store_id",
+        "product_id",
+        "week_idx",
+        "sales_qty",
+        "in_stock",
+        "combo_id",
+        "data_origin"
+      ],
+      "data_origin": "real:vn2",
+      "file": "fact_weekly_sales.csv",
+      "granularity": "store_id x product_id x week_idx",
+      "rows": 94043,
+      "schema_mapping": {
+        "column_mapping": {
+          "sales_qty": "units_sold",
+          "week_idx": "week_date"
+        },
+        "dropped_extra_columns": [],
+        "retained_extra_columns": [
+          "combo_id",
+          "data_origin"
+        ]
+      },
+      "sha256": "85ef490cd98293234d908729ead8ef48988be54b70ac577d14fd905393d47e79",
+      "unique_key": [
+        "store_id",
+        "product_id",
+        "week_idx"
+      ]
+    },
+    "inventory_initial": {
+      "columns": [
+        "store_id",
+        "product_id",
+        "on_hand_qty",
+        "in_transit_qty",
+        "in_transit_w1",
+        "in_transit_w2",
+        "combo_id",
+        "data_origin"
+      ],
+      "data_origin": "real:vn2",
+      "file": "inventory_initial.csv",
+      "granularity": "store_id x product_id",
+      "rows": 599,
+      "schema_mapping": {
+        "column_mapping": {
+          "in_transit_qty": "in_transit_w1 + in_transit_w2",
+          "on_hand_qty": "end_inventory"
+        },
+        "dropped_extra_columns": [],
+        "retained_extra_columns": [
+          "combo_id",
+          "data_origin"
+        ],
+        "transit_bucket_columns": [
+          "in_transit_w1",
+          "in_transit_w2"
+        ]
+      },
+      "sha256": "134e1e38cc52f16286e774a98328f40bbf28f0184eb3a32d7218f4c966ffee2e",
+      "unique_key": [
+        "store_id",
+        "product_id"
+      ]
+    }
+  },
+  "time_splits": {
+    "development": {
+      "from_week": 1,
+      "to_week": 109
+    },
+    "history": {
+      "from_week": 1,
+      "to_week": 157
+    },
+    "holdout": {
+      "from_week": 134,
+      "to_week": 157
+    },
+    "official_replay": {
+      "ingested": false,
+      "isolated": true,
+      "note": "official sealed evaluation window is never ingested by the history ETL",
+      "readable": false
+    },
+    "status": "pre_registered",
+    "validation": {
+      "from_week": 110,
+      "to_week": 133
+    },
+    "week_index_base": 1
+  },
+  "week_date_map": {
+    "derived": true,
+    "rule": "sorted_unique_week_date_1_based",
+    "source_column": "week_date",
+    "week_index_base": 1,
+    "weeks": {
+      "2021-04-12": 1,
+      "2021-04-19": 2,
+      "2021-04-26": 3,
+      "2021-05-03": 4,
+      "2021-05-10": 5,
+      "2021-05-17": 6,
+      "2021-05-24": 7,
+      "2021-05-31": 8,
+      "2021-06-07": 9,
+      "2021-06-14": 10,
+      "2021-06-21": 11,
+      "2021-06-28": 12,
+      "2021-07-05": 13,
+      "2021-07-12": 14,
+      "2021-07-19": 15,
+      "2021-07-26": 16,
+      "2021-08-02": 17,
+      "2021-08-09": 18,
+      "2021-08-16": 19,
+      "2021-08-23": 20,
+      "2021-08-30": 21,
+      "2021-09-06": 22,
+      "2021-09-13": 23,
+      "2021-09-20": 24,
+      "2021-09-27": 25,
+      "2021-10-04": 26,
+      "2021-10-11": 27,
+      "2021-10-18": 28,
+      "2021-10-25": 29,
+      "2021-11-01": 30,
+      "2021-11-08": 31,
+      "2021-11-15": 32,
+      "2021-11-22": 33,
+      "2021-11-29": 34,
+      "2021-12-06": 35,
+      "2021-12-13": 36,
+      "2021-12-20": 37,
+      "2021-12-27": 38,
+      "2022-01-03": 39,
+      "2022-01-10": 40,
+      "2022-01-17": 41,
+      "2022-01-24": 42,
+      "2022-01-31": 43,
+      "2022-02-07": 44,
+      "2022-02-14": 45,
+      "2022-02-21": 46,
+      "2022-02-28": 47,
+      "2022-03-07": 48,
+      "2022-03-14": 49,
+      "2022-03-21": 50,
+      "2022-03-28": 51,
+      "2022-04-04": 52,
+      "2022-04-11": 53,
+      "2022-04-18": 54,
+      "2022-04-25": 55,
+      "2022-05-02": 56,
+      "2022-05-09": 57,
+      "2022-05-16": 58,
+      "2022-05-23": 59,
+      "2022-05-30": 60,
+      "2022-06-06": 61,
+      "2022-06-13": 62,
+      "2022-06-20": 63,
+      "2022-06-27": 64,
+      "2022-07-04": 65,
+      "2022-07-11": 66,
+      "2022-07-18": 67,
+      "2022-07-25": 68,
+      "2022-08-01": 69,
+      "2022-08-08": 70,
+      "2022-08-15": 71,
+      "2022-08-22": 72,
+      "2022-08-29": 73,
+      "2022-09-05": 74,
+      "2022-09-12": 75,
+      "2022-09-19": 76,
+      "2022-09-26": 77,
+      "2022-10-03": 78,
+      "2022-10-10": 79,
+      "2022-10-17": 80,
+      "2022-10-24": 81,
+      "2022-10-31": 82,
+      "2022-11-07": 83,
+      "2022-11-14": 84,
+      "2022-11-21": 85,
+      "2022-11-28": 86,
+      "2022-12-05": 87,
+      "2022-12-12": 88,
+      "2022-12-19": 89,
+      "2022-12-26": 90,
+      "2023-01-02": 91,
+      "2023-01-09": 92,
+      "2023-01-16": 93,
+      "2023-01-23": 94,
+      "2023-01-30": 95,
+      "2023-02-06": 96,
+      "2023-02-13": 97,
+      "2023-02-20": 98,
+      "2023-02-27": 99,
+      "2023-03-06": 100,
+      "2023-03-13": 101,
+      "2023-03-20": 102,
+      "2023-03-27": 103,
+      "2023-04-03": 104,
+      "2023-04-10": 105,
+      "2023-04-17": 106,
+      "2023-04-24": 107,
+      "2023-05-01": 108,
+      "2023-05-08": 109,
+      "2023-05-15": 110,
+      "2023-05-22": 111,
+      "2023-05-29": 112,
+      "2023-06-05": 113,
+      "2023-06-12": 114,
+      "2023-06-19": 115,
+      "2023-06-26": 116,
+      "2023-07-03": 117,
+      "2023-07-10": 118,
+      "2023-07-17": 119,
+      "2023-07-24": 120,
+      "2023-07-31": 121,
+      "2023-08-07": 122,
+      "2023-08-14": 123,
+      "2023-08-21": 124,
+      "2023-08-28": 125,
+      "2023-09-04": 126,
+      "2023-09-11": 127,
+      "2023-09-18": 128,
+      "2023-09-25": 129,
+      "2023-10-02": 130,
+      "2023-10-09": 131,
+      "2023-10-16": 132,
+      "2023-10-23": 133,
+      "2023-10-30": 134,
+      "2023-11-06": 135,
+      "2023-11-13": 136,
+      "2023-11-20": 137,
+      "2023-11-27": 138,
+      "2023-12-04": 139,
+      "2023-12-11": 140,
+      "2023-12-18": 141,
+      "2023-12-25": 142,
+      "2024-01-01": 143,
+      "2024-01-08": 144,
+      "2024-01-15": 145,
+      "2024-01-22": 146,
+      "2024-01-29": 147,
+      "2024-02-05": 148,
+      "2024-02-12": 149,
+      "2024-02-19": 150,
+      "2024-02-26": 151,
+      "2024-03-04": 152,
+      "2024-03-11": 153,
+      "2024-03-18": 154,
+      "2024-03-25": 155,
+      "2024-04-01": 156,
+      "2024-04-08": 157
+    }
+  },
+  "week_index_base": 1
+}

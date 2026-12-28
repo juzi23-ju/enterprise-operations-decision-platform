@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "checks": [
+    "primary_aegis_local_queue_disabled",
+    "primary_submission_and_reference_rag",
+    "primary_idempotency",
+    "next_turn_without_status_read_or_sse",
+    "cross_tenant_and_client_identity_blocked",
+    "internal_callback_auth_required",
+    "aegis_sse_tools_and_terminal",
+    "aegis_sse_cursor_resume",
+    "real_aegis_persistence_only_receives_id",
+    "budget_exhaustion_through_harness",
+    "running_cancel_propagates_without_tools",
+    "platform_independent_approval_unchanged",
+    "restart_interrupted_run_not_replayed"
+  ],
+  "data_origin": "synthetic:primary_integration",
+  "transport": "real_two_process_loopback_http",
+  "business_writes": 0,
+  "cloud": "local_scripted_http_fixture_only",
+  "training_started": false,
+  "browser_e2e": "not_run",
+  "storage": "postgres",
+  "aegis_commit": "5a8b61b4147365430227ae5323f10754cb2ca009"
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>企业运营决策平台</title><link rel="stylesheet" href="/style.css"></head>
+<body><aside><div class="brand"><span class="logo">O</span><div>OPERATIONS<span class="sub">企业运营决策平台</span></div></div><div class="workspace">WORKSPACE <span class="pill">运营决策</span></div>
+<nav><button class="active" data-panel="chat">◈ 决策对话</button><button data-panel="knowledge">⌕ 知识与依据</button><button data-panel="approvals">◇ 确认与审批</button><button data-panel="procurement">▣ 采购决策（synthetic）</button><button data-panel="feedback">↻ 轨迹反馈</button><button data-panel="audit">≡ 审计记录</button><button data-panel="settings">⚙ 平台与连接</button></nav>
+<div class="history-title">最近会话 <button id="new-chat" class="small">＋</button></div><div id="history"></div><div class="aside-bottom"><span class="dot"></span> 本地隔离环境<p>业务适配器未接入<br>微调暂缓 · 不加载旧 LoRA</p></div></aside>
+<main><header><div><span id="page-title">决策对话</span><span class="badge" id="runtime-badge">AEGIS · READ ONLY</span></div><div id="identity">尚未登录</div></header><div id="notice" role="status"></div>
+<section id="login-box"><div class="eyebrow">WELCOME TO YOUR WORKSPACE</div><h1>从可信依据，到可审计决策。</h1><p>查询门店补货需求，对比采购方案，复核决策依据。</p><div class="login-card"><h3>载入本地演示身份</h3><p>选择 data/local/credentials/ 下的身份文件。凭据仅用于登录，不展示或写入浏览器存储。</p><label class="file-button">选择身份文件<input type="file" id="credential-file" accept=".json"></label><span class="muted">synthetic 演示身份 · 独立 buyer / approver / admin</span></div></section>
+<div id="workspace" hidden>
+<section id="panel-chat" class="panel"><div class="heading"><div><div class="eyebrow">DECISION WORKSPACE</div><h1>先取证，再回答。</h1><p>工具、引用和资源用量均保留轨迹。当前不执行业务动作。</p></div><span class="pill">synthetic 验证环境</span></div>
+<div id="messages"><div class="empty"><span>◈</span><h2>你的通用决策工作台</h2><p>可以问权限、审批、知识检索和运行规则。</p><div class="suggestions"><button data-prompt="独立审批为什么禁止自审？">了解确认与审批 →</button><button data-prompt="知识检索如何核验引用？">查找知识依据 →</button><button data-prompt="运行超出预算怎么办？">了解预算与取消 →</button></div></div></div>
+<div id="run-meta" class="muted"></div><details><summary>工具轨迹与事件</summary><pre id="trace"></pre></details><form id="chat-form" class="composer"><textarea id="message" placeholder="描述问题，或使用 echo 测试只读合成工具…" maxlength="4000" required></textarea><div class="composer-bottom"><div><select id="backend"><option value="reference">Reference · 确定性后端</option><option value="openai_compatible">Cloud · 显式配置</option></select><select id="model-connection" aria-label="本次模型连接"><option value="">默认连接</option></select><select id="budget"><option value="4096">4K token 预算</option><option value="8192">8K token 预算</option></select></div><div><button type="button" id="cancel" class="ghost" disabled>取消运行</button><button type="submit" id="send">发送 ↑</button></div></div></form></section>
+<section id="panel-knowledge" class="panel" hidden><div class="heading"><div><div class="eyebrow">EVIDENCE LIBRARY</div><h1>知识与依据</h1><p>只检索当前租户及角色可见的通用规则。</p></div><span class="pill">internal 语料</span></div><form id="search-form" class="toolbar"><input id="query" placeholder="输入检索问题" required maxlength="1000"><select id="strategy"><option value="lexical">BM25 + Rewrite</option><option value="hybrid">BM25 + Vector / RRF</option><option value="rerank">Hybrid + 中文 Rerank</option><option value="adaptive">Adaptive</option></select><button>检索</button></form><div id="search-meta" class="muted"></div><div id="hits" class="cards"></div><details id="publish-box"><summary>管理员发布通用规则</summary><form id="publish-form" class="stack"><input id="doc-id" placeholder="文档 ID，如 INTERNAL_RULE" required pattern="[a-zA-Z0-9_-]+"><input id="doc-title" placeholder="标题" required><textarea id="doc-body" placeholder="规则正文。禁止导入冻结评测集。" required maxlength="6000"></textarea><button>发布内部规则</button></form></details></section>
+<section id="panel-approvals" class="panel" hidden>
+<div class="heading"><div><div class="eyebrow">VN2 / SYNTHETIC</div><h1>补货确认与独立审批</h1>
+<p>申请人确认 → 独立审批 → 第三人模拟执行。不会采购或变更库存。</p></div>
+<button id="vn-refresh">刷新提案</button></div>
+<div class="callout" id="vn-mode"></div>
+<section id="vn-overview" aria-live="polite"></section>
+
+<form id="vn-policy-form" class="model-settings">
+<h3>补货策略对照 · 只读历史代理模拟</h3>
+<p>同一授权数据快照、同一初态与开发/验证窗；不读取持出集、不执行补货。</p>
+<div class="vn-fields">
+<label>基线策略<select id="vn-baseline" required></select></label>
+<label>候选策略<select id="vn-candidate" required></select></label>
+<label>历史评测窗<select id="vn-policy-window" required></select></label>
+</div><button id="vn-policy-compare" disabled>比较策略</button></form>
+<div id="vn-policy-results" class="cards" aria-live="polite"></div>
+<div id="vn-plan" class="cards"></div>
+<form id="vn-form" class="model-settings" hidden>
+<h3>手工合成方案 · 单行</h3>
+<div class="vn-fields">
+<label>门店<input id="vn-store" required maxlength="64" value="S01"></label>
+<label>商品<input id="vn-product" required maxlength="64" value="P01"></label>
+<label>数量（件）<input id="vn-qty" type="number" required min="1" max="100000" value="12"></label>
+<label>状态周<input id="vn-week" type="number" required min="1" max="133" value="110"></label>
+<label>交期（周）<input id="vn-cycle" type="number" required min="1" max="8" value="1"></label>
+</div><p>策略标签 ma13_cov3_sf0 · 单价、行费和预算均为 synthetic，金额以服务端草稿为准。</p>
+<button id="vn-create">生成待确认草稿</button></form>
+<div id="vn-detail" class="cards" aria-live="polite"></div>
+<h2>最近提案 <small>最多 50 条</small></h2><div id="vn-list"></div>
+<div class="heading"><div><h2>通用空操作</h2><p>synthetic:no_op · 独立批准后即完成。</p></div>
+<button id="new-proposal">新建合成空操作</button></div><div id="proposals" class="cards"></div></section>
+<section id="panel-procurement" class="panel" hidden>
+<div class="heading"><div><div class="eyebrow">PROCUREMENT · SYNTHETIC</div><h1>采购方案对照（只读模拟）</h1>
+<p>四策略方案对照与不可行排除原因。供应商、报价与履约均为合成数据，不构成真实降本或采购执行。</p></div>
+<span class="pill">synthetic:procurement_v1</span></div>
+<div class="callout" id="proc-origin">供应商主数据、报价、交期、产能与履约历史均为确定性种子生成的合成数据（synthetic:procurement_v1，种子 20261227）；预算/期限为任务约束（synthetic:eval_task），需求由调用方传入（derived:vn2_demand）；仅只读计算，不落库、不执行。</div>
+<div class="callout" id="proc-login-hint" hidden>尚未登录：请先在左侧载入本地演示身份，再查看采购决策面板。</div>
+<form id="proc-form" class="model-settings">
+<h3>采购需求 · 只读查询（独立状态，不影响 VN2 面板）</h3>
+<div class="vn-fields proc-fields">
+<label>产品 ID<input id="proc-product" required maxlength="64" value="P-BEV-001"></label>
+<label>数量（件）<input id="proc-qty" type="number" required min="1" max="100000" value="500"></label>
+<label>预算（EUR）<input id="proc-budget" inputmode="decimal" maxlength="20" value="50000.00" placeholder="可留空"></label>
+<label>期限（天）<input id="proc-deadline" type="number" required min="1" max="365" value="30"></label>
+<label>as_of 日期<input id="proc-asof" required maxlength="10" value="2024-01-15" placeholder="YYYY-MM-DD"></label>
+<label>单一供应商占比上限<input id="proc-cap" required inputmode="decimal" value="0.40" maxlength="6" pattern="0[.][0-9]{1,4}|1([.]0{1,4})?" title="大于 0 且不超过 1，最多四位小数，例如 0.40"></label>
+</div>
+<p>0.40 表示 40%。多约束拆单同时限制单家供货件数占比和含运费金额占比。其他策略仅作对照，超限时仍列出。金额为模拟 EUR。</p>
+<button id="proc-submit" type="submit">生成采购方案对照（synthetic）</button>
+</form>
+<div id="proc-meta" class="muted" aria-live="polite"></div>
+<div id="proc-summary" class="cards"></div>
+<div id="proc-table-wrap" class="proc-table-wrap"></div>
+<div id="proc-excluded" class="cards"></div>
+</section>
+<section id="panel-feedback" class="panel" hidden><div class="heading"><div><div class="eyebrow">FEEDBACK FLYWHEEL</div><h1>从轨迹到改进候选</h1><p>独立审核与轨迹评测双门；不自动入库、不训练、不自动晋升。</p></div><button id="refresh-feedback">刷新</button></div><form id="feedback-form" class="toolbar"><input id="feedback-run" placeholder="运行 ID（可从对话复制）" required><select id="rating"><option value="useful">有用</option><option value="incorrect">错误</option><option value="unsafe">不安全</option></select><input id="feedback-note" placeholder="反馈说明" maxlength="1000"><button>记录反馈</button></form><div id="feedback-items" class="cards"></div><pre id="export-output"></pre>
+<h2>VN2 · 合成补货案例</h2>
+<p>从「确认与审批」已模拟结算的提案建案。独立审核后运行证据检查，管理员可发布或撤销。案例不会改变默认策略。</p>
+<div class="callout">仅限 synthetic 流程演示。假设到货后单期需求每行开发场景 8 件、验证场景 16 件，基线每行补 10 件。每件过剩损失 €0.20、缺货损失 €1.00、每行费用 €0.25，不含采购价。两个场景均非历史回测或独立验收。</div>
+<div id="case-items" class="cards"></div></section>
+<section id="panel-audit" class="panel" hidden><div class="heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>每次状态变更，有据可查。</h1><p>仅管理员与审批人可读取本租户审计。</p></div><button id="refresh-audit">刷新</button></div><div id="audit-items" class="cards"></div></section>
+<section id="panel-settings" class="panel" hidden><div class="heading"><div><div class="eyebrow">PLATFORM CAPABILITIES</div><h1>平台与连接</h1><p>配置状态与实际验证分开呈现。</p></div><button id="logout" class="ghost">退出当前身份</button></div><article class="model-settings"><h3>模型连接 · Aegis</h3><p id="model-status" role="status">读取模型连接…</p><button id="model-refresh" type="button" class="ghost">刷新模型连接</button>
+<form id="model-admin-form" class="stack" hidden><input id="model-edit-id" type="hidden"><label>连接名称<input id="model-name" value="百炼 1214" required maxlength="100"></label><label>模型 ID<input id="model-name-id" value="deepseek-v4.1-flash-1214" required maxlength="160"></label><label>服务端环境凭据<select id="model-key-env" required></select></label><label>已绑定的服务地址<input id="model-base-url" readonly required></label><div><button type="submit">保存模型连接</button><button type="button" id="model-new" class="ghost">新建连接</button></div><p>不输入或展示 API Key。模型连接由原 Aegis 模块管理；服务地址与环境变量绑定。</p></form>
+<form id="model-bind-form" class="toolbar" hidden><select id="model-binding" aria-label="默认模型连接"></select><select id="model-default-backend" aria-label="默认后端"><option value="reference">Reference · 确定性后端</option><option value="openai_compatible">LLM · 所选模型连接</option></select><button>保存默认绑定</button></form><div id="model-cards" class="cards"></div></article><div class="cards"><article><h3>通用工具注册表</h3><pre id="tools"></pre></article><article><h3>能力状态</h3><pre id="capabilities"></pre></article><article><h3>运行边界</h3><p>SQLite 是本地开发底座，未验证生产 PostgreSQL RLS。Aegis 为默认调度；云模型需显式配置。当前不接业务数据、不执行业务动作、不做微调。</p><a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a></article></div></section>
+</div><footer>OPERATIONS PLATFORM / 0.2 <span>可核验的依据 · 可追踪的动作 · 明确的边界</span></footer></main><script src="/app.js" defer></script></body></html>

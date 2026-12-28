@@ -1,0 +1,2 @@
+source-schema synthetic mapping check: PASS
+synthetic exact P3 parity: 6/6; future perturbation unchanged: 6/6; production holdout guard intact

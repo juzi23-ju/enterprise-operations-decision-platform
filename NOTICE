@@ -1,0 +1,18 @@
+Enterprise Operations Decision Agent Platform
+Maintained by juzi23-ju. Project-authored source is provided under Apache-2.0.
+The license does not extend to third-party data, model weights or other separately licensed material.
+
+- AegisAgent Harness (separate dependency): Apache-2.0; includes portions of Wanxing AI LightAgent. See dependency LICENSE and NOTICE.
+  https://github.com/juzi23-ju/AegisAgent-Harness
+- VN2 Inventory Planning Challenge, Nicolas Vandeput / SupChains (2025), sponsored by Flieber, Daybreak and SupChains.
+  https://supchains.com/vn2-inventory-competition/
+  The organizer describes the data as free to use with citation. Original competition files and official simulator code are not redistributed here; obtain them from the organizer under applicable terms. No separate redistribution license for the original dataset has been verified. Evaluation scripts and aggregate results are not the original dataset.
+- BAAI/bge-small-zh-v1.5 (Qdrant ONNX conversion): MIT per published model card.
+  https://huggingface.co/Qdrant/bge-small-zh-v1.5
+- BAAI/bge-reranker-base (Xenova ONNX conversion): original model license MIT; the conversion model card identifies the original model. The conversion weights are not redistributed here; consult the provider's own terms and local manifest.
+  https://huggingface.co/BAAI/bge-reranker-base
+  https://huggingface.co/Xenova/bge-reranker-base
+- Qwen/Qwen3-0.6B and Qwen/Qwen3-1.7B: Apache-2.0 per upstream model cards. Models and trained adapter weights are not redistributed.
+  https://huggingface.co/Qwen/Qwen3-0.6B
+  https://huggingface.co/Qwen/Qwen3-1.7B
+- External model APIs are subject to provider terms. Python and other dependencies retain their own licenses.

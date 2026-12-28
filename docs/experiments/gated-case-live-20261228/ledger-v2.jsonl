@@ -1,0 +1,408 @@
+{"event": "reserve", "seq": 1, "prompt_bound": 16094, "completion_bound": 1024, "reserved_micro_usd": 10095, "used_micro_usd": 10095}
+{"event": "settle", "seq": 1, "prompt_tokens": 2368, "completion_tokens": 122, "charged_micro_usd": 1428, "used_micro_usd": 1428, "reservation_exceeded": false}
+{"event": "reserve", "seq": 2, "prompt_bound": 17911, "completion_bound": 1024, "reserved_micro_usd": 11004, "used_micro_usd": 12432}
+{"event": "settle", "seq": 2, "prompt_tokens": 2891, "completion_tokens": 65, "charged_micro_usd": 1576, "used_micro_usd": 3004, "reservation_exceeded": false}
+{"event": "reserve", "seq": 3, "prompt_bound": 16094, "completion_bound": 1024, "reserved_micro_usd": 10095, "used_micro_usd": 13099}
+{"event": "settle", "seq": 3, "prompt_tokens": 2368, "completion_tokens": 144, "charged_micro_usd": 1472, "used_micro_usd": 4476, "reservation_exceeded": false}
+{"event": "reserve", "seq": 4, "prompt_bound": 22422, "completion_bound": 1024, "reserved_micro_usd": 13259, "used_micro_usd": 17735}
+{"event": "settle", "seq": 4, "prompt_tokens": 4239, "completion_tokens": 196, "charged_micro_usd": 2512, "used_micro_usd": 6988, "reservation_exceeded": false}
+{"event": "reserve", "seq": 5, "prompt_bound": 16094, "completion_bound": 1024, "reserved_micro_usd": 10095, "used_micro_usd": 17083}
+{"event": "settle", "seq": 5, "prompt_tokens": 2368, "completion_tokens": 137, "charged_micro_usd": 1458, "used_micro_usd": 8446, "reservation_exceeded": false}
+{"event": "reserve", "seq": 6, "prompt_bound": 19826, "completion_bound": 1024, "reserved_micro_usd": 11961, "used_micro_usd": 20407}
+{"event": "settle", "seq": 6, "prompt_tokens": 3460, "completion_tokens": 202, "charged_micro_usd": 2134, "used_micro_usd": 10580, "reservation_exceeded": false}
+{"event": "reserve", "seq": 7, "prompt_bound": 16100, "completion_bound": 1024, "reserved_micro_usd": 10098, "used_micro_usd": 20678}
+{"event": "settle", "seq": 7, "prompt_tokens": 2368, "completion_tokens": 119, "charged_micro_usd": 1422, "used_micro_usd": 12002, "reservation_exceeded": false}
+{"event": "reserve", "seq": 8, "prompt_bound": 19730, "completion_bound": 1024, "reserved_micro_usd": 11913, "used_micro_usd": 23915}
+{"event": "settle", "seq": 8, "prompt_tokens": 3434, "completion_tokens": 440, "charged_micro_usd": 2597, "used_micro_usd": 14599, "reservation_exceeded": false}
+{"event": "reserve", "seq": 9, "prompt_bound": 16100, "completion_bound": 1024, "reserved_micro_usd": 10098, "used_micro_usd": 24697}
+{"event": "settle", "seq": 9, "prompt_tokens": 2368, "completion_tokens": 113, "charged_micro_usd": 1410, "used_micro_usd": 16009, "reservation_exceeded": false}
+{"event": "reserve", "seq": 10, "prompt_bound": 17890, "completion_bound": 1024, "reserved_micro_usd": 10993, "used_micro_usd": 27002}
+{"event": "settle", "seq": 10, "prompt_tokens": 2882, "completion_tokens": 132, "charged_micro_usd": 1705, "used_micro_usd": 17714, "reservation_exceeded": false}
+{"event": "reserve", "seq": 11, "prompt_bound": 16100, "completion_bound": 1024, "reserved_micro_usd": 10098, "used_micro_usd": 27812}
+{"event": "settle", "seq": 11, "prompt_tokens": 2368, "completion_tokens": 129, "charged_micro_usd": 1442, "used_micro_usd": 19156, "reservation_exceeded": false}
+{"event": "reserve", "seq": 12, "prompt_bound": 19717, "completion_bound": 1024, "reserved_micro_usd": 11907, "used_micro_usd": 31063}
+{"event": "settle", "seq": 12, "prompt_tokens": 3456, "completion_tokens": 925, "charged_micro_usd": 3578, "used_micro_usd": 22734, "reservation_exceeded": false}
+{"event": "reserve", "seq": 13, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 32825}
+{"event": "settle", "seq": 13, "prompt_tokens": 2363, "completion_tokens": 162, "charged_micro_usd": 1506, "used_micro_usd": 24240, "reservation_exceeded": false}
+{"event": "reserve", "seq": 14, "prompt_bound": 17012, "completion_bound": 1024, "reserved_micro_usd": 10554, "used_micro_usd": 34794}
+{"event": "settle", "seq": 14, "prompt_tokens": 2565, "completion_tokens": 43, "charged_micro_usd": 1369, "used_micro_usd": 25609, "reservation_exceeded": false}
+{"event": "reserve", "seq": 15, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 35700}
+{"event": "settle", "seq": 15, "prompt_tokens": 2363, "completion_tokens": 229, "charged_micro_usd": 1640, "used_micro_usd": 27249, "reservation_exceeded": false}
+{"event": "reserve", "seq": 16, "prompt_bound": 19204, "completion_bound": 1024, "reserved_micro_usd": 11650, "used_micro_usd": 38899}
+{"event": "settle", "seq": 16, "prompt_tokens": 3193, "completion_tokens": 294, "charged_micro_usd": 2185, "used_micro_usd": 29434, "reservation_exceeded": false}
+{"event": "reserve", "seq": 17, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 39525}
+{"event": "settle", "seq": 17, "prompt_tokens": 2363, "completion_tokens": 147, "charged_micro_usd": 1476, "used_micro_usd": 30910, "reservation_exceeded": false}
+{"event": "reserve", "seq": 18, "prompt_bound": 16961, "completion_bound": 1024, "reserved_micro_usd": 10529, "used_micro_usd": 41439}
+{"event": "settle", "seq": 18, "prompt_tokens": 2551, "completion_tokens": 57, "charged_micro_usd": 1390, "used_micro_usd": 32300, "reservation_exceeded": false}
+{"event": "reserve", "seq": 19, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 42375}
+{"event": "settle", "seq": 19, "prompt_tokens": 2357, "completion_tokens": 173, "charged_micro_usd": 1525, "used_micro_usd": 33825, "reservation_exceeded": false}
+{"event": "reserve", "seq": 20, "prompt_bound": 17089, "completion_bound": 1024, "reserved_micro_usd": 10593, "used_micro_usd": 44418}
+{"event": "settle", "seq": 20, "prompt_tokens": 2571, "completion_tokens": 19, "charged_micro_usd": 1324, "used_micro_usd": 35149, "reservation_exceeded": false}
+{"event": "reserve", "seq": 21, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 45224}
+{"event": "settle", "seq": 21, "prompt_tokens": 2357, "completion_tokens": 151, "charged_micro_usd": 1481, "used_micro_usd": 36630, "reservation_exceeded": false}
+{"event": "reserve", "seq": 22, "prompt_bound": 16978, "completion_bound": 1024, "reserved_micro_usd": 10537, "used_micro_usd": 47167}
+{"event": "settle", "seq": 22, "prompt_tokens": 2549, "completion_tokens": 101, "charged_micro_usd": 1477, "used_micro_usd": 38107, "reservation_exceeded": false}
+{"event": "reserve", "seq": 23, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 48182}
+{"event": "settle", "seq": 23, "prompt_tokens": 2357, "completion_tokens": 127, "charged_micro_usd": 1433, "used_micro_usd": 39540, "reservation_exceeded": false}
+{"event": "reserve", "seq": 24, "prompt_bound": 16870, "completion_bound": 1024, "reserved_micro_usd": 10483, "used_micro_usd": 50023}
+{"event": "settle", "seq": 24, "prompt_tokens": 2525, "completion_tokens": 16, "charged_micro_usd": 1295, "used_micro_usd": 40835, "reservation_exceeded": false}
+{"event": "reserve", "seq": 25, "prompt_bound": 16078, "completion_bound": 1024, "reserved_micro_usd": 10087, "used_micro_usd": 50922}
+{"event": "settle", "seq": 25, "prompt_tokens": 2363, "completion_tokens": 127, "charged_micro_usd": 1436, "used_micro_usd": 42271, "reservation_exceeded": false}
+{"event": "reserve", "seq": 26, "prompt_bound": 16817, "completion_bound": 1024, "reserved_micro_usd": 10457, "used_micro_usd": 52728}
+{"event": "settle", "seq": 26, "prompt_tokens": 2531, "completion_tokens": 17, "charged_micro_usd": 1300, "used_micro_usd": 43571, "reservation_exceeded": false}
+{"event": "reserve", "seq": 27, "prompt_bound": 16078, "completion_bound": 1024, "reserved_micro_usd": 10087, "used_micro_usd": 53658}
+{"event": "settle", "seq": 27, "prompt_tokens": 2363, "completion_tokens": 166, "charged_micro_usd": 1514, "used_micro_usd": 45085, "reservation_exceeded": false}
+{"event": "reserve", "seq": 28, "prompt_bound": 16991, "completion_bound": 1024, "reserved_micro_usd": 10544, "used_micro_usd": 55629}
+{"event": "settle", "seq": 28, "prompt_tokens": 2570, "completion_tokens": 35, "charged_micro_usd": 1355, "used_micro_usd": 46440, "reservation_exceeded": false}
+{"event": "reserve", "seq": 29, "prompt_bound": 16078, "completion_bound": 1024, "reserved_micro_usd": 10087, "used_micro_usd": 56527}
+{"event": "settle", "seq": 29, "prompt_tokens": 2363, "completion_tokens": 107, "charged_micro_usd": 1396, "used_micro_usd": 47836, "reservation_exceeded": false}
+{"event": "reserve", "seq": 30, "prompt_bound": 16749, "completion_bound": 1024, "reserved_micro_usd": 10423, "used_micro_usd": 58259}
+{"event": "settle", "seq": 30, "prompt_tokens": 2511, "completion_tokens": 47, "charged_micro_usd": 1350, "used_micro_usd": 49186, "reservation_exceeded": false}
+{"event": "reserve", "seq": 31, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 59283}
+{"event": "settle", "seq": 31, "prompt_tokens": 2371, "completion_tokens": 224, "charged_micro_usd": 1634, "used_micro_usd": 50820, "reservation_exceeded": false}
+{"event": "reserve", "seq": 32, "prompt_bound": 20242, "completion_bound": 1024, "reserved_micro_usd": 12169, "used_micro_usd": 62989}
+{"event": "settle", "seq": 32, "prompt_tokens": 3553, "completion_tokens": 197, "charged_micro_usd": 2171, "used_micro_usd": 52991, "reservation_exceeded": false}
+{"event": "reserve", "seq": 33, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 63088}
+{"event": "settle", "seq": 33, "prompt_tokens": 2371, "completion_tokens": 185, "charged_micro_usd": 1556, "used_micro_usd": 54547, "reservation_exceeded": false}
+{"event": "reserve", "seq": 34, "prompt_bound": 18253, "completion_bound": 1024, "reserved_micro_usd": 11175, "used_micro_usd": 65722}
+{"event": "settle", "seq": 34, "prompt_tokens": 2956, "completion_tokens": 192, "charged_micro_usd": 1862, "used_micro_usd": 56409, "reservation_exceeded": false}
+{"event": "reserve", "seq": 35, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 66506}
+{"event": "settle", "seq": 35, "prompt_tokens": 2371, "completion_tokens": 108, "charged_micro_usd": 1402, "used_micro_usd": 57811, "reservation_exceeded": false}
+{"event": "reserve", "seq": 36, "prompt_bound": 20960, "completion_bound": 1024, "reserved_micro_usd": 12528, "used_micro_usd": 70339}
+{"event": "settle", "seq": 36, "prompt_tokens": 3819, "completion_tokens": 174, "charged_micro_usd": 2258, "used_micro_usd": 60069, "reservation_exceeded": false}
+{"event": "reserve", "seq": 37, "prompt_bound": 16078, "completion_bound": 1024, "reserved_micro_usd": 10087, "used_micro_usd": 70156}
+{"event": "settle", "seq": 37, "prompt_tokens": 2363, "completion_tokens": 111, "charged_micro_usd": 1404, "used_micro_usd": 61473, "reservation_exceeded": false}
+{"event": "reserve", "seq": 38, "prompt_bound": 16739, "completion_bound": 1024, "reserved_micro_usd": 10418, "used_micro_usd": 71891}
+{"event": "settle", "seq": 38, "prompt_tokens": 2514, "completion_tokens": 34, "charged_micro_usd": 1325, "used_micro_usd": 62798, "reservation_exceeded": false}
+{"event": "reserve", "seq": 39, "prompt_bound": 16078, "completion_bound": 1024, "reserved_micro_usd": 10087, "used_micro_usd": 72885}
+{"event": "settle", "seq": 39, "prompt_tokens": 2363, "completion_tokens": 111, "charged_micro_usd": 1404, "used_micro_usd": 64202, "reservation_exceeded": false}
+{"event": "reserve", "seq": 40, "prompt_bound": 16738, "completion_bound": 1024, "reserved_micro_usd": 10417, "used_micro_usd": 74619}
+{"event": "settle", "seq": 40, "prompt_tokens": 2515, "completion_tokens": 20, "charged_micro_usd": 1298, "used_micro_usd": 65500, "reservation_exceeded": false}
+{"event": "reserve", "seq": 41, "prompt_bound": 16078, "completion_bound": 1024, "reserved_micro_usd": 10087, "used_micro_usd": 75587}
+{"event": "settle", "seq": 41, "prompt_tokens": 2363, "completion_tokens": 117, "charged_micro_usd": 1416, "used_micro_usd": 66916, "reservation_exceeded": false}
+{"event": "reserve", "seq": 42, "prompt_bound": 18645, "completion_bound": 1024, "reserved_micro_usd": 11371, "used_micro_usd": 78287}
+{"event": "settle", "seq": 42, "prompt_tokens": 3082, "completion_tokens": 198, "charged_micro_usd": 1937, "used_micro_usd": 68853, "reservation_exceeded": false}
+{"event": "reserve", "seq": 43, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 78950}
+{"event": "settle", "seq": 43, "prompt_tokens": 2362, "completion_tokens": 179, "charged_micro_usd": 1539, "used_micro_usd": 70392, "reservation_exceeded": false}
+{"event": "reserve", "seq": 44, "prompt_bound": 17092, "completion_bound": 1024, "reserved_micro_usd": 10594, "used_micro_usd": 80986}
+{"event": "settle", "seq": 44, "prompt_tokens": 2581, "completion_tokens": 47, "charged_micro_usd": 1385, "used_micro_usd": 71777, "reservation_exceeded": false}
+{"event": "reserve", "seq": 45, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 81874}
+{"event": "settle", "seq": 45, "prompt_tokens": 2362, "completion_tokens": 143, "charged_micro_usd": 1467, "used_micro_usd": 73244, "reservation_exceeded": false}
+{"event": "reserve", "seq": 46, "prompt_bound": 18792, "completion_bound": 1024, "reserved_micro_usd": 11444, "used_micro_usd": 84688}
+{"event": "settle", "seq": 46, "prompt_tokens": 3102, "completion_tokens": 283, "charged_micro_usd": 2117, "used_micro_usd": 75361, "reservation_exceeded": false}
+{"event": "reserve", "seq": 47, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 85458}
+{"event": "settle", "seq": 47, "prompt_tokens": 2362, "completion_tokens": 128, "charged_micro_usd": 1437, "used_micro_usd": 76798, "reservation_exceeded": false}
+{"event": "reserve", "seq": 48, "prompt_bound": 16858, "completion_bound": 1024, "reserved_micro_usd": 10477, "used_micro_usd": 87275}
+{"event": "settle", "seq": 48, "prompt_tokens": 2531, "completion_tokens": 59, "charged_micro_usd": 1384, "used_micro_usd": 78182, "reservation_exceeded": false}
+{"event": "reserve", "seq": 49, "prompt_bound": 16112, "completion_bound": 1024, "reserved_micro_usd": 10104, "used_micro_usd": 88286}
+{"event": "settle", "seq": 49, "prompt_tokens": 2372, "completion_tokens": 139, "charged_micro_usd": 1464, "used_micro_usd": 79646, "reservation_exceeded": false}
+{"event": "reserve", "seq": 50, "prompt_bound": 19289, "completion_bound": 1024, "reserved_micro_usd": 11693, "used_micro_usd": 91339}
+{"event": "settle", "seq": 50, "prompt_tokens": 3283, "completion_tokens": 382, "charged_micro_usd": 2406, "used_micro_usd": 82052, "reservation_exceeded": false}
+{"event": "reserve", "seq": 51, "prompt_bound": 16112, "completion_bound": 1024, "reserved_micro_usd": 10104, "used_micro_usd": 92156}
+{"event": "settle", "seq": 51, "prompt_tokens": 2372, "completion_tokens": 120, "charged_micro_usd": 1426, "used_micro_usd": 83478, "reservation_exceeded": false}
+{"event": "reserve", "seq": 52, "prompt_bound": 17397, "completion_bound": 1024, "reserved_micro_usd": 10747, "used_micro_usd": 94225}
+{"event": "settle", "seq": 52, "prompt_tokens": 2715, "completion_tokens": 37, "charged_micro_usd": 1432, "used_micro_usd": 84910, "reservation_exceeded": false}
+{"event": "reserve", "seq": 53, "prompt_bound": 16112, "completion_bound": 1024, "reserved_micro_usd": 10104, "used_micro_usd": 95014}
+{"event": "settle", "seq": 53, "prompt_tokens": 2372, "completion_tokens": 115, "charged_micro_usd": 1416, "used_micro_usd": 86326, "reservation_exceeded": false}
+{"event": "reserve", "seq": 54, "prompt_bound": 17375, "completion_bound": 1024, "reserved_micro_usd": 10736, "used_micro_usd": 97062}
+{"event": "settle", "seq": 54, "prompt_tokens": 2710, "completion_tokens": 105, "charged_micro_usd": 1565, "used_micro_usd": 87891, "reservation_exceeded": false}
+{"event": "reserve", "seq": 55, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 100998}
+{"event": "settle", "seq": 55, "prompt_tokens": 4200, "completion_tokens": 114, "charged_micro_usd": 2328, "used_micro_usd": 90219, "reservation_exceeded": false}
+{"event": "reserve", "seq": 56, "prompt_bound": 22769, "completion_bound": 1024, "reserved_micro_usd": 13433, "used_micro_usd": 103652}
+{"event": "settle", "seq": 56, "prompt_tokens": 4354, "completion_tokens": 16, "charged_micro_usd": 2209, "used_micro_usd": 92428, "reservation_exceeded": false}
+{"event": "reserve", "seq": 57, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 105535}
+{"event": "settle", "seq": 57, "prompt_tokens": 4200, "completion_tokens": 141, "charged_micro_usd": 2382, "used_micro_usd": 94810, "reservation_exceeded": false}
+{"event": "reserve", "seq": 58, "prompt_bound": 22895, "completion_bound": 1024, "reserved_micro_usd": 13496, "used_micro_usd": 108306}
+{"event": "settle", "seq": 58, "prompt_tokens": 4381, "completion_tokens": 47, "charged_micro_usd": 2285, "used_micro_usd": 97095, "reservation_exceeded": false}
+{"event": "reserve", "seq": 59, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 110202}
+{"event": "settle", "seq": 59, "prompt_tokens": 4200, "completion_tokens": 186, "charged_micro_usd": 2472, "used_micro_usd": 99567, "reservation_exceeded": false}
+{"event": "reserve", "seq": 60, "prompt_bound": 23129, "completion_bound": 1024, "reserved_micro_usd": 13613, "used_micro_usd": 113180}
+{"event": "settle", "seq": 60, "prompt_tokens": 4427, "completion_tokens": 138, "charged_micro_usd": 2490, "used_micro_usd": 102057, "reservation_exceeded": false}
+{"event": "reserve", "seq": 61, "prompt_bound": 22106, "completion_bound": 1024, "reserved_micro_usd": 13101, "used_micro_usd": 115158}
+{"event": "settle", "seq": 61, "prompt_tokens": 4203, "completion_tokens": 178, "charged_micro_usd": 2458, "used_micro_usd": 104515, "reservation_exceeded": false}
+{"event": "reserve", "seq": 62, "prompt_bound": 25454, "completion_bound": 1024, "reserved_micro_usd": 14775, "used_micro_usd": 119290}
+{"event": "settle", "seq": 62, "prompt_tokens": 5158, "completion_tokens": 202, "charged_micro_usd": 2983, "used_micro_usd": 107498, "reservation_exceeded": false}
+{"event": "reserve", "seq": 63, "prompt_bound": 22106, "completion_bound": 1024, "reserved_micro_usd": 13101, "used_micro_usd": 120599}
+{"event": "settle", "seq": 63, "prompt_tokens": 4203, "completion_tokens": 120, "charged_micro_usd": 2342, "used_micro_usd": 109840, "reservation_exceeded": false}
+{"event": "reserve", "seq": 64, "prompt_bound": 23364, "completion_bound": 1024, "reserved_micro_usd": 13730, "used_micro_usd": 123570}
+{"event": "settle", "seq": 64, "prompt_tokens": 4554, "completion_tokens": 161, "charged_micro_usd": 2599, "used_micro_usd": 112439, "reservation_exceeded": false}
+{"event": "reserve", "seq": 65, "prompt_bound": 22106, "completion_bound": 1024, "reserved_micro_usd": 13101, "used_micro_usd": 125540}
+{"event": "settle", "seq": 65, "prompt_tokens": 4203, "completion_tokens": 123, "charged_micro_usd": 2348, "used_micro_usd": 114787, "reservation_exceeded": false}
+{"event": "reserve", "seq": 66, "prompt_bound": 27032, "completion_bound": 1024, "reserved_micro_usd": 15564, "used_micro_usd": 130351}
+{"event": "settle", "seq": 66, "prompt_tokens": 5670, "completion_tokens": 948, "charged_micro_usd": 4731, "used_micro_usd": 119518, "reservation_exceeded": false}
+{"event": "reserve", "seq": 67, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 129604}
+{"event": "settle", "seq": 67, "prompt_tokens": 2364, "completion_tokens": 110, "charged_micro_usd": 1402, "used_micro_usd": 120920, "reservation_exceeded": false}
+{"event": "reserve", "seq": 68, "prompt_bound": 17335, "completion_bound": 1024, "reserved_micro_usd": 10716, "used_micro_usd": 131636}
+{"event": "settle", "seq": 68, "prompt_tokens": 2706, "completion_tokens": 178, "charged_micro_usd": 1709, "used_micro_usd": 122629, "reservation_exceeded": false}
+{"event": "reserve", "seq": 69, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 132715}
+{"event": "settle", "seq": 69, "prompt_tokens": 2364, "completion_tokens": 116, "charged_micro_usd": 1414, "used_micro_usd": 124043, "reservation_exceeded": false}
+{"event": "reserve", "seq": 70, "prompt_bound": 17371, "completion_bound": 1024, "reserved_micro_usd": 10734, "used_micro_usd": 134777}
+{"event": "settle", "seq": 70, "prompt_tokens": 2711, "completion_tokens": 71, "charged_micro_usd": 1498, "used_micro_usd": 125541, "reservation_exceeded": false}
+{"event": "reserve", "seq": 71, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 135627}
+{"event": "settle", "seq": 71, "prompt_tokens": 2364, "completion_tokens": 110, "charged_micro_usd": 1402, "used_micro_usd": 126943, "reservation_exceeded": false}
+{"event": "reserve", "seq": 72, "prompt_bound": 19153, "completion_bound": 1024, "reserved_micro_usd": 11625, "used_micro_usd": 138568}
+{"event": "settle", "seq": 72, "prompt_tokens": 3260, "completion_tokens": 167, "charged_micro_usd": 1964, "used_micro_usd": 128907, "reservation_exceeded": false}
+{"event": "reserve", "seq": 73, "prompt_bound": 22127, "completion_bound": 1024, "reserved_micro_usd": 13112, "used_micro_usd": 142019}
+{"event": "settle", "seq": 73, "prompt_tokens": 4206, "completion_tokens": 118, "charged_micro_usd": 2339, "used_micro_usd": 131246, "reservation_exceeded": false}
+{"event": "reserve", "seq": 74, "prompt_bound": 22819, "completion_bound": 1024, "reserved_micro_usd": 13458, "used_micro_usd": 144704}
+{"event": "settle", "seq": 74, "prompt_tokens": 4364, "completion_tokens": 40, "charged_micro_usd": 2262, "used_micro_usd": 133508, "reservation_exceeded": false}
+{"event": "reserve", "seq": 75, "prompt_bound": 22127, "completion_bound": 1024, "reserved_micro_usd": 13112, "used_micro_usd": 146620}
+{"event": "settle", "seq": 75, "prompt_tokens": 4206, "completion_tokens": 135, "charged_micro_usd": 2373, "used_micro_usd": 135881, "reservation_exceeded": false}
+{"event": "reserve", "seq": 76, "prompt_bound": 24765, "completion_bound": 1024, "reserved_micro_usd": 14431, "used_micro_usd": 150312}
+{"event": "settle", "seq": 76, "prompt_tokens": 4943, "completion_tokens": 434, "charged_micro_usd": 3340, "used_micro_usd": 139221, "reservation_exceeded": false}
+{"event": "reserve", "seq": 77, "prompt_bound": 22127, "completion_bound": 1024, "reserved_micro_usd": 13112, "used_micro_usd": 152333}
+{"event": "settle", "seq": 77, "prompt_tokens": 4206, "completion_tokens": 133, "charged_micro_usd": 2369, "used_micro_usd": 141590, "reservation_exceeded": false}
+{"event": "reserve", "seq": 78, "prompt_bound": 22841, "completion_bound": 1024, "reserved_micro_usd": 13469, "used_micro_usd": 155059}
+{"event": "settle", "seq": 78, "prompt_tokens": 4379, "completion_tokens": 16, "charged_micro_usd": 2222, "used_micro_usd": 143812, "reservation_exceeded": false}
+{"event": "reserve", "seq": 79, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 156919}
+{"event": "settle", "seq": 79, "prompt_tokens": 4201, "completion_tokens": 125, "charged_micro_usd": 2351, "used_micro_usd": 146163, "reservation_exceeded": false}
+{"event": "reserve", "seq": 80, "prompt_bound": 24721, "completion_bound": 1024, "reserved_micro_usd": 14409, "used_micro_usd": 160572}
+{"event": "settle", "seq": 80, "prompt_tokens": 4933, "completion_tokens": 247, "charged_micro_usd": 2961, "used_micro_usd": 149124, "reservation_exceeded": false}
+{"event": "reserve", "seq": 81, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 162231}
+{"event": "settle", "seq": 81, "prompt_tokens": 4201, "completion_tokens": 123, "charged_micro_usd": 2347, "used_micro_usd": 151471, "reservation_exceeded": false}
+{"event": "reserve", "seq": 82, "prompt_bound": 22835, "completion_bound": 1024, "reserved_micro_usd": 13466, "used_micro_usd": 164937}
+{"event": "settle", "seq": 82, "prompt_tokens": 4365, "completion_tokens": 19, "charged_micro_usd": 2221, "used_micro_usd": 153692, "reservation_exceeded": false}
+{"event": "reserve", "seq": 83, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 166799}
+{"event": "settle", "seq": 83, "prompt_tokens": 4201, "completion_tokens": 118, "charged_micro_usd": 2337, "used_micro_usd": 156029, "reservation_exceeded": false}
+{"event": "reserve", "seq": 84, "prompt_bound": 22816, "completion_bound": 1024, "reserved_micro_usd": 13456, "used_micro_usd": 169485}
+{"event": "settle", "seq": 84, "prompt_tokens": 4360, "completion_tokens": 40, "charged_micro_usd": 2260, "used_micro_usd": 158289, "reservation_exceeded": false}
+{"event": "reserve", "seq": 85, "prompt_bound": 16036, "completion_bound": 1024, "reserved_micro_usd": 10066, "used_micro_usd": 168355}
+{"event": "settle", "seq": 85, "prompt_tokens": 2352, "completion_tokens": 116, "charged_micro_usd": 1408, "used_micro_usd": 159697, "reservation_exceeded": false}
+{"event": "reserve", "seq": 86, "prompt_bound": 16756, "completion_bound": 1024, "reserved_micro_usd": 10426, "used_micro_usd": 170123}
+{"event": "settle", "seq": 86, "prompt_tokens": 2508, "completion_tokens": 34, "charged_micro_usd": 1322, "used_micro_usd": 161019, "reservation_exceeded": false}
+{"event": "reserve", "seq": 87, "prompt_bound": 16036, "completion_bound": 1024, "reserved_micro_usd": 10066, "used_micro_usd": 171085}
+{"event": "settle", "seq": 87, "prompt_tokens": 2352, "completion_tokens": 95, "charged_micro_usd": 1366, "used_micro_usd": 162385, "reservation_exceeded": false}
+{"event": "reserve", "seq": 88, "prompt_bound": 16652, "completion_bound": 1024, "reserved_micro_usd": 10374, "used_micro_usd": 172759}
+{"event": "settle", "seq": 88, "prompt_tokens": 2487, "completion_tokens": 44, "charged_micro_usd": 1332, "used_micro_usd": 163717, "reservation_exceeded": false}
+{"event": "reserve", "seq": 89, "prompt_bound": 16036, "completion_bound": 1024, "reserved_micro_usd": 10066, "used_micro_usd": 173783}
+{"event": "settle", "seq": 89, "prompt_tokens": 2352, "completion_tokens": 110, "charged_micro_usd": 1396, "used_micro_usd": 165113, "reservation_exceeded": false}
+{"event": "reserve", "seq": 90, "prompt_bound": 16721, "completion_bound": 1024, "reserved_micro_usd": 10409, "used_micro_usd": 175522}
+{"event": "settle", "seq": 90, "prompt_tokens": 2503, "completion_tokens": 35, "charged_micro_usd": 1322, "used_micro_usd": 166435, "reservation_exceeded": false}
+{"event": "reserve", "seq": 91, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 176526}
+{"event": "settle", "seq": 91, "prompt_tokens": 2363, "completion_tokens": 142, "charged_micro_usd": 1466, "used_micro_usd": 167901, "reservation_exceeded": false}
+{"event": "reserve", "seq": 92, "prompt_bound": 18748, "completion_bound": 1024, "reserved_micro_usd": 11422, "used_micro_usd": 179323}
+{"event": "settle", "seq": 92, "prompt_tokens": 3107, "completion_tokens": 237, "charged_micro_usd": 2028, "used_micro_usd": 169929, "reservation_exceeded": false}
+{"event": "reserve", "seq": 93, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 180020}
+{"event": "settle", "seq": 93, "prompt_tokens": 2363, "completion_tokens": 121, "charged_micro_usd": 1424, "used_micro_usd": 171353, "reservation_exceeded": false}
+{"event": "reserve", "seq": 94, "prompt_bound": 18688, "completion_bound": 1024, "reserved_micro_usd": 11392, "used_micro_usd": 182745}
+{"event": "settle", "seq": 94, "prompt_tokens": 3089, "completion_tokens": 334, "charged_micro_usd": 2213, "used_micro_usd": 173566, "reservation_exceeded": false}
+{"event": "reserve", "seq": 95, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 183657}
+{"event": "settle", "seq": 95, "prompt_tokens": 2363, "completion_tokens": 115, "charged_micro_usd": 1412, "used_micro_usd": 174978, "reservation_exceeded": false}
+{"event": "reserve", "seq": 96, "prompt_bound": 16789, "completion_bound": 1024, "reserved_micro_usd": 10443, "used_micro_usd": 185421}
+{"event": "settle", "seq": 96, "prompt_tokens": 2518, "completion_tokens": 38, "charged_micro_usd": 1335, "used_micro_usd": 176313, "reservation_exceeded": false}
+{"event": "reserve", "seq": 97, "prompt_bound": 22115, "completion_bound": 1024, "reserved_micro_usd": 13106, "used_micro_usd": 189419}
+{"event": "settle", "seq": 97, "prompt_tokens": 4204, "completion_tokens": 110, "charged_micro_usd": 2322, "used_micro_usd": 178635, "reservation_exceeded": false}
+{"event": "reserve", "seq": 98, "prompt_bound": 25169, "completion_bound": 1024, "reserved_micro_usd": 14633, "used_micro_usd": 193268}
+{"event": "settle", "seq": 98, "prompt_tokens": 5096, "completion_tokens": 127, "charged_micro_usd": 2802, "used_micro_usd": 181437, "reservation_exceeded": false}
+{"event": "reserve", "seq": 99, "prompt_bound": 22115, "completion_bound": 1024, "reserved_micro_usd": 13106, "used_micro_usd": 194543}
+{"event": "settle", "seq": 99, "prompt_tokens": 4204, "completion_tokens": 117, "charged_micro_usd": 2336, "used_micro_usd": 183773, "reservation_exceeded": false}
+{"event": "reserve", "seq": 100, "prompt_bound": 23386, "completion_bound": 1024, "reserved_micro_usd": 13741, "used_micro_usd": 197514}
+{"event": "settle", "seq": 100, "prompt_tokens": 4553, "completion_tokens": 170, "charged_micro_usd": 2617, "used_micro_usd": 186390, "reservation_exceeded": false}
+{"event": "reserve", "seq": 101, "prompt_bound": 22115, "completion_bound": 1024, "reserved_micro_usd": 13106, "used_micro_usd": 199496}
+{"event": "settle", "seq": 101, "prompt_tokens": 4204, "completion_tokens": 158, "charged_micro_usd": 2418, "used_micro_usd": 188808, "reservation_exceeded": false}
+{"event": "reserve", "seq": 102, "prompt_bound": 27193, "completion_bound": 1024, "reserved_micro_usd": 15645, "used_micro_usd": 204453}
+{"event": "settle", "seq": 102, "prompt_tokens": 5695, "completion_tokens": 191, "charged_micro_usd": 3230, "used_micro_usd": 192038, "reservation_exceeded": false}
+{"event": "reserve", "seq": 103, "prompt_bound": 22106, "completion_bound": 1024, "reserved_micro_usd": 13101, "used_micro_usd": 205139}
+{"event": "settle", "seq": 103, "prompt_tokens": 4203, "completion_tokens": 107, "charged_micro_usd": 2316, "used_micro_usd": 194354, "reservation_exceeded": false}
+{"event": "reserve", "seq": 104, "prompt_bound": 23328, "completion_bound": 1024, "reserved_micro_usd": 13712, "used_micro_usd": 208066}
+{"event": "settle", "seq": 104, "prompt_tokens": 4541, "completion_tokens": 190, "charged_micro_usd": 2651, "used_micro_usd": 197005, "reservation_exceeded": false}
+{"event": "reserve", "seq": 105, "prompt_bound": 22106, "completion_bound": 1024, "reserved_micro_usd": 13101, "used_micro_usd": 210106}
+{"event": "settle", "seq": 105, "prompt_tokens": 4203, "completion_tokens": 117, "charged_micro_usd": 2336, "used_micro_usd": 199341, "reservation_exceeded": false}
+{"event": "reserve", "seq": 106, "prompt_bound": 27014, "completion_bound": 1024, "reserved_micro_usd": 15555, "used_micro_usd": 214896}
+{"event": "settle", "seq": 106, "prompt_tokens": 5665, "completion_tokens": 1024, "charged_micro_usd": 4881, "used_micro_usd": 204222, "reservation_exceeded": false}
+{"event": "reserve", "seq": 107, "prompt_bound": 22106, "completion_bound": 1024, "reserved_micro_usd": 13101, "used_micro_usd": 217323}
+{"event": "settle", "seq": 107, "prompt_tokens": 4203, "completion_tokens": 115, "charged_micro_usd": 2332, "used_micro_usd": 206554, "reservation_exceeded": false}
+{"event": "reserve", "seq": 108, "prompt_bound": 23362, "completion_bound": 1024, "reserved_micro_usd": 13729, "used_micro_usd": 220283}
+{"event": "settle", "seq": 108, "prompt_tokens": 4549, "completion_tokens": 121, "charged_micro_usd": 2517, "used_micro_usd": 209071, "reservation_exceeded": false}
+{"event": "reserve", "seq": 109, "prompt_bound": 22103, "completion_bound": 1024, "reserved_micro_usd": 13100, "used_micro_usd": 222171}
+{"event": "settle", "seq": 109, "prompt_tokens": 4202, "completion_tokens": 128, "charged_micro_usd": 2357, "used_micro_usd": 211428, "reservation_exceeded": false}
+{"event": "reserve", "seq": 110, "prompt_bound": 23435, "completion_bound": 1024, "reserved_micro_usd": 13766, "used_micro_usd": 225194}
+{"event": "settle", "seq": 110, "prompt_tokens": 4554, "completion_tokens": 147, "charged_micro_usd": 2571, "used_micro_usd": 213999, "reservation_exceeded": false}
+{"event": "reserve", "seq": 111, "prompt_bound": 22103, "completion_bound": 1024, "reserved_micro_usd": 13100, "used_micro_usd": 227099}
+{"event": "settle", "seq": 111, "prompt_tokens": 4202, "completion_tokens": 126, "charged_micro_usd": 2353, "used_micro_usd": 216352, "reservation_exceeded": false}
+{"event": "reserve", "seq": 112, "prompt_bound": 23459, "completion_bound": 1024, "reserved_micro_usd": 13778, "used_micro_usd": 230130}
+{"event": "settle", "seq": 112, "prompt_tokens": 4552, "completion_tokens": 68, "charged_micro_usd": 2412, "used_micro_usd": 218764, "reservation_exceeded": false}
+{"event": "reserve", "seq": 113, "prompt_bound": 22103, "completion_bound": 1024, "reserved_micro_usd": 13100, "used_micro_usd": 231864}
+{"event": "settle", "seq": 113, "prompt_tokens": 4202, "completion_tokens": 125, "charged_micro_usd": 2351, "used_micro_usd": 221115, "reservation_exceeded": false}
+{"event": "reserve", "seq": 114, "prompt_bound": 22848, "completion_bound": 1024, "reserved_micro_usd": 13472, "used_micro_usd": 234587}
+{"event": "settle", "seq": 114, "prompt_tokens": 4368, "completion_tokens": 45, "charged_micro_usd": 2274, "used_micro_usd": 223389, "reservation_exceeded": false}
+{"event": "reserve", "seq": 115, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 233480}
+{"event": "settle", "seq": 115, "prompt_tokens": 2367, "completion_tokens": 113, "charged_micro_usd": 1410, "used_micro_usd": 224799, "reservation_exceeded": false}
+{"event": "reserve", "seq": 116, "prompt_bound": 17369, "completion_bound": 1024, "reserved_micro_usd": 10733, "used_micro_usd": 235532}
+{"event": "settle", "seq": 116, "prompt_tokens": 2703, "completion_tokens": 64, "charged_micro_usd": 1480, "used_micro_usd": 226279, "reservation_exceeded": false}
+{"event": "reserve", "seq": 117, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 236370}
+{"event": "settle", "seq": 117, "prompt_tokens": 2367, "completion_tokens": 107, "charged_micro_usd": 1398, "used_micro_usd": 227677, "reservation_exceeded": false}
+{"event": "reserve", "seq": 118, "prompt_bound": 20948, "completion_bound": 1024, "reserved_micro_usd": 12522, "used_micro_usd": 240199}
+{"event": "settle", "seq": 118, "prompt_tokens": 3796, "completion_tokens": 233, "charged_micro_usd": 2364, "used_micro_usd": 230041, "reservation_exceeded": false}
+{"event": "reserve", "seq": 119, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 240132}
+{"event": "settle", "seq": 119, "prompt_tokens": 2367, "completion_tokens": 115, "charged_micro_usd": 1414, "used_micro_usd": 231455, "reservation_exceeded": false}
+{"event": "reserve", "seq": 120, "prompt_bound": 17373, "completion_bound": 1024, "reserved_micro_usd": 10735, "used_micro_usd": 242190}
+{"event": "settle", "seq": 120, "prompt_tokens": 2705, "completion_tokens": 89, "charged_micro_usd": 1531, "used_micro_usd": 232986, "reservation_exceeded": false}
+{"event": "reserve", "seq": 121, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 243072}
+{"event": "settle", "seq": 121, "prompt_tokens": 2364, "completion_tokens": 139, "charged_micro_usd": 1460, "used_micro_usd": 234446, "reservation_exceeded": false}
+{"event": "reserve", "seq": 122, "prompt_bound": 17457, "completion_bound": 1024, "reserved_micro_usd": 10777, "used_micro_usd": 245223}
+{"event": "settle", "seq": 122, "prompt_tokens": 2735, "completion_tokens": 177, "charged_micro_usd": 1722, "used_micro_usd": 236168, "reservation_exceeded": false}
+{"event": "reserve", "seq": 123, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 246254}
+{"event": "settle", "seq": 123, "prompt_tokens": 2364, "completion_tokens": 114, "charged_micro_usd": 1410, "used_micro_usd": 237578, "reservation_exceeded": false}
+{"event": "reserve", "seq": 124, "prompt_bound": 17354, "completion_bound": 1024, "reserved_micro_usd": 10725, "used_micro_usd": 248303}
+{"event": "settle", "seq": 124, "prompt_tokens": 2709, "completion_tokens": 38, "charged_micro_usd": 1431, "used_micro_usd": 239009, "reservation_exceeded": false}
+{"event": "reserve", "seq": 125, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 249095}
+{"event": "settle", "seq": 125, "prompt_tokens": 2364, "completion_tokens": 108, "charged_micro_usd": 1398, "used_micro_usd": 240407, "reservation_exceeded": false}
+{"event": "reserve", "seq": 126, "prompt_bound": 17334, "completion_bound": 1024, "reserved_micro_usd": 10715, "used_micro_usd": 251122}
+{"event": "settle", "seq": 126, "prompt_tokens": 2704, "completion_tokens": 62, "charged_micro_usd": 1476, "used_micro_usd": 241883, "reservation_exceeded": false}
+{"event": "reserve", "seq": 127, "prompt_bound": 16088, "completion_bound": 1024, "reserved_micro_usd": 10092, "used_micro_usd": 251975}
+{"event": "settle", "seq": 127, "prompt_tokens": 2367, "completion_tokens": 258, "charged_micro_usd": 1700, "used_micro_usd": 243583, "reservation_exceeded": false}
+{"event": "reserve", "seq": 128, "prompt_bound": 19791, "completion_bound": 1024, "reserved_micro_usd": 11944, "used_micro_usd": 255527}
+{"event": "settle", "seq": 128, "prompt_tokens": 3396, "completion_tokens": 671, "charged_micro_usd": 3040, "used_micro_usd": 246623, "reservation_exceeded": false}
+{"event": "reserve", "seq": 129, "prompt_bound": 16088, "completion_bound": 1024, "reserved_micro_usd": 10092, "used_micro_usd": 256715}
+{"event": "settle", "seq": 129, "prompt_tokens": 2367, "completion_tokens": 132, "charged_micro_usd": 1448, "used_micro_usd": 248071, "reservation_exceeded": false}
+{"event": "reserve", "seq": 130, "prompt_bound": 17430, "completion_bound": 1024, "reserved_micro_usd": 10763, "used_micro_usd": 258834}
+{"event": "settle", "seq": 130, "prompt_tokens": 2723, "completion_tokens": 185, "charged_micro_usd": 1732, "used_micro_usd": 249803, "reservation_exceeded": false}
+{"event": "reserve", "seq": 131, "prompt_bound": 16088, "completion_bound": 1024, "reserved_micro_usd": 10092, "used_micro_usd": 259895}
+{"event": "settle", "seq": 131, "prompt_tokens": 2367, "completion_tokens": 145, "charged_micro_usd": 1474, "used_micro_usd": 251277, "reservation_exceeded": false}
+{"event": "reserve", "seq": 132, "prompt_bound": 21155, "completion_bound": 1024, "reserved_micro_usd": 12626, "used_micro_usd": 263903}
+{"event": "settle", "seq": 132, "prompt_tokens": 3836, "completion_tokens": 1024, "charged_micro_usd": 3966, "used_micro_usd": 255243, "reservation_exceeded": false}
+{"event": "reserve", "seq": 133, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 265340}
+{"event": "settle", "seq": 133, "prompt_tokens": 2362, "completion_tokens": 146, "charged_micro_usd": 1473, "used_micro_usd": 256716, "reservation_exceeded": false}
+{"event": "reserve", "seq": 134, "prompt_bound": 16937, "completion_bound": 1024, "reserved_micro_usd": 10517, "used_micro_usd": 267233}
+{"event": "settle", "seq": 134, "prompt_tokens": 2548, "completion_tokens": 100, "charged_micro_usd": 1474, "used_micro_usd": 258190, "reservation_exceeded": false}
+{"event": "reserve", "seq": 135, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 268287}
+{"event": "settle", "seq": 135, "prompt_tokens": 2362, "completion_tokens": 120, "charged_micro_usd": 1421, "used_micro_usd": 259611, "reservation_exceeded": false}
+{"event": "reserve", "seq": 136, "prompt_bound": 16807, "completion_bound": 1024, "reserved_micro_usd": 10452, "used_micro_usd": 270063}
+{"event": "settle", "seq": 136, "prompt_tokens": 2522, "completion_tokens": 17, "charged_micro_usd": 1295, "used_micro_usd": 260906, "reservation_exceeded": false}
+{"event": "reserve", "seq": 137, "prompt_bound": 16097, "completion_bound": 1024, "reserved_micro_usd": 10097, "used_micro_usd": 271003}
+{"event": "settle", "seq": 137, "prompt_tokens": 2362, "completion_tokens": 147, "charged_micro_usd": 1475, "used_micro_usd": 262381, "reservation_exceeded": false}
+{"event": "reserve", "seq": 138, "prompt_bound": 16970, "completion_bound": 1024, "reserved_micro_usd": 10533, "used_micro_usd": 272914}
+{"event": "settle", "seq": 138, "prompt_tokens": 2550, "completion_tokens": 46, "charged_micro_usd": 1367, "used_micro_usd": 263748, "reservation_exceeded": false}
+{"event": "reserve", "seq": 139, "prompt_bound": 16036, "completion_bound": 1024, "reserved_micro_usd": 10066, "used_micro_usd": 273814}
+{"event": "settle", "seq": 139, "prompt_tokens": 2352, "completion_tokens": 73, "charged_micro_usd": 1322, "used_micro_usd": 265070, "reservation_exceeded": false}
+{"event": "reserve", "seq": 140, "prompt_bound": 16536, "completion_bound": 1024, "reserved_micro_usd": 10316, "used_micro_usd": 275386}
+{"event": "settle", "seq": 140, "prompt_tokens": 2466, "completion_tokens": 31, "charged_micro_usd": 1295, "used_micro_usd": 266365, "reservation_exceeded": false}
+{"event": "reserve", "seq": 141, "prompt_bound": 16036, "completion_bound": 1024, "reserved_micro_usd": 10066, "used_micro_usd": 276431}
+{"event": "settle", "seq": 141, "prompt_tokens": 2352, "completion_tokens": 117, "charged_micro_usd": 1410, "used_micro_usd": 267775, "reservation_exceeded": false}
+{"event": "reserve", "seq": 142, "prompt_bound": 16776, "completion_bound": 1024, "reserved_micro_usd": 10436, "used_micro_usd": 278211}
+{"event": "settle", "seq": 142, "prompt_tokens": 2510, "completion_tokens": 42, "charged_micro_usd": 1339, "used_micro_usd": 269114, "reservation_exceeded": false}
+{"event": "reserve", "seq": 143, "prompt_bound": 16036, "completion_bound": 1024, "reserved_micro_usd": 10066, "used_micro_usd": 279180}
+{"event": "settle", "seq": 143, "prompt_tokens": 2352, "completion_tokens": 75, "charged_micro_usd": 1326, "used_micro_usd": 270440, "reservation_exceeded": false}
+{"event": "reserve", "seq": 144, "prompt_bound": 16631, "completion_bound": 1024, "reserved_micro_usd": 10364, "used_micro_usd": 280804}
+{"event": "settle", "seq": 144, "prompt_tokens": 2468, "completion_tokens": 34, "charged_micro_usd": 1302, "used_micro_usd": 271742, "reservation_exceeded": false}
+{"event": "reserve", "seq": 145, "prompt_bound": 16082, "completion_bound": 1024, "reserved_micro_usd": 10089, "used_micro_usd": 281831}
+{"event": "settle", "seq": 145, "prompt_tokens": 2365, "completion_tokens": 110, "charged_micro_usd": 1403, "used_micro_usd": 273145, "reservation_exceeded": false}
+{"event": "reserve", "seq": 146, "prompt_bound": 18606, "completion_bound": 1024, "reserved_micro_usd": 11351, "used_micro_usd": 284496}
+{"event": "settle", "seq": 146, "prompt_tokens": 3075, "completion_tokens": 240, "charged_micro_usd": 2018, "used_micro_usd": 275163, "reservation_exceeded": false}
+{"event": "reserve", "seq": 147, "prompt_bound": 16082, "completion_bound": 1024, "reserved_micro_usd": 10089, "used_micro_usd": 285252}
+{"event": "settle", "seq": 147, "prompt_tokens": 2365, "completion_tokens": 160, "charged_micro_usd": 1503, "used_micro_usd": 276666, "reservation_exceeded": false}
+{"event": "reserve", "seq": 148, "prompt_bound": 16949, "completion_bound": 1024, "reserved_micro_usd": 10523, "used_micro_usd": 287189}
+{"event": "settle", "seq": 148, "prompt_tokens": 2565, "completion_tokens": 36, "charged_micro_usd": 1355, "used_micro_usd": 278021, "reservation_exceeded": false}
+{"event": "reserve", "seq": 149, "prompt_bound": 16082, "completion_bound": 1024, "reserved_micro_usd": 10089, "used_micro_usd": 288110}
+{"event": "settle", "seq": 149, "prompt_tokens": 2365, "completion_tokens": 105, "charged_micro_usd": 1393, "used_micro_usd": 279414, "reservation_exceeded": false}
+{"event": "reserve", "seq": 150, "prompt_bound": 22223, "completion_bound": 1024, "reserved_micro_usd": 13160, "used_micro_usd": 292574}
+{"event": "settle", "seq": 150, "prompt_tokens": 4181, "completion_tokens": 1024, "charged_micro_usd": 4139, "used_micro_usd": 283553, "reservation_exceeded": false}
+{"event": "reserve", "seq": 151, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 293639}
+{"event": "settle", "seq": 151, "prompt_tokens": 2362, "completion_tokens": 111, "charged_micro_usd": 1403, "used_micro_usd": 284956, "reservation_exceeded": false}
+{"event": "reserve", "seq": 152, "prompt_bound": 16755, "completion_bound": 1024, "reserved_micro_usd": 10426, "used_micro_usd": 295382}
+{"event": "settle", "seq": 152, "prompt_tokens": 2513, "completion_tokens": 38, "charged_micro_usd": 1333, "used_micro_usd": 286289, "reservation_exceeded": false}
+{"event": "reserve", "seq": 153, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 296375}
+{"event": "settle", "seq": 153, "prompt_tokens": 2362, "completion_tokens": 108, "charged_micro_usd": 1397, "used_micro_usd": 287686, "reservation_exceeded": false}
+{"event": "reserve", "seq": 154, "prompt_bound": 16740, "completion_bound": 1024, "reserved_micro_usd": 10418, "used_micro_usd": 298104}
+{"event": "settle", "seq": 154, "prompt_tokens": 2510, "completion_tokens": 51, "charged_micro_usd": 1357, "used_micro_usd": 289043, "reservation_exceeded": false}
+{"event": "reserve", "seq": 155, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 299129}
+{"event": "settle", "seq": 155, "prompt_tokens": 2362, "completion_tokens": 110, "charged_micro_usd": 1401, "used_micro_usd": 290444, "reservation_exceeded": false}
+{"event": "reserve", "seq": 156, "prompt_bound": 16740, "completion_bound": 1024, "reserved_micro_usd": 10418, "used_micro_usd": 300862}
+{"event": "settle", "seq": 156, "prompt_tokens": 2513, "completion_tokens": 36, "charged_micro_usd": 1329, "used_micro_usd": 291773, "reservation_exceeded": false}
+{"event": "reserve", "seq": 157, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 301848}
+{"event": "settle", "seq": 157, "prompt_tokens": 2357, "completion_tokens": 156, "charged_micro_usd": 1491, "used_micro_usd": 293264, "reservation_exceeded": false}
+{"event": "reserve", "seq": 158, "prompt_bound": 17000, "completion_bound": 1024, "reserved_micro_usd": 10548, "used_micro_usd": 303812}
+{"event": "settle", "seq": 158, "prompt_tokens": 2554, "completion_tokens": 61, "charged_micro_usd": 1399, "used_micro_usd": 294663, "reservation_exceeded": false}
+{"event": "reserve", "seq": 159, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 304738}
+{"event": "settle", "seq": 159, "prompt_tokens": 2357, "completion_tokens": 163, "charged_micro_usd": 1505, "used_micro_usd": 296168, "reservation_exceeded": false}
+{"event": "reserve", "seq": 160, "prompt_bound": 17022, "completion_bound": 1024, "reserved_micro_usd": 10559, "used_micro_usd": 306727}
+{"event": "settle", "seq": 160, "prompt_tokens": 2560, "completion_tokens": 118, "charged_micro_usd": 1516, "used_micro_usd": 297684, "reservation_exceeded": false}
+{"event": "reserve", "seq": 161, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 307759}
+{"event": "settle", "seq": 161, "prompt_tokens": 2357, "completion_tokens": 115, "charged_micro_usd": 1409, "used_micro_usd": 299093, "reservation_exceeded": false}
+{"event": "reserve", "seq": 162, "prompt_bound": 16792, "completion_bound": 1024, "reserved_micro_usd": 10444, "used_micro_usd": 309537}
+{"event": "settle", "seq": 162, "prompt_tokens": 2512, "completion_tokens": 35, "charged_micro_usd": 1326, "used_micro_usd": 300419, "reservation_exceeded": false}
+{"event": "reserve", "seq": 163, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 310505}
+{"event": "settle", "seq": 163, "prompt_tokens": 2362, "completion_tokens": 129, "charged_micro_usd": 1439, "used_micro_usd": 301858, "reservation_exceeded": false}
+{"event": "reserve", "seq": 164, "prompt_bound": 18736, "completion_bound": 1024, "reserved_micro_usd": 11416, "used_micro_usd": 313274}
+{"event": "settle", "seq": 164, "prompt_tokens": 3096, "completion_tokens": 309, "charged_micro_usd": 2166, "used_micro_usd": 304024, "reservation_exceeded": false}
+{"event": "reserve", "seq": 165, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 314110}
+{"event": "settle", "seq": 165, "prompt_tokens": 2362, "completion_tokens": 198, "charged_micro_usd": 1577, "used_micro_usd": 305601, "reservation_exceeded": false}
+{"event": "reserve", "seq": 166, "prompt_bound": 17172, "completion_bound": 1024, "reserved_micro_usd": 10634, "used_micro_usd": 316235}
+{"event": "settle", "seq": 166, "prompt_tokens": 2600, "completion_tokens": 185, "charged_micro_usd": 1670, "used_micro_usd": 307271, "reservation_exceeded": false}
+{"event": "reserve", "seq": 167, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 317357}
+{"event": "settle", "seq": 167, "prompt_tokens": 2362, "completion_tokens": 117, "charged_micro_usd": 1415, "used_micro_usd": 308686, "reservation_exceeded": false}
+{"event": "reserve", "seq": 168, "prompt_bound": 16773, "completion_bound": 1024, "reserved_micro_usd": 10435, "used_micro_usd": 319121}
+{"event": "settle", "seq": 168, "prompt_tokens": 2519, "completion_tokens": 38, "charged_micro_usd": 1336, "used_micro_usd": 310022, "reservation_exceeded": false}
+{"event": "reserve", "seq": 169, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 323129}
+{"event": "settle", "seq": 169, "prompt_tokens": 4200, "completion_tokens": 126, "charged_micro_usd": 2352, "used_micro_usd": 312374, "reservation_exceeded": false}
+{"event": "reserve", "seq": 170, "prompt_bound": 22804, "completion_bound": 1024, "reserved_micro_usd": 13450, "used_micro_usd": 325824}
+{"event": "settle", "seq": 170, "prompt_tokens": 4366, "completion_tokens": 16, "charged_micro_usd": 2215, "used_micro_usd": 314589, "reservation_exceeded": false}
+{"event": "reserve", "seq": 171, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 327696}
+{"event": "settle", "seq": 171, "prompt_tokens": 4200, "completion_tokens": 124, "charged_micro_usd": 2348, "used_micro_usd": 316937, "reservation_exceeded": false}
+{"event": "reserve", "seq": 172, "prompt_bound": 24699, "completion_bound": 1024, "reserved_micro_usd": 14398, "used_micro_usd": 331335}
+{"event": "settle", "seq": 172, "prompt_tokens": 4926, "completion_tokens": 265, "charged_micro_usd": 2993, "used_micro_usd": 319930, "reservation_exceeded": false}
+{"event": "reserve", "seq": 173, "prompt_bound": 22118, "completion_bound": 1024, "reserved_micro_usd": 13107, "used_micro_usd": 333037}
+{"event": "settle", "seq": 173, "prompt_tokens": 4200, "completion_tokens": 59, "charged_micro_usd": 2218, "used_micro_usd": 322148, "reservation_exceeded": false}
+{"event": "reserve", "seq": 174, "prompt_bound": 22630, "completion_bound": 1024, "reserved_micro_usd": 13363, "used_micro_usd": 335511}
+{"event": "settle", "seq": 174, "prompt_tokens": 4299, "completion_tokens": 36, "charged_micro_usd": 2222, "used_micro_usd": 324370, "reservation_exceeded": false}
+{"event": "reserve", "seq": 175, "prompt_bound": 16088, "completion_bound": 1024, "reserved_micro_usd": 10092, "used_micro_usd": 334462}
+{"event": "settle", "seq": 175, "prompt_tokens": 2367, "completion_tokens": 150, "charged_micro_usd": 1484, "used_micro_usd": 325854, "reservation_exceeded": false}
+{"event": "reserve", "seq": 176, "prompt_bound": 17545, "completion_bound": 1024, "reserved_micro_usd": 10821, "used_micro_usd": 336675}
+{"event": "settle", "seq": 176, "prompt_tokens": 2740, "completion_tokens": 108, "charged_micro_usd": 1586, "used_micro_usd": 327440, "reservation_exceeded": false}
+{"event": "reserve", "seq": 177, "prompt_bound": 16088, "completion_bound": 1024, "reserved_micro_usd": 10092, "used_micro_usd": 337532}
+{"event": "settle", "seq": 177, "prompt_tokens": 2367, "completion_tokens": 153, "charged_micro_usd": 1490, "used_micro_usd": 328930, "reservation_exceeded": false}
+{"event": "reserve", "seq": 178, "prompt_bound": 17538, "completion_bound": 1024, "reserved_micro_usd": 10817, "used_micro_usd": 339747}
+{"event": "settle", "seq": 178, "prompt_tokens": 2743, "completion_tokens": 161, "charged_micro_usd": 1694, "used_micro_usd": 330624, "reservation_exceeded": false}
+{"event": "reserve", "seq": 179, "prompt_bound": 16088, "completion_bound": 1024, "reserved_micro_usd": 10092, "used_micro_usd": 340716}
+{"event": "settle", "seq": 179, "prompt_tokens": 2367, "completion_tokens": 190, "charged_micro_usd": 1564, "used_micro_usd": 332188, "reservation_exceeded": false}
+{"event": "reserve", "seq": 180, "prompt_bound": 21353, "completion_bound": 1024, "reserved_micro_usd": 12725, "used_micro_usd": 344913}
+{"event": "settle", "seq": 180, "prompt_tokens": 3881, "completion_tokens": 1024, "charged_micro_usd": 3989, "used_micro_usd": 336177, "reservation_exceeded": false}
+{"event": "reserve", "seq": 181, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 346252}
+{"event": "settle", "seq": 181, "prompt_tokens": 2357, "completion_tokens": 147, "charged_micro_usd": 1473, "used_micro_usd": 337650, "reservation_exceeded": false}
+{"event": "reserve", "seq": 182, "prompt_bound": 16961, "completion_bound": 1024, "reserved_micro_usd": 10529, "used_micro_usd": 348179}
+{"event": "settle", "seq": 182, "prompt_tokens": 2545, "completion_tokens": 105, "charged_micro_usd": 1483, "used_micro_usd": 339133, "reservation_exceeded": false}
+{"event": "reserve", "seq": 183, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 349208}
+{"event": "settle", "seq": 183, "prompt_tokens": 2357, "completion_tokens": 182, "charged_micro_usd": 1543, "used_micro_usd": 340676, "reservation_exceeded": false}
+{"event": "reserve", "seq": 184, "prompt_bound": 17050, "completion_bound": 1024, "reserved_micro_usd": 10573, "used_micro_usd": 351249}
+{"event": "settle", "seq": 184, "prompt_tokens": 2579, "completion_tokens": 88, "charged_micro_usd": 1466, "used_micro_usd": 342142, "reservation_exceeded": false}
+{"event": "reserve", "seq": 185, "prompt_bound": 16054, "completion_bound": 1024, "reserved_micro_usd": 10075, "used_micro_usd": 352217}
+{"event": "settle", "seq": 185, "prompt_tokens": 2357, "completion_tokens": 143, "charged_micro_usd": 1465, "used_micro_usd": 343607, "reservation_exceeded": false}
+{"event": "reserve", "seq": 186, "prompt_bound": 16914, "completion_bound": 1024, "reserved_micro_usd": 10505, "used_micro_usd": 354112}
+{"event": "settle", "seq": 186, "prompt_tokens": 2540, "completion_tokens": 190, "charged_micro_usd": 1650, "used_micro_usd": 345257, "reservation_exceeded": false}
+{"event": "reserve", "seq": 187, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 355343}
+{"event": "settle", "seq": 187, "prompt_tokens": 2364, "completion_tokens": 129, "charged_micro_usd": 1440, "used_micro_usd": 346697, "reservation_exceeded": false}
+{"event": "reserve", "seq": 188, "prompt_bound": 21032, "completion_bound": 1024, "reserved_micro_usd": 12564, "used_micro_usd": 359261}
+{"event": "settle", "seq": 188, "prompt_tokens": 3824, "completion_tokens": 664, "charged_micro_usd": 3240, "used_micro_usd": 349937, "reservation_exceeded": false}
+{"event": "reserve", "seq": 189, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 360023}
+{"event": "settle", "seq": 189, "prompt_tokens": 2364, "completion_tokens": 111, "charged_micro_usd": 1404, "used_micro_usd": 351341, "reservation_exceeded": false}
+{"event": "reserve", "seq": 190, "prompt_bound": 19146, "completion_bound": 1024, "reserved_micro_usd": 11621, "used_micro_usd": 362962}
+{"event": "settle", "seq": 190, "prompt_tokens": 3242, "completion_tokens": 607, "charged_micro_usd": 2835, "used_micro_usd": 354176, "reservation_exceeded": false}
+{"event": "reserve", "seq": 191, "prompt_bound": 16076, "completion_bound": 1024, "reserved_micro_usd": 10086, "used_micro_usd": 364262}
+{"event": "settle", "seq": 191, "prompt_tokens": 2364, "completion_tokens": 116, "charged_micro_usd": 1414, "used_micro_usd": 355590, "reservation_exceeded": false}
+{"event": "reserve", "seq": 192, "prompt_bound": 17368, "completion_bound": 1024, "reserved_micro_usd": 10732, "used_micro_usd": 366322}
+{"event": "settle", "seq": 192, "prompt_tokens": 2704, "completion_tokens": 157, "charged_micro_usd": 1666, "used_micro_usd": 357256, "reservation_exceeded": false}
+{"event": "reserve", "seq": 193, "prompt_bound": 22103, "completion_bound": 1024, "reserved_micro_usd": 13100, "used_micro_usd": 370356}
+{"event": "settle", "seq": 193, "prompt_tokens": 4202, "completion_tokens": 121, "charged_micro_usd": 2343, "used_micro_usd": 359599, "reservation_exceeded": false}
+{"event": "reserve", "seq": 194, "prompt_bound": 25223, "completion_bound": 1024, "reserved_micro_usd": 14660, "used_micro_usd": 374259}
+{"event": "settle", "seq": 194, "prompt_tokens": 5105, "completion_tokens": 700, "charged_micro_usd": 3953, "used_micro_usd": 363552, "reservation_exceeded": false}
+{"event": "reserve", "seq": 195, "prompt_bound": 22103, "completion_bound": 1024, "reserved_micro_usd": 13100, "used_micro_usd": 376652}
+{"event": "settle", "seq": 195, "prompt_tokens": 4202, "completion_tokens": 134, "charged_micro_usd": 2369, "used_micro_usd": 365921, "reservation_exceeded": false}
+{"event": "reserve", "seq": 196, "prompt_bound": 23462, "completion_bound": 1024, "reserved_micro_usd": 13779, "used_micro_usd": 379700}
+{"event": "settle", "seq": 196, "prompt_tokens": 4560, "completion_tokens": 50, "charged_micro_usd": 2380, "used_micro_usd": 368301, "reservation_exceeded": false}
+{"event": "reserve", "seq": 197, "prompt_bound": 22103, "completion_bound": 1024, "reserved_micro_usd": 13100, "used_micro_usd": 381401}
+{"event": "settle", "seq": 197, "prompt_tokens": 4202, "completion_tokens": 120, "charged_micro_usd": 2341, "used_micro_usd": 370642, "reservation_exceeded": false}
+{"event": "reserve", "seq": 198, "prompt_bound": 26484, "completion_bound": 1024, "reserved_micro_usd": 15290, "used_micro_usd": 385932}
+{"event": "settle", "seq": 198, "prompt_tokens": 5487, "completion_tokens": 950, "charged_micro_usd": 4644, "used_micro_usd": 375286, "reservation_exceeded": false}
+{"event": "reserve", "seq": 199, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 385377}
+{"event": "settle", "seq": 199, "prompt_tokens": 2367, "completion_tokens": 116, "charged_micro_usd": 1416, "used_micro_usd": 376702, "reservation_exceeded": false}
+{"event": "reserve", "seq": 200, "prompt_bound": 17376, "completion_bound": 1024, "reserved_micro_usd": 10736, "used_micro_usd": 387438}
+{"event": "settle", "seq": 200, "prompt_tokens": 2706, "completion_tokens": 71, "charged_micro_usd": 1495, "used_micro_usd": 378197, "reservation_exceeded": false}
+{"event": "reserve", "seq": 201, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 388288}
+{"event": "settle", "seq": 201, "prompt_tokens": 2367, "completion_tokens": 116, "charged_micro_usd": 1416, "used_micro_usd": 379613, "reservation_exceeded": false}
+{"event": "reserve", "seq": 202, "prompt_bound": 20993, "completion_bound": 1024, "reserved_micro_usd": 12545, "used_micro_usd": 392158}
+{"event": "settle", "seq": 202, "prompt_tokens": 3804, "completion_tokens": 1024, "charged_micro_usd": 3950, "used_micro_usd": 383563, "reservation_exceeded": false}
+{"event": "reserve", "seq": 203, "prompt_bound": 16085, "completion_bound": 1024, "reserved_micro_usd": 10091, "used_micro_usd": 393654}
+{"event": "settle", "seq": 203, "prompt_tokens": 2367, "completion_tokens": 109, "charged_micro_usd": 1402, "used_micro_usd": 384965, "reservation_exceeded": false}
+{"event": "reserve", "seq": 204, "prompt_bound": 19161, "completion_bound": 1024, "reserved_micro_usd": 11629, "used_micro_usd": 396594}
+{"event": "settle", "seq": 204, "prompt_tokens": 3251, "completion_tokens": 682, "charged_micro_usd": 2990, "used_micro_usd": 387955, "reservation_exceeded": false}

@@ -1,0 +1,15 @@
+**
+!pyproject.toml
+!uv.lock
+!app/
+!app/**
+!operations/
+!operations/**
+!scripts/
+!scripts/**
+!evaluation/
+evaluation/**
+!evaluation/vn2-candidates.json
+!evaluation/vn2-split.json
+**/__pycache__/
+**/*.pyc

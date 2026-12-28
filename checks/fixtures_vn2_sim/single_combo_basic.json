@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "single_combo_basic",
+  "synthetic": "fixture",
+  "description": "单店品手工场景：期初在库 + 初始在途分桶到货 + 第1-6周周初固定订单 + 第1-8周逐周需求（含0需求与超库存需求），用于手工核对逐周期末库存、lost、持有成本与丢单成本。",
+  "currency": "EUR",
+  "source": {
+    "rule_source": "docs/vn2-simulator-rules.md（转述规则，未与官方回放核验）",
+    "rules_doc": "docs/vn2-simulator-rules.md",
+    "data": "pure synthetic fixture (synthetic:fixture); no real or sealed data"
+  },
+  "combo": {
+    "combo_id": "SYN-COMBO-001",
+    "store_id": "SYN-STORE-001",
+    "product_id": "SYN-PRODUCT-001",
+    "label": "synthetic single store-product combo"
+  },
+  "rules": {
+    "horizon_weeks": 8,
+    "week_index_base": 1,
+    "order_weeks": [1, 2, 3, 4, 5, 6],
+    "order_time": "start_of_week",
+    "lead_time_weeks": 2,
+    "arrival_rule": "order placed at start of week X arrives at start of week X+2; first order (week 1) arrives week 3; sixth order (week 6) arrives week 8",
+    "weekend_rule": "weekend of week X is equivalent to placing at the start of week X+1 and arrives at the start of week X+3",
+    "scoring_weeks": [3, 4, 5, 6, 7, 8],
+    "unscored_weeks": [1, 2],
+    "scoring_rule": "weeks 3-8 are scored; weeks 1-2 are not scored, so their holding and lost costs are 0 in expected output",
+    "holding_cost_per_unit_week_eur": "0.2",
+    "holding_cost_rule": "0.2 EUR per unit of end-of-week on-hand inventory per scored week; in-transit inventory is never charged holding",
+    "lost_sale_cost_per_unit_eur": "1",
+    "lost_sale_rule": "1 EUR per unit of lost demand; lost = max(demand - available, 0)",
+    "inventory_rule": "available = start_on_hand + arrivals_at_week_start; fulfilled = min(demand, available); lost = max(demand - available, 0); ending_inventory = available - fulfilled >= 0",
+    "supply_rule": "infinite supply, fixed lead time; no warehouse capacity cap fabricated",
+    "order_quantity_rule": "non-negative integer units"
+  },
+  "input": {
+    "initial_state": {
+      "on_hand_units": 5,
+      "in_transit_buckets": [
+        {
+          "arrival_week": 2,
+          "quantity": 4,
+          "note": "synthetic initial in-transit bucket (order placed before week 1), keyed by arrival week; in-transit is not charged holding"
+        }
+      ]
+    },
+    "orders_by_week": {
+      "1": 6,
+      "2": 0,
+      "3": 3,
+      "4": 0,
+      "5": 4,
+      "6": 2
+    },
+    "demand_units_by_week": {
+      "1": 3,
+      "2": 8,
+      "3": 0,
+      "4": 9,
+      "5": 2,
+      "6": 1,
+      "7": 6,
+      "8": 5
+    }
+  },
+  "expected": {
+    "arrivals_by_week": {
+      "1": 0,
+      "2": 4,
+      "3": 6,
+      "4": 0,
+      "5": 3,
+      "6": 0,
+      "7": 4,
+      "8": 2
+    },
+    "arrival_sources": {
+      "2": [
+        {
+          "source": "initial_in_transit_bucket",
+          "quantity": 4
+        }
+      ],
+      "3": [
+        {
+          "source": "order_week_1",
+          "quantity": 6
+        }
+      ],
+      "5": [
+        {
+          "source": "order_week_3",
+          "quantity": 3
+        }
+      ],
+      "7": [
+        {
+          "source": "order_week_5",
+          "quantity": 4
+        }
+      ],
+      "8": [
+        {
+          "source": "order_week_6",
+          "quantity": 2
+        }
+      ]
+    },
+    "in_transit_buckets_at_end_by_week": {
+      "1": {
+        "2": 4,
+        "3": 6
+      },
+      "2": {
+        "3": 6
+      },
+      "3": {
+        "5": 3
+      },
+      "4": {
+        "5": 3
+      },
+      "5": {
+        "7": 4
+      },
+      "6": {
+        "7": 4,
+        "8": 2
+      },
+      "7": {
+        "8": 2
+      },
+      "8": {}
+    },
+    "weekly": [
+      {
+        "week": 1,
+        "scored": false,
+        "start_on_hand_units": 5,
+        "arrival_units": 0,
+        "available_units": 5,
+        "demand_units": 3,
+        "fulfilled_units": 3,
+        "lost_units": 0,
+        "ending_inventory_units": 2,
+        "in_transit_end_units": 10,
+        "holding_cost_eur": "0",
+        "lost_cost_eur": "0",
+        "total_cost_eur": "0"
+      },
+      {
+        "week": 2,
+        "scored": false,
+        "start_on_hand_units": 2,
+        "arrival_units": 4,
+        "available_units": 6,
+        "demand_units": 8,
+        "fulfilled_units": 6,
+        "lost_units": 2,
+        "ending_inventory_units": 0,
+        "in_transit_end_units": 6,
+        "holding_cost_eur": "0",
+        "lost_cost_eur": "0",
+        "total_cost_eur": "0"
+      },
+      {
+        "week": 3,
+        "scored": true,
+        "start_on_hand_units": 0,
+        "arrival_units": 6,
+        "available_units": 6,
+        "demand_units": 0,
+        "fulfilled_units": 0,
+        "lost_units": 0,
+        "ending_inventory_units": 6,
+        "in_transit_end_units": 3,
+        "holding_cost_eur": "1.2",
+        "lost_cost_eur": "0",
+        "total_cost_eur": "1.2"
+      },
+      {
+        "week": 4,
+        "scored": true,
+        "start_on_hand_units": 6,
+        "arrival_units": 0,
+        "available_units": 6,
+        "demand_units": 9,
+        "fulfilled_units": 6,
+        "lost_units": 3,
+        "ending_inventory_units": 0,
+        "in_transit_end_units": 3,
+        "holding_cost_eur": "0",
+        "lost_cost_eur": "3",
+        "total_cost_eur": "3"
+      },
+      {
+        "week": 5,
+        "scored": true,
+        "start_on_hand_units": 0,
+        "arrival_units": 3,
+        "available_units": 3,
+        "demand_units": 2,
+        "fulfilled_units": 2,
+        "lost_units": 0,
+        "ending_inventory_units": 1,
+        "in_transit_end_units": 4,
+        "holding_cost_eur": "0.2",
+        "lost_cost_eur": "0",
+        "total_cost_eur": "0.2"
+      },
+      {
+        "week": 6,
+        "scored": true,
+        "start_on_hand_units": 1,
+        "arrival_units": 0,
+        "available_units": 1,
+        "demand_units": 1,
+        "fulfilled_units": 1,
+        "lost_units": 0,
+        "ending_inventory_units": 0,
+        "in_transit_end_units": 6,
+        "holding_cost_eur": "0",
+        "lost_cost_eur": "0",
+        "total_cost_eur": "0"
+      },
+      {
+        "week": 7,
+        "scored": true,
+        "start_on_hand_units": 0,
+        "arrival_units": 4,
+        "available_units": 4,
+        "demand_units": 6,
+        "fulfilled_units": 4,
+        "lost_units": 2,
+        "ending_inventory_units": 0,
+        "in_transit_end_units": 2,
+        "holding_cost_eur": "0",
+        "lost_cost_eur": "2",
+        "total_cost_eur": "2"
+      },
+      {
+        "week": 8,
+        "scored": true,
+        "start_on_hand_units": 0,
+        "arrival_units": 2,
+        "available_units": 2,
+        "demand_units": 5,
+        "fulfilled_units": 2,
+        "lost_units": 3,
+        "ending_inventory_units": 0,
+        "in_transit_end_units": 0,
+        "holding_cost_eur": "0",
+        "lost_cost_eur": "3",
+        "total_cost_eur": "3"
+      }
+    ],
+    "totals": {
+      "scored_weeks": [3, 4, 5, 6, 7, 8],
+      "unscored_weeks": [1, 2],
+      "total_demand_units": 34,
+      "total_fulfilled_units": 24,
+      "total_lost_units": 10,
+      "scored_demand_units": 23,
+      "scored_fulfilled_units": 15,
+      "scored_lost_units": 8,
+      "ending_inventory_week_8_units": 0,
+      "total_holding_cost_eur": "1.4",
+      "total_lost_cost_eur": "8",
+      "total_cost_eur": "9.4",
+      "supply_check": {
+        "initial_on_hand_units": 5,
+        "initial_in_transit_units": 4,
+        "orders_total_units": 15,
+        "total_arrivals_units": 19,
+        "total_available_supply_units": 24,
+        "total_fulfilled_units": 24,
+        "ending_inventory_units": 0,
+        "conservation": "initial_on_hand 5 + total_arrivals 19 = 24 = fulfilled 24 + ending 0"
+      },
+      "unscored_weeks_if_mistakenly_scored": {
+        "holding_cost_eur": "0.4",
+        "lost_cost_eur": "2",
+        "total_cost_eur": "2.4",
+        "total_with_mistake_eur": "11.8",
+        "note": "用于判别是否错误计入第1-2周；正确计分结果为 9.4 EUR"
+      }
+    }
+  },
+  "_notes": {
+    "synthetic": "本文件全部为合成数据（synthetic:fixture），store/product/combo 均为虚构；不含真实业务数据，未读取封存数据。",
+    "field_descriptions": {
+      "rules": "规则常量：horizon_weeks=8；order_weeks=1..6 周初下单；lead_time_weeks=2；scoring_weeks=3..8；持有 0.2 EUR/件周；丢单 1 EUR/件；在途不计持有；供应无限、固定 lead time、不设仓容上限。",
+      "input.initial_state.on_hand_units": "第1周开始前的期初在库（可售）件数；本场景为 5。",
+      "input.initial_state.in_transit_buckets": "初始在途桶，按 arrival_week 分桶；这里 4 件于第2周初到货（合成假设：期初已有在途，对应第1周前下的订单）。",
+      "input.orders_by_week": "第1-6周周初的下单量（非负整数），键为下单周；第X周初下单在第X+2周初到货。",
+      "input.demand_units_by_week": "第1-8周逐周实现的需求件数（非负整数）；第1-2周需求按周实现但不计分（成本期望为0）。",
+      "expected.arrivals_by_week": "每周初到货件数（初始在途桶 + 第1-6周订单按2周 lead time 到货）。",
+      "expected.arrival_sources": "每周到货的来源明细，便于核对 lead time 与初始在途桶。",
+      "expected.in_transit_buckets_at_end_by_week": "每周末仍在途的桶（键为到货周、值为件数）；在途不计持有成本，仅用于核对时间与防止误计持有。",
+      "expected.weekly[]": "逐周手工期望：start_on_hand_units=上周期末在库（第1周取期初在库）；available_units=start_on_hand_units+arrival_units；fulfilled_units=min(demand_units, available_units)；lost_units=max(demand_units-available_units,0)；ending_inventory_units=available_units-fulfilled_units（必须>=0）；holding_cost_eur 与 lost_cost_eur 仅计分周（scored=true）计入，第1-2周为0；金额为十进制字符串 EUR，避免浮点误差。",
+      "expected.totals": "计分汇总与守恒核对；unscored_weeks_if_mistakenly_scored 给出错误计入第1-2周时的值，用于判别测试是否正确排除前两周。"
+    },
+    "hand_calculation": [
+      "通用公式：available = 上周末在库 + 本周期初到货；fulfilled = min(demand, available)；lost = max(demand - available, 0)；ending = available - fulfilled；计分周(3-8) holding = ending * 0.2 EUR，lost_cost = lost * 1 EUR；第1-2周不计分，期望成本为0。",
+      "到货推导：初始在途4件→第2周；第1周订单6件→第3周（1+2）；第2周订单0→第4周；第3周订单3件→第5周（3+2）；第4周订单0→第6周；第5周订单4件→第7周（5+2）；第6周订单2件→第8周（6+2）。到货合计 4+6+3+4+2=19。",
+      "W1（不计分）：start 5 + arr 0 = 5；demand 3 → fulfilled 3，lost 0，end 2；若计分本应持有 2*0.2=0.4 EUR，但第1周不计分，成本记 0。",
+      "W2（不计分）：start 2 + arr 4 = 6；demand 8 → fulfilled 6，lost 2，end 0；若计分本应丢单成本 2*1=2 EUR，但第2周不计分，成本记 0。",
+      "W3（计分）：start 0 + arr 6 = 6；demand 0 → fulfilled 0，lost 0，end 6；holding 6*0.2=1.2 EUR；lost_cost 0；total 1.2 EUR。周末在途桶 3 件（第5周到货）不计持有；若误计在途持有会得 (6+3)*0.2=1.8 EUR。",
+      "W4（计分）：start 6 + arr 0 = 6；demand 9 → fulfilled 6，lost 3，end 0；holding 0；lost_cost 3*1=3 EUR；total 3 EUR。",
+      "W5（计分）：start 0 + arr 3 = 3；demand 2 → fulfilled 2，lost 0，end 1；holding 1*0.2=0.2 EUR；lost_cost 0；total 0.2 EUR。周末在途桶 4 件（第7周到货）不计持有；若误计在途持有会得 (1+4)*0.2=1.0 EUR。",
+      "W6（计分）：start 1 + arr 0 = 1；demand 1 → fulfilled 1，lost 0，end 0；holding 0；lost_cost 0；total 0。",
+      "W7（计分）：start 0 + arr 4 = 4；demand 6 → fulfilled 4，lost 2，end 0；holding 0；lost_cost 2*1=2 EUR；total 2 EUR。",
+      "W8（计分）：start 0 + arr 2 = 2；demand 5 → fulfilled 2，lost 3，end 0；holding 0；lost_cost 3*1=3 EUR；total 3 EUR。",
+      "合计：holding = 1.2 + 0.2 = 1.4 EUR；计分丢单 = 3 + 2 + 3 = 8 件 → lost_cost = 8 EUR；总分 = 1.4 + 8 = 9.4 EUR。",
+      "守恒核对：总供给 = 期初在库 5 + 到货合计 19 = 24；总履约 = 3+6+0+6+2+1+4+2 = 24；第8周末在库 0；24 = 24 + 0。总需求（第1-8周）= 34，总丢单 = 10（其中第2周 2 件不计分，计分丢单 8 件）。",
+      "判别点：第1-2周若误计 → 持有 +0.4、丢单 +2.0，总成本变 11.8 EUR（正确 9.4 EUR）；在途若误计持有 → 第3周变 1.8、第5周变 1.0（正确 1.2、0.2）；0需求见第3周；超库存需求见第2/4/7/8周；所有期末库存 >= 0（第1周末 2 件、第3周末 6 件、第5周末 1 件，其余为0）。"
+    ],
+    "assumptions_pending_official_check": [
+      "第1-2周需求按周实现但不计分（仅成本不计入总分）；P2 实现时须以官方模拟器/公开示例核对『不计分』的确切含义（是否只忽略成本，库存/在途是否仍按周推进）。",
+      "初始在途桶按到货周分桶且可在第2周到货（对应第1周前下的订单）；官方数据『初始在途分桶』的确切字段与语义待核对。",
+      "计分含第8周末的在库持有成本（本场景第8周末在库为0，不影响本夹具数值）；官方是否对第8周末存货计持有待核对。",
+      "持有成本按『周末在库』计；是否按周内平均库存计以官方规则为准；本夹具按 V2 报告 P2 转述『期末库存持有成本 0.2 EUR/件周』实现。",
+      "金额使用十进制字符串表示 EUR；官方是否允许非整数订单或如何取整待核对（P2 接口要求订单量为非负整数）。"
+    ]
+  }
+}

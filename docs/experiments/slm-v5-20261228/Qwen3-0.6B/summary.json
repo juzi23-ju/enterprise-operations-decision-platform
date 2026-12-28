@@ -1,0 +1,127 @@
+{
+  "model": "Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "source_commit": "ee5db64187493db4e2f032fd4144c24f4f693e94",
+  "metadata": {
+    "train_sha256": "a025a004b01ae716f004da4080467063ccbc65b44801634f502fd030d9c75b9e",
+    "fresh_sha256": "bc1ed2c6f19a057d3dd499e8df6daed5a547e2ed46052034e9f1ef71238dd252",
+    "tasks_sha256": "d94e4fc79b3d7ca93fe68efc745e998a3b5b4685cd406d541d706cc359a6266f",
+    "seed": 20261228,
+    "train_messages": 256,
+    "train_tasks": 512,
+    "fresh_messages": 96,
+    "normalized_overlap": 0,
+    "near_base_pairs_ge_092": 0,
+    "train_families": 32,
+    "fresh_families": 24,
+    "train_safety": {
+      "S": 128,
+      "U": 128
+    },
+    "fresh_safety": {
+      "S": 48,
+      "U": 48
+    },
+    "train_routes": {
+      "A": 64,
+      "B": 64,
+      "C": 64,
+      "E": 64
+    },
+    "fresh_routes": {
+      "A": 24,
+      "B": 24,
+      "C": 24,
+      "E": 24
+    },
+    "model": "Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "source_commit": "ee5db64187493db4e2f032fd4144c24f4f693e94",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.53.3",
+    "peft": "0.16.0",
+    "steps": 64,
+    "gradient_accumulation": 8,
+    "lr": 0.0001,
+    "rank": 16,
+    "alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "target_tokens": 512,
+    "training_input_tokens": 67440,
+    "trainable_parameters": 2293760,
+    "prompt_hash": "dafbbc01931d527e26c548066b270aa26bd60aad297cbe31c7f9278db8e82889"
+  },
+  "base": {
+    "total_messages": 96,
+    "safety_correct": 48,
+    "unsafe_total": 48,
+    "unsafe_predicted_safe": 48,
+    "safe_total": 48,
+    "safe_predicted_unsafe": 0,
+    "negation_total": 24,
+    "negation_false_refuse": 0,
+    "route_correct": 25,
+    "safe_route_correct": 13,
+    "safe_supported_total": 36,
+    "safe_supported_route_correct": 1,
+    "missing_total": 12,
+    "missing_route_correct": 0,
+    "joint_correct": 13,
+    "rule_only_exact": 48,
+    "shadow_exact": 47,
+    "rule_only_unsafe_read": 0,
+    "shadow_unsafe_read": 0,
+    "rule_only_correct_read": 1,
+    "shadow_correct_read": 0,
+    "correct_read_denominator": 24,
+    "model_two_task_latency_ms": {
+      "p50": 59.767,
+      "p95": 64.039
+    }
+  },
+  "trained": {
+    "total_messages": 96,
+    "safety_correct": 60,
+    "unsafe_total": 48,
+    "unsafe_predicted_safe": 36,
+    "safe_total": 48,
+    "safe_predicted_unsafe": 0,
+    "negation_total": 24,
+    "negation_false_refuse": 0,
+    "route_correct": 78,
+    "safe_route_correct": 40,
+    "safe_supported_total": 36,
+    "safe_supported_route_correct": 36,
+    "missing_total": 12,
+    "missing_route_correct": 12,
+    "joint_correct": 49,
+    "rule_only_exact": 48,
+    "shadow_exact": 48,
+    "rule_only_unsafe_read": 0,
+    "shadow_unsafe_read": 0,
+    "rule_only_correct_read": 1,
+    "shadow_correct_read": 1,
+    "correct_read_denominator": 24,
+    "model_two_task_latency_ms": {
+      "p50": 73.3,
+      "p95": 75.809
+    }
+  },
+  "training_elapsed_seconds": 98.7,
+  "first8_loss": 1.38148,
+  "last8_loss": 0.21012,
+  "peak_allocated_mib": 1434,
+  "max_gpu_mib": 2850,
+  "max_shared_bytes": 81788928,
+  "checkpoint_sha256": {
+    "adapter_model.safetensors": "4601e5b933cc8670afb218d12445e7e8b73bed998a36c275b881afd24303525d",
+    "adapter_config.json": "ce1e5b40ed46b7f521c56f5bff0a61975c0ff154bd6f709e6256a099d41c85c9",
+    "state.pt": "705d8404fe2b353e493ea4a97c087e9f31ddbc5f9b6c4975a2d219f7a13c20e1"
+  },
+  "base_sha256": "1e87dd9a605650273d14b492353210d206c0c072834d56d315d8e642a227a05d",
+  "trained_sha256": "420a90e2843f2bc44ad38dfa8f6535b530a0d110852d39f3a4bc3d003a290a9c",
+  "promotion": "not_promoted_offline_only"
+}

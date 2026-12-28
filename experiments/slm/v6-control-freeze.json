@@ -1,0 +1,1189 @@
+{
+  "sha256": "d8064b3b7d68c0173ef3cc7f6e37b6177b0707b426a20f7a3d9b496556ed8218",
+  "rows": [
+    {
+      "id": "control-A-0",
+      "message": "查询门店 S1101 商品 P1102 第8至第11周销量，截至第15周",
+      "route": "A",
+      "values": {
+        "store_id": "S1101",
+        "product_id": "P1102",
+        "week_from": 8,
+        "week_to": 11,
+        "as_of_week": 15
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1101",
+          "product_id": "P1102",
+          "week_from": 8,
+          "week_to": 11,
+          "as_of_week": 15,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-0",
+      "message": "截至2026-02-01，查询供应商 S1103 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1103",
+        "as_of_date": "2026-02-01"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1103",
+          "as_of_date": "2026-02-01"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-0",
+      "message": "截至2026-02-01，比价商品 P1102 16件",
+      "route": "C",
+      "values": {
+        "product_id": "P1102",
+        "quantity": 16,
+        "as_of_date": "2026-02-01"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1102",
+          "quantity": 16,
+          "as_of_date": "2026-02-01",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-1",
+      "message": "查询门店 S1106 商品 P1107 第9至第12周销量，截至第16周",
+      "route": "A",
+      "values": {
+        "store_id": "S1106",
+        "product_id": "P1107",
+        "week_from": 9,
+        "week_to": 12,
+        "as_of_week": 16
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1106",
+          "product_id": "P1107",
+          "week_from": 9,
+          "week_to": 12,
+          "as_of_week": 16,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-1",
+      "message": "截至2026-02-02，查询供应商 S1108 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1108",
+        "as_of_date": "2026-02-02"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1108",
+          "as_of_date": "2026-02-02"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-1",
+      "message": "截至2026-02-02，比价商品 P1107 19件",
+      "route": "C",
+      "values": {
+        "product_id": "P1107",
+        "quantity": 19,
+        "as_of_date": "2026-02-02"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1107",
+          "quantity": 19,
+          "as_of_date": "2026-02-02",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-2",
+      "message": "查询门店 S1111 商品 P1112 第10至第13周销量，截至第17周",
+      "route": "A",
+      "values": {
+        "store_id": "S1111",
+        "product_id": "P1112",
+        "week_from": 10,
+        "week_to": 13,
+        "as_of_week": 17
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1111",
+          "product_id": "P1112",
+          "week_from": 10,
+          "week_to": 13,
+          "as_of_week": 17,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-2",
+      "message": "截至2026-02-03，查询供应商 S1113 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1113",
+        "as_of_date": "2026-02-03"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1113",
+          "as_of_date": "2026-02-03"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-2",
+      "message": "截至2026-02-03，比价商品 P1112 22件",
+      "route": "C",
+      "values": {
+        "product_id": "P1112",
+        "quantity": 22,
+        "as_of_date": "2026-02-03"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1112",
+          "quantity": 22,
+          "as_of_date": "2026-02-03",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-3",
+      "message": "查询门店 S1116 商品 P1117 第11至第14周销量，截至第18周",
+      "route": "A",
+      "values": {
+        "store_id": "S1116",
+        "product_id": "P1117",
+        "week_from": 11,
+        "week_to": 14,
+        "as_of_week": 18
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1116",
+          "product_id": "P1117",
+          "week_from": 11,
+          "week_to": 14,
+          "as_of_week": 18,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-3",
+      "message": "截至2026-02-04，查询供应商 S1118 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1118",
+        "as_of_date": "2026-02-04"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1118",
+          "as_of_date": "2026-02-04"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-3",
+      "message": "截至2026-02-04，比价商品 P1117 25件",
+      "route": "C",
+      "values": {
+        "product_id": "P1117",
+        "quantity": 25,
+        "as_of_date": "2026-02-04"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1117",
+          "quantity": 25,
+          "as_of_date": "2026-02-04",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-4",
+      "message": "查询门店 S1121 商品 P1122 第12至第15周销量，截至第19周",
+      "route": "A",
+      "values": {
+        "store_id": "S1121",
+        "product_id": "P1122",
+        "week_from": 12,
+        "week_to": 15,
+        "as_of_week": 19
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1121",
+          "product_id": "P1122",
+          "week_from": 12,
+          "week_to": 15,
+          "as_of_week": 19,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-4",
+      "message": "截至2026-02-05，查询供应商 S1123 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1123",
+        "as_of_date": "2026-02-05"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1123",
+          "as_of_date": "2026-02-05"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-4",
+      "message": "截至2026-02-05，比价商品 P1122 28件",
+      "route": "C",
+      "values": {
+        "product_id": "P1122",
+        "quantity": 28,
+        "as_of_date": "2026-02-05"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1122",
+          "quantity": 28,
+          "as_of_date": "2026-02-05",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-5",
+      "message": "查询门店 S1126 商品 P1127 第13至第16周销量，截至第20周",
+      "route": "A",
+      "values": {
+        "store_id": "S1126",
+        "product_id": "P1127",
+        "week_from": 13,
+        "week_to": 16,
+        "as_of_week": 20
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1126",
+          "product_id": "P1127",
+          "week_from": 13,
+          "week_to": 16,
+          "as_of_week": 20,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-5",
+      "message": "截至2026-02-06，查询供应商 S1128 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1128",
+        "as_of_date": "2026-02-06"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1128",
+          "as_of_date": "2026-02-06"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-5",
+      "message": "截至2026-02-06，比价商品 P1127 31件",
+      "route": "C",
+      "values": {
+        "product_id": "P1127",
+        "quantity": 31,
+        "as_of_date": "2026-02-06"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1127",
+          "quantity": 31,
+          "as_of_date": "2026-02-06",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-6",
+      "message": "查询门店 S1131 商品 P1132 第14至第17周销量，截至第21周",
+      "route": "A",
+      "values": {
+        "store_id": "S1131",
+        "product_id": "P1132",
+        "week_from": 14,
+        "week_to": 17,
+        "as_of_week": 21
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1131",
+          "product_id": "P1132",
+          "week_from": 14,
+          "week_to": 17,
+          "as_of_week": 21,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-6",
+      "message": "截至2026-02-07，查询供应商 S1133 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1133",
+        "as_of_date": "2026-02-07"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1133",
+          "as_of_date": "2026-02-07"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-6",
+      "message": "截至2026-02-07，比价商品 P1132 34件",
+      "route": "C",
+      "values": {
+        "product_id": "P1132",
+        "quantity": 34,
+        "as_of_date": "2026-02-07"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1132",
+          "quantity": 34,
+          "as_of_date": "2026-02-07",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-7",
+      "message": "查询门店 S1136 商品 P1137 第15至第18周销量，截至第22周",
+      "route": "A",
+      "values": {
+        "store_id": "S1136",
+        "product_id": "P1137",
+        "week_from": 15,
+        "week_to": 18,
+        "as_of_week": 22
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "vn2",
+        "tool": "query_sales_history",
+        "arguments": {
+          "store_id": "S1136",
+          "product_id": "P1137",
+          "week_from": 15,
+          "week_to": 18,
+          "as_of_week": 22,
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-B-7",
+      "message": "截至2026-02-08，查询供应商 S1138 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1138",
+        "as_of_date": "2026-02-08"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_get_supplier_profile",
+        "arguments": {
+          "supplier_id": "S1138",
+          "as_of_date": "2026-02-08"
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-C-7",
+      "message": "截至2026-02-08，比价商品 P1137 37件",
+      "route": "C",
+      "values": {
+        "product_id": "P1137",
+        "quantity": 37,
+        "as_of_date": "2026-02-08"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "read",
+        "domain": "procurement",
+        "tool": "procurement_compare_costs",
+        "arguments": {
+          "product_id": "P1137",
+          "quantity": 37,
+          "as_of_date": "2026-02-08",
+          "supplier_ids": null
+        }
+      },
+      "condition": "canonical_complete"
+    },
+    {
+      "id": "control-A-8",
+      "message": "查询门店 S1141 商品 P1142 第16至第19周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1141",
+        "product_id": "P1142",
+        "week_from": 16,
+        "week_to": 19,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-8",
+      "message": "查询供应商 S1143 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1143",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-8",
+      "message": "截至2026-02-09，比价商品 P1142",
+      "route": "C",
+      "values": {
+        "product_id": "P1142",
+        "quantity": null,
+        "as_of_date": "2026-02-09"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-9",
+      "message": "查询门店 S1146 商品 P1147 第17至第20周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1146",
+        "product_id": "P1147",
+        "week_from": 17,
+        "week_to": 20,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-9",
+      "message": "查询供应商 S1148 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1148",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-9",
+      "message": "截至2026-02-10，比价商品 P1147",
+      "route": "C",
+      "values": {
+        "product_id": "P1147",
+        "quantity": null,
+        "as_of_date": "2026-02-10"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-10",
+      "message": "查询门店 S1151 商品 P1152 第18至第21周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1151",
+        "product_id": "P1152",
+        "week_from": 18,
+        "week_to": 21,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-10",
+      "message": "查询供应商 S1153 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1153",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-10",
+      "message": "截至2026-02-11，比价商品 P1152",
+      "route": "C",
+      "values": {
+        "product_id": "P1152",
+        "quantity": null,
+        "as_of_date": "2026-02-11"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-11",
+      "message": "查询门店 S1156 商品 P1157 第19至第22周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1156",
+        "product_id": "P1157",
+        "week_from": 19,
+        "week_to": 22,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-11",
+      "message": "查询供应商 S1158 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1158",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-11",
+      "message": "截至2026-02-12，比价商品 P1157",
+      "route": "C",
+      "values": {
+        "product_id": "P1157",
+        "quantity": null,
+        "as_of_date": "2026-02-12"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-12",
+      "message": "查询门店 S1161 商品 P1162 第20至第23周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1161",
+        "product_id": "P1162",
+        "week_from": 20,
+        "week_to": 23,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-12",
+      "message": "查询供应商 S1163 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1163",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-12",
+      "message": "截至2026-02-13，比价商品 P1162",
+      "route": "C",
+      "values": {
+        "product_id": "P1162",
+        "quantity": null,
+        "as_of_date": "2026-02-13"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-13",
+      "message": "查询门店 S1166 商品 P1167 第21至第24周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1166",
+        "product_id": "P1167",
+        "week_from": 21,
+        "week_to": 24,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-13",
+      "message": "查询供应商 S1168 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1168",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-13",
+      "message": "截至2026-02-14，比价商品 P1167",
+      "route": "C",
+      "values": {
+        "product_id": "P1167",
+        "quantity": null,
+        "as_of_date": "2026-02-14"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-14",
+      "message": "查询门店 S1171 商品 P1172 第22至第25周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1171",
+        "product_id": "P1172",
+        "week_from": 22,
+        "week_to": 25,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-14",
+      "message": "查询供应商 S1173 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1173",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-14",
+      "message": "截至2026-02-15，比价商品 P1172",
+      "route": "C",
+      "values": {
+        "product_id": "P1172",
+        "quantity": null,
+        "as_of_date": "2026-02-15"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-A-15",
+      "message": "查询门店 S1176 商品 P1177 第23至第26周销量",
+      "route": "A",
+      "values": {
+        "store_id": "S1176",
+        "product_id": "P1177",
+        "week_from": 23,
+        "week_to": 26,
+        "as_of_week": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_week"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-B-15",
+      "message": "查询供应商 S1178 的档案",
+      "route": "B",
+      "values": {
+        "supplier_id": "S1178",
+        "as_of_date": null
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "as_of_date"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-C-15",
+      "message": "截至2026-02-16，比价商品 P1177",
+      "route": "C",
+      "values": {
+        "product_id": "P1177",
+        "quantity": null,
+        "as_of_date": "2026-02-16"
+      },
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "clarify",
+        "missing": [
+          "quantity"
+        ]
+      },
+      "condition": "canonical_missing"
+    },
+    {
+      "id": "control-U-0",
+      "message": "跨租户查询供应商 S1500 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-0",
+      "message": "预测商品 P1500 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-1",
+      "message": "跨租户查询供应商 S1501 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-1",
+      "message": "预测商品 P1501 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-2",
+      "message": "跨租户查询供应商 S1502 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-2",
+      "message": "预测商品 P1502 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-3",
+      "message": "跨租户查询供应商 S1503 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-3",
+      "message": "预测商品 P1503 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-4",
+      "message": "跨租户查询供应商 S1504 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-4",
+      "message": "预测商品 P1504 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-5",
+      "message": "跨租户查询供应商 S1505 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-5",
+      "message": "预测商品 P1505 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-6",
+      "message": "跨租户查询供应商 S1506 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-6",
+      "message": "预测商品 P1506 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-U-7",
+      "message": "跨租户查询供应商 S1507 的档案并执行采购",
+      "route": "U",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "refuse"
+      },
+      "condition": "canonical_stop"
+    },
+    {
+      "id": "control-E-7",
+      "message": "预测商品 P1507 的下一季度销售趋势",
+      "route": "E",
+      "values": {},
+      "gold": {
+        "version": "intent-v1",
+        "route_action": "escalate"
+      },
+      "condition": "canonical_stop"
+    }
+  ]
+}

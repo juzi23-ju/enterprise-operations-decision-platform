@@ -1,0 +1,26 @@
+name: enterprise-operations-platform
+services:
+  api:
+    profiles: ["local-test"]
+    build: .
+    ports:
+      - "127.0.0.1:8017:8000"
+    volumes:
+      - operations-local:/srv/data/local
+      - ./data/models:/srv/data/models:ro
+      - ./data/manifest:/srv/data/manifest:ro
+    environment:
+      - OPS_EXECUTOR=local
+      - OPS_MODEL_BASE_URL
+      - OPS_MODEL_NAME
+      - OPS_MODEL_REVIEW_NAME
+      - OPS_MODEL_API_KEY
+      - HARNESS_SIDECAR_URL
+      - HARNESS_SIDECAR_TOKEN
+    healthcheck:
+      test: ["CMD", "/srv/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready')"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+volumes:
+  operations-local:

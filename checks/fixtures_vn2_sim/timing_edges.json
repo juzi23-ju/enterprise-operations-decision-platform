@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "timing_edges",
+  "synthetic": "fixture",
+  "description": "时间边界夹具：第1次下单第3周到货、第6次下单第8周到货、周末下单等价下周初（第X+3周初到货）的场景与期望到货周。",
+  "scenario_count": 3,
+  "source": {
+    "rule_source": "docs/vn2-simulator-rules.md（转述规则，未与官方回放核验）",
+    "rules_doc": "docs/vn2-simulator-rules.md",
+    "data": "pure synthetic fixture (synthetic:fixture); no real or sealed data"
+  },
+  "combo": {
+    "combo_id": "SYN-COMBO-002",
+    "store_id": "SYN-STORE-001",
+    "product_id": "SYN-PRODUCT-002",
+    "label": "synthetic single store-product combo for timing edges"
+  },
+  "rules": {
+    "horizon_weeks": 8,
+    "week_index_base": 1,
+    "order_slots": [1, 2, 3, 4, 5, 6],
+    "order_time": "start_of_week",
+    "lead_time_weeks": 2,
+    "order_week_to_arrival_week": {
+      "1": 3,
+      "2": 4,
+      "3": 5,
+      "4": 6,
+      "5": 7,
+      "6": 8
+    },
+    "arrival_rule": "order placed at start of week X arrives at start of week X+2",
+    "weekend_rule": "weekend of week X is equivalent to placing at the start of week X+1 and arrives at the start of week X+3",
+    "scoring_weeks": [3, 4, 5, 6, 7, 8],
+    "supply": "infinite, fixed lead time; no warehouse capacity cap fabricated",
+    "order_quantity_rule": "non-negative integer units",
+    "scope_note": "本夹具只验证到货时序；所有场景需求均为0、期初在库为0、无初始在途，因此不涉及成本计算；成本/需求手工期望见 single_combo_basic.json。"
+  },
+  "scenarios": [
+    {
+      "id": "first_order_week1_arrives_week3",
+      "description": "第1次周初下单（第1周初）下单10件，2周 lead time -> 第3周初到货；第1-2周无到货且期初为0，期末库存保持0且非负。",
+      "initial_state": {
+        "on_hand_units": 0,
+        "in_transit_buckets": []
+      },
+      "orders_by_week": {
+        "1": 10,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "demand_units_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "expected_arrivals_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 10,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "expected_arrival_week_of_orders": {
+        "week_1_order": 3
+      },
+      "expected_in_transit_end_by_week": {
+        "1": {"3": 10},
+        "2": {"3": 10},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {}
+      },
+      "expected_ending_inventory_units_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      }
+    },
+    {
+      "id": "sixth_order_week6_arrives_week8",
+      "description": "第6次（最后一次）周初下单在第6周初下单7件，2周 lead time -> 第8周初到货；第7-8周无下单槽位。",
+      "initial_state": {
+        "on_hand_units": 0,
+        "in_transit_buckets": []
+      },
+      "orders_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 7
+      },
+      "demand_units_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "expected_arrivals_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 7
+      },
+      "expected_arrival_week_of_orders": {
+        "week_6_order": 8
+      },
+      "expected_in_transit_end_by_week": {
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {"8": 7},
+        "7": {"8": 7},
+        "8": {}
+      },
+      "expected_ending_inventory_units_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 7
+      }
+    },
+    {
+      "id": "weekend_order_equals_next_week_start",
+      "description": "周末X下单等价于第X+1周初下单，2周 lead time -> 第X+3周初到货。例：第1周周末下单5件等价于第2周初下单 -> 第4周初到货；第5周周末下单3件等价于第6周初下单 -> 第8周初到货。",
+      "initial_state": {
+        "on_hand_units": 0,
+        "in_transit_buckets": []
+      },
+      "submissions": [
+        {
+          "submitted": "weekend_of_week_1",
+          "equivalent_order_at": "start_of_week_2",
+          "equivalent_order_week": 2,
+          "quantity": 5,
+          "expected_arrival": "start_of_week_4",
+          "expected_arrival_week": 4
+        },
+        {
+          "submitted": "weekend_of_week_5",
+          "equivalent_order_at": "start_of_week_6",
+          "equivalent_order_week": 6,
+          "quantity": 3,
+          "expected_arrival": "start_of_week_8",
+          "expected_arrival_week": 8
+        }
+      ],
+      "orders_by_week_effective": {
+        "1": 0,
+        "2": 5,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 3
+      },
+      "demand_units_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "expected_arrivals_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 5,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 3
+      },
+      "expected_arrival_week_of_submissions": {
+        "weekend_of_week_1": 4,
+        "weekend_of_week_5": 8
+      },
+      "expected_in_transit_end_by_week": {
+        "1": {},
+        "2": {"4": 5},
+        "3": {"4": 5},
+        "4": {},
+        "5": {},
+        "6": {"8": 3},
+        "7": {"8": 3},
+        "8": {}
+      },
+      "expected_ending_inventory_units_by_week": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "8": 8
+      },
+      "out_of_horizon_examples": [
+        {
+          "submitted": "weekend_of_week_6",
+          "equivalent_order_at": "start_of_week_7",
+          "equivalent_order_week": 7,
+          "expected_arrival_week": 9,
+          "note": "第9周超出8周计划期与计分窗口；且订单槽位仅第1-6周周初共6次，周末第6周不属于这6次周初下单；官方模拟器对周末下单的边界处理须再对照。"
+        }
+      ]
+    }
+  ],
+  "weekend_to_arrival_mapping": {
+    "formula": "weekend of week X -> equivalent to order at start of week X+1 -> arrival at start of week X+3",
+    "in_horizon_examples": {
+      "weekend_of_week_1": 4,
+      "weekend_of_week_2": 5,
+      "weekend_of_week_3": 6,
+      "weekend_of_week_4": 7,
+      "weekend_of_week_5": 8
+    },
+    "out_of_horizon_examples": {
+      "weekend_of_week_6": 9
+    }
+  },
+  "_notes": {
+    "synthetic": "本文件全部为合成数据（synthetic:fixture），store/product/combo 均为虚构；不含真实业务数据，未读取封存数据。",
+    "field_descriptions": {
+      "rules.order_week_to_arrival_week": "6次周初下单的下单周→到货周映射：1→3、2→4、3→5、4→6、5→7、6→8（到货周=下单周+2）。",
+      "rules.weekend_rule": "周末X下单等价于下周初（第X+1周初）下单，按2周 lead time 于第X+3周初到货。",
+      "scenarios[].initial_state": "期初在库与初始在途桶；三个场景均为期初在库 0、无初始在途（覆盖 P2 必测中的『期初0』与非负库存边界）。",
+      "scenarios[].orders_by_week": "第1-6周周初的下单量（非负整数）；第7/8周无下单槽位。",
+      "scenarios[].submissions / orders_by_week_effective": "周末提交及其等价的周初下单槽位（等价下单周 = 周末周X + 1）；orders_by_week_effective 为等价后的第1-6周周初下单量。",
+      "scenarios[].demand_units_by_week": "本夹具只验证时序，需求全部为0；成本与需求手工期望见 single_combo_basic.json。",
+      "scenarios[].expected_arrivals_by_week": "期望的每周初到货件数（核心断言）。",
+      "scenarios[].expected_arrival_week_of_orders / expected_arrival_week_of_submissions": "订单/周末提交→期望到货周映射。",
+      "scenarios[].expected_in_transit_end_by_week": "每周末仍在途的桶（键为到货周、值为件数），用于核对在途分桶与到货时点；在途不计持有。",
+      "scenarios[].expected_ending_inventory_units_by_week": "需求为0时的期望期末库存 = 累计到货（期初0），用于验证非负与到货进入当周可用。"
+    },
+    "hand_calculation": [
+      "通用：第X周初下单 → 到货周 = X + 2（首单 X=1 → 3；末单 X=6 → 8）；周末周X 下单 → 等价下单周 = X + 1 → 到货周 = (X+1) + 2 = X + 3。",
+      "场景1 first_order_week1_arrives_week3：第1周初下单10件 → 到货周 = 1+2 = 3；第1、2周到货为0（期初0、无初始在途）→ 第1、2周期末库存 0；第3周初到货10 → 第3-8周期末库存 10（需求0）。在途桶：第1、2周末均为 {3:10}，第3周起到货后为空。",
+      "场景2 sixth_order_week6_arrives_week8：第6周初下单7件 → 到货周 = 6+2 = 8；第1-7周到货均为0 → 第1-7周期末库存 0；第8周初到货7 → 第8周末库存 7（需求0）。在途桶：第6、7周末为 {8:7}，第8周到货后为空。",
+      "场景3 weekend_order_equals_next_week_start：周末第1周下单5件 → 等价第2周初下单 → 到货周 = 2+2 = 4（=1+3）→ 第4周初到货5，第4-7周末库存 5；周末第5周下单3件 → 等价第6周初下单 → 到货周 = 6+2 = 8（=5+3）→ 第8周初到货3，第8周末库存 5+3 = 8。到货序列：第4周5、第8周3，其余周0。在途桶：第2、3周末 {4:5}；第6、7周末 {8:3}；其余为空。",
+      "越界示例：周末第6周下单 → 等价第7周初下单 → 到货周 = 7+2 = 9（=6+3），超出8周计划期；且第7周初不在6次周初下单槽位（1..6）内，本夹具仅列为越界示例，不当作第7次下单。"
+    ],
+    "assumptions_pending_official_check": [
+      "『周末X下单等价下周初（第X+3周初到货）』来自 V2 报告 P2 转述；官方模拟器如何接收周末提交、是否自动滚动到下周初，须以官方模拟器/公开示例再对照。",
+      "『第1次下单第3周到货、第6次下单第8周到货』（6次周初下单、2周 lead time）须以官方实际时序再对照。",
+      "周末第6周提交是否被接受、是否占用额外订单槽位待核对；本夹具只列为越界示例，不视为第7次下单。",
+      "期初在库0、无初始在途、需求0仅为本夹具隔离时序用；期初已有在途桶（如第2周到货）的语义在 single_combo_basic.json 中作为合成假设，待官方核对。",
+      "到货发生在当周需求满足之前（周初到货进入当周可用）是夹具隐含假设，须以官方模拟器核对。"
+    ]
+  }
+}

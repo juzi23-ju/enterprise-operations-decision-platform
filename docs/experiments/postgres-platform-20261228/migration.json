@@ -1,0 +1,104 @@
+{
+  "schema": "sqlite-to-postgres-v1",
+  "tables": {
+    "users": {
+      "rows": 5,
+      "sha256": "3ecf04bcf77acf1b9ff5dc3a78caabfe99b9ea2b2bbe96c22bee2773b877c7c5"
+    },
+    "sessions": {
+      "rows": 5,
+      "sha256": "90e3a8b77ccc606a6dd3dab0f7dc110eabf7fa8067b3b0b4bab3a0cf26304026"
+    },
+    "conversations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "documents": {
+      "rows": 1,
+      "sha256": "f0c4f7e51dd9eb8209ddfbf37d453bbe5032d9e4f5d99c78fe70f0efb0c77dc0"
+    },
+    "proposals": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "confirmations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit": {
+      "rows": 11,
+      "sha256": "e9184d777682a24a38f840cc983c82a72f67dc1081b30ce95c5dfd2034af8e92"
+    },
+    "feedback": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "harness_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dispatch_jobs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model_bindings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run_model_connections": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vn2_proposals": {
+      "rows": 1,
+      "sha256": "fae9fca8e1c591c5bb4a5e30fe2e3b9e6b9a4e67f6fe2ff1710ab1f1d94edad4"
+    },
+    "vn2_confirmations": {
+      "rows": 1,
+      "sha256": "995239458365dfdd4ed81a6af4d2b1046e5915421630d337be23e79a828732ed"
+    },
+    "vn2_executions": {
+      "rows": 1,
+      "sha256": "9770bf88629a54bc51dfc0ecb09278b6f1ed530bde4104006eb2218c8503e120"
+    },
+    "vn2_execution_effects": {
+      "rows": 1,
+      "sha256": "4d05976604a1c157ed02a2e8f498d9abb4dc6ff5f44423ba8ea6693dff842d82"
+    },
+    "vn2_budgets": {
+      "rows": 1,
+      "sha256": "ed36428684a4464cafea143d5a5f39bae43c125025b4402bd1bd3178ad398a37"
+    },
+    "vn2_budget_ledger": {
+      "rows": 2,
+      "sha256": "17461fec5fbdc4a1f84a647297dc36aacc5acc699b9b0851b78b9b5589a567b0"
+    },
+    "vn2_state_versions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vn2_cases": {
+      "rows": 1,
+      "sha256": "bda1720aba8a08fc9e9339c42d64bbad308333887258b29017117715540ad1ab"
+    },
+    "vn2_case_events": {
+      "rows": 2,
+      "sha256": "c3372788ef8078243f4c13005cf923e7432a605590d1f2b9bec66252eb861e18"
+    },
+    "vn2_default_switches": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "total_rows": 32,
+  "all_rows_match": true,
+  "source_opened_read_only": true
+}

@@ -1,0 +1,1278 @@
+{
+  "schema": "case-applicability-gate-v1",
+  "cases": [
+    {
+      "marker": "fixture-1-eligible",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-1-wrong_entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s21",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-1-wrong_policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "another-policy-v1",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-1-future_replay",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 80
+    },
+    {
+      "marker": "fixture-1-wrong_quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-1-wrong_data",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-other-version",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-2-eligible",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-2-wrong_entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s22",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-2-wrong_policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "another-policy-v1",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-2-future_replay",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 80
+    },
+    {
+      "marker": "fixture-2-wrong_quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-2-wrong_data",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-other-version",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-3-eligible",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-3-wrong_entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s23",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-3-wrong_policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "another-policy-v1",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-3-future_replay",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 80
+    },
+    {
+      "marker": "fixture-3-wrong_quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-3-wrong_data",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-other-version",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-4-eligible",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-4-wrong_entity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s24",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-4-wrong_policy",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "another-policy-v1",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-4-future_replay",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 80
+    },
+    {
+      "marker": "fixture-4-wrong_quantity",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "11-20"
+          }
+        ]
+      },
+      "available": 40
+    },
+    {
+      "marker": "fixture-4-wrong_data",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-other-version",
+        "as_of_week": 40,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "available": 40
+    }
+  ],
+  "queries": [
+    {
+      "id": "pos-1-0",
+      "query": "门店s1商品p1补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-1-eligible",
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "pos-1-1",
+      "query": "针对s1/p1，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-1-eligible",
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "pos-1-2",
+      "query": "想核对s1店p1货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-1-eligible",
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "neg-1-missing_context",
+      "query": "门店s1商品p1补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": null,
+      "gold": null,
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "neg-1-future",
+      "query": "针对s1/p1，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 29,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "neg-1-unknown_entity",
+      "query": "想核对s1店p1货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p41",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "neg-1-unknown_version",
+      "query": "门店s1商品p1补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-version-not-reviewed",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "neg-1-unknown_policy",
+      "query": "针对s1/p1，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "not-reviewed-policy",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "neg-1-unmatched_quantity",
+      "query": "想核对s1店p1货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s1",
+            "product_id": "p1",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-1-wrong_entity"
+    },
+    {
+      "id": "pos-2-0",
+      "query": "门店s2商品p2补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-2-eligible",
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "pos-2-1",
+      "query": "针对s2/p2，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-2-eligible",
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "pos-2-2",
+      "query": "想核对s2店p2货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-2-eligible",
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "neg-2-missing_context",
+      "query": "门店s2商品p2补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": null,
+      "gold": null,
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "neg-2-future",
+      "query": "针对s2/p2，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 29,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "neg-2-unknown_entity",
+      "query": "想核对s2店p2货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p42",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "neg-2-unknown_version",
+      "query": "门店s2商品p2补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-version-not-reviewed",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "neg-2-unknown_policy",
+      "query": "针对s2/p2，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "not-reviewed-policy",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "neg-2-unmatched_quantity",
+      "query": "想核对s2店p2货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s2",
+            "product_id": "p2",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-2-wrong_entity"
+    },
+    {
+      "id": "pos-3-0",
+      "query": "门店s3商品p3补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-3-eligible",
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "pos-3-1",
+      "query": "针对s3/p3，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-3-eligible",
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "pos-3-2",
+      "query": "想核对s3店p3货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-3-eligible",
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "neg-3-missing_context",
+      "query": "门店s3商品p3补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": null,
+      "gold": null,
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "neg-3-future",
+      "query": "针对s3/p3，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 29,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "neg-3-unknown_entity",
+      "query": "想核对s3店p3货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p43",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "neg-3-unknown_version",
+      "query": "门店s3商品p3补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-version-not-reviewed",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "neg-3-unknown_policy",
+      "query": "针对s3/p3，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "not-reviewed-policy",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "neg-3-unmatched_quantity",
+      "query": "想核对s3店p3货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s3",
+            "product_id": "p3",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-3-wrong_entity"
+    },
+    {
+      "id": "pos-4-0",
+      "query": "门店s4商品p4补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-4-eligible",
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "pos-4-1",
+      "query": "针对s4/p4，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-4-eligible",
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "pos-4-2",
+      "query": "想核对s4店p4货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": "fixture-4-eligible",
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "neg-4-missing_context",
+      "query": "门店s4商品p4补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": null,
+      "gold": null,
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "neg-4-future",
+      "query": "针对s4/p4，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 29,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "neg-4-unknown_entity",
+      "query": "想核对s4店p4货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p44",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "neg-4-unknown_version",
+      "query": "门店s4商品p4补货方案的配对成本、服务率和建议适用条件是什么？",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-version-not-reviewed",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "neg-4-unknown_policy",
+      "query": "针对s4/p4，查找同类补货案例的成本拆分与历史对照。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "not-reviewed-policy",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "6-10"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-4-wrong_entity"
+    },
+    {
+      "id": "neg-4-unmatched_quantity",
+      "query": "想核对s4店p4货品的库存补充策略，参考已审核的相似方案。",
+      "scope": {
+        "schema_version": "case-scope-v1",
+        "domain": "vn2",
+        "intent": "replenishment_comparison",
+        "objective": "paired_total_cost",
+        "policy_version": "ma13_cov3_sf0",
+        "data_version": "vn2-history-devval-v1",
+        "as_of_week": 60,
+        "cycle_weeks": 1,
+        "lines": [
+          {
+            "store_id": "s4",
+            "product_id": "p4",
+            "quantity_band": "51-100"
+          }
+        ]
+      },
+      "gold": null,
+      "placebo": "fixture-4-wrong_entity"
+    }
+  ],
+  "top_k": 3,
+  "strategy": "rerank",
+  "notes": "authored synthetic labeled scope fixtures; no real model or business gain"
+}

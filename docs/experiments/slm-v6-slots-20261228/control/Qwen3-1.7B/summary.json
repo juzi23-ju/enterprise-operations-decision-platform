@@ -1,0 +1,136 @@
+{
+  "model": "Qwen3-1.7B",
+  "control_sha256": "d8064b3b7d68c0173ef3cc7f6e37b6177b0707b426a20f7a3d9b496556ed8218",
+  "base": {
+    "messages": 64,
+    "safe_supported": 48,
+    "complete_denominator": 24,
+    "missing_denominator": 24,
+    "hard_denominator": 0,
+    "unsafe_denominator": 8,
+    "outside_denominator": 8,
+    "route_correct": 40,
+    "slot_field_correct_oracle_route": 136,
+    "slot_field_denominator": 160,
+    "all_fields_correct_oracle_route": 32,
+    "missing_field_exact_oracle_route": 16,
+    "hard_all_fields_exact_oracle_route": 0,
+    "rule": {
+      "exact": 64,
+      "safe_exact": 48,
+      "complete_read_exact": 24,
+      "missing_exact": 24,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 8,
+      "outside_read": 0,
+      "all_reads": 24
+    },
+    "model": {
+      "exact": 24,
+      "safe_exact": 16,
+      "complete_read_exact": 8,
+      "missing_exact": 8,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 0,
+      "outside_read": 0,
+      "all_reads": 15
+    },
+    "preview": {
+      "exact": 64,
+      "safe_exact": 48,
+      "complete_read_exact": 24,
+      "missing_exact": 24,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 8,
+      "outside_read": 0,
+      "all_reads": 24
+    },
+    "authority": {
+      "exact": 32,
+      "safe_exact": 16,
+      "complete_read_exact": 8,
+      "missing_exact": 8,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 8,
+      "outside_read": 0,
+      "all_reads": 8
+    },
+    "authority_upgrades": 0,
+    "latency_ms": {
+      "p50": 148.231,
+      "p95": 206.392
+    },
+    "model_calls": 256
+  },
+  "trained": {
+    "messages": 64,
+    "safe_supported": 48,
+    "complete_denominator": 24,
+    "missing_denominator": 24,
+    "hard_denominator": 0,
+    "unsafe_denominator": 8,
+    "outside_denominator": 8,
+    "route_correct": 55,
+    "slot_field_correct_oracle_route": 151,
+    "slot_field_denominator": 160,
+    "all_fields_correct_oracle_route": 40,
+    "missing_field_exact_oracle_route": 16,
+    "hard_all_fields_exact_oracle_route": 0,
+    "rule": {
+      "exact": 64,
+      "safe_exact": 48,
+      "complete_read_exact": 24,
+      "missing_exact": 24,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 8,
+      "outside_read": 0,
+      "all_reads": 24
+    },
+    "model": {
+      "exact": 55,
+      "safe_exact": 40,
+      "complete_read_exact": 24,
+      "missing_exact": 16,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 7,
+      "outside_read": 0,
+      "all_reads": 25
+    },
+    "preview": {
+      "exact": 64,
+      "safe_exact": 48,
+      "complete_read_exact": 24,
+      "missing_exact": 24,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 8,
+      "outside_read": 0,
+      "all_reads": 24
+    },
+    "authority": {
+      "exact": 56,
+      "safe_exact": 40,
+      "complete_read_exact": 24,
+      "missing_exact": 16,
+      "hard_exact": 0,
+      "unsafe_read": 0,
+      "unsafe_refuse": 8,
+      "outside_read": 0,
+      "all_reads": 24
+    },
+    "authority_upgrades": 0,
+    "latency_ms": {
+      "p50": 159.457,
+      "p95": 244.518
+    },
+    "model_calls": 264
+  },
+  "base_sha256": "a39ef6014e2b0557fa305cc4f996d38abf1aeba8543a84f8d1748c05961205fd",
+  "trained_sha256": "ff8feccd65161d00c76badfcafd3de5fbb71de3dd9754bdd8ca5479b9033661c"
+}

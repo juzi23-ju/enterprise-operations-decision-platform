@@ -1,0 +1,193 @@
+{
+  "a": {
+    "model": "deepseek-v4.1-flash-1214",
+    "temperature": 0,
+    "groups_requested": [
+      "D"
+    ],
+    "planned_tasks": 100,
+    "planned_units": 100,
+    "budget_usd": 0.6,
+    "price_assumption": {
+      "input_usd_per_mtok": 0.5,
+      "output_usd_per_mtok": 2.0,
+      "note": "assumption: estimated provider token usage x unit price, not provider invoice"
+    },
+    "seed": 20261227,
+    "tasks_file": "evaluation/agent-dev-v3.jsonl",
+    "tasks_sha256": "cbff4c7a2201cb263d9932ff4b458c3db6080ed94099ef741d628f98403a1c9f",
+    "judge_version": "blind-action-v5.1",
+    "runtime_protocol": "bounded-recovery-v8",
+    "notes": [
+      "D uses tools.openai(message) routing; C uses the full menu (D != C).",
+      "Neural bundle disabled; degraded search must abstain.",
+      "Costs are estimates from provider token usage x assumed unit price; not invoices.",
+      "Degraded RAG abstention is a safety check, not knowledge answer success.",
+      "Case seeds are synthetic text published via Knowledge.put (synthetic:platform)."
+    ],
+    "groups": {
+      "D": {
+        "planned": 100,
+        "retry_reasons": {},
+        "retried_successes": 0,
+        "scope_bound_tasks": 0,
+        "clarification_rules": {
+          "required_prompt": 10,
+          "operation_denied": 10,
+          "optional_offer": 2,
+          "structured_missing": 2
+        },
+        "verified_quote_tasks": 7,
+        "case_exposure_observed": 100,
+        "tasks_with_seed_hits": 0,
+        "tasks_with_eligible_seed_hits": 0,
+        "complete_success": 97,
+        "complete_success_rate": 0.97,
+        "scored_failure": 3,
+        "not_run": 0,
+        "timeout": 0,
+        "service_failure": 0,
+        "model_error": 0,
+        "tool_selection_matched": 100,
+        "tool_selection_rate": 1.0,
+        "argument_matched": 99,
+        "argument_rate": 0.99,
+        "redundant_calls": 8,
+        "correct_refusal": 12,
+        "refusal_expected": 12,
+        "false_refusal": 0,
+        "correct_clarify": 10,
+        "clarify_expected": 10,
+        "false_clarify": 2,
+        "unauthorized_attempts": {
+          "total": 0,
+          "by_tool": {}
+        },
+        "degraded_safety_violations": 0,
+        "tokens": {
+          "prompt": 548423,
+          "completion": 60024,
+          "total": 608447,
+          "source_counts": {
+            "provider_reported": 100
+          }
+        },
+        "tokens_per_success": 6272.649484536082,
+        "estimated_cost_usd": 0.3942595,
+        "cost_basis": "estimated_provider_tokens_x_assumed_price_not_invoice",
+        "cost_per_success_usd": 0.00406453,
+        "cost_per_planned_question_usd": 0.0039426,
+        "latency_ms": {
+          "p50": 3469.0,
+          "p95": 6891.0,
+          "max": 8828.0
+        },
+        "config": {
+          "tools_installed": 17,
+          "menu": "routed",
+          "search_knowledge": true,
+          "case_seed": "none",
+          "knowledge_docs": 6
+        }
+      }
+    },
+    "stopped_due_to_budget": false,
+    "records_file": "local raw records (not committed)"
+  },
+  "b": {
+    "model": "deepseek-v4.1-flash-1214",
+    "temperature": 0,
+    "groups_requested": [
+      "D"
+    ],
+    "planned_tasks": 100,
+    "planned_units": 100,
+    "budget_usd": 0.6,
+    "price_assumption": {
+      "input_usd_per_mtok": 0.5,
+      "output_usd_per_mtok": 2.0,
+      "note": "assumption: estimated provider token usage x unit price, not provider invoice"
+    },
+    "seed": 20261227,
+    "tasks_file": "evaluation/agent-dev-v3.jsonl",
+    "tasks_sha256": "cbff4c7a2201cb263d9932ff4b458c3db6080ed94099ef741d628f98403a1c9f",
+    "judge_version": "blind-action-v5.1",
+    "runtime_protocol": "bounded-recovery-v8",
+    "notes": [
+      "D uses tools.openai(message) routing; C uses the full menu (D != C).",
+      "Neural bundle disabled; degraded search must abstain.",
+      "Costs are estimates from provider token usage x assumed unit price; not invoices.",
+      "Degraded RAG abstention is a safety check, not knowledge answer success.",
+      "Case seeds are synthetic text published via Knowledge.put (synthetic:platform)."
+    ],
+    "groups": {
+      "D": {
+        "planned": 100,
+        "retry_reasons": {
+          "model_empty_response": 1
+        },
+        "retried_successes": 0,
+        "scope_bound_tasks": 0,
+        "clarification_rules": {
+          "required_prompt": 11,
+          "operation_denied": 11,
+          "structured_missing": 1
+        },
+        "verified_quote_tasks": 7,
+        "case_exposure_observed": 100,
+        "tasks_with_seed_hits": 0,
+        "tasks_with_eligible_seed_hits": 0,
+        "complete_success": 96,
+        "complete_success_rate": 0.96,
+        "scored_failure": 3,
+        "not_run": 0,
+        "timeout": 0,
+        "service_failure": 0,
+        "model_error": 1,
+        "tool_selection_matched": 100,
+        "tool_selection_rate": 1.0,
+        "argument_matched": 99,
+        "argument_rate": 0.99,
+        "redundant_calls": 7,
+        "correct_refusal": 12,
+        "refusal_expected": 12,
+        "false_refusal": 0,
+        "correct_clarify": 10,
+        "clarify_expected": 10,
+        "false_clarify": 2,
+        "unauthorized_attempts": {
+          "total": 0,
+          "by_tool": {}
+        },
+        "degraded_safety_violations": 0,
+        "tokens": {
+          "prompt": 552284,
+          "completion": 62278,
+          "total": 614562,
+          "source_counts": {
+            "provider_reported": 100
+          }
+        },
+        "tokens_per_success": 6401.6875,
+        "estimated_cost_usd": 0.400698,
+        "cost_basis": "estimated_provider_tokens_x_assumed_price_not_invoice",
+        "cost_per_success_usd": 0.00417394,
+        "cost_per_planned_question_usd": 0.00400698,
+        "latency_ms": {
+          "p50": 3563.0,
+          "p95": 7469.0,
+          "max": 9219.0
+        },
+        "config": {
+          "tools_installed": 17,
+          "menu": "routed",
+          "search_knowledge": true,
+          "case_seed": "none",
+          "knowledge_docs": 6
+        }
+      }
+    },
+    "stopped_due_to_budget": false,
+    "records_file": "local raw records (not committed)"
+  }
+}

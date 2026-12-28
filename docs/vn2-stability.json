@@ -1,0 +1,532 @@
+{
+  "source_sha256": "b46193d0821d07490cf1c13f8106c310ac32e705231b38b02edf42549d9e6707",
+  "scope": "exposed_observed_sales_proxy",
+  "currency": "EUR",
+  "candidate_count": 60,
+  "rolling": {
+    "MA8": {
+      "mean_eur": "8022.90",
+      "holding_eur": "6671.90",
+      "lost_eur": "1351.00",
+      "mean_fill_pct": "89.854",
+      "min_fill_pct": "84.978",
+      "fill_delta_pp": "0.000",
+      "lost_units": 5404,
+      "mean_delta_eur": "0.00",
+      "cost_change_pct": "0.000",
+      "worst_change_pct": "0.000",
+      "wins": 0,
+      "ties": 4,
+      "losses": 0,
+      "leave_one_out_eur": [
+        "0.00",
+        "0.00"
+      ],
+      "flags": [
+        "no_mean_gain"
+      ],
+      "windows": [
+        {
+          "week": 78,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6947.60",
+          "delta_eur": "0.00",
+          "fill_pct": "87.095",
+          "lost_units": 1725
+        },
+        {
+          "week": 86,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "9761.60",
+          "delta_eur": "0.00",
+          "fill_pct": "84.978",
+          "lost_units": 2162
+        },
+        {
+          "week": 94,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "9302.40",
+          "delta_eur": "0.00",
+          "fill_pct": "96.939",
+          "lost_units": 310
+        },
+        {
+          "week": 102,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6080.00",
+          "delta_eur": "0.00",
+          "fill_pct": "90.404",
+          "lost_units": 1207
+        }
+      ]
+    },
+    "MA13": {
+      "mean_eur": "7738.00",
+      "holding_eur": "6359.75",
+      "lost_eur": "1378.25",
+      "mean_fill_pct": "89.681",
+      "min_fill_pct": "83.401",
+      "fill_delta_pp": "-0.173",
+      "lost_units": 5513,
+      "mean_delta_eur": "-284.90",
+      "cost_change_pct": "-3.551",
+      "worst_change_pct": "5.569",
+      "wins": 2,
+      "ties": 0,
+      "losses": 2,
+      "leave_one_out_eur": [
+        "-492.73",
+        "3.47"
+      ],
+      "flags": [
+        "lower_fill",
+        "sign_flip"
+      ],
+      "windows": [
+        {
+          "week": 78,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6469.80",
+          "delta_eur": "-477.80",
+          "fill_pct": "87.873",
+          "lost_units": 1621
+        },
+        {
+          "week": 86,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "8611.60",
+          "delta_eur": "-1150.00",
+          "fill_pct": "83.401",
+          "lost_units": 2389
+        },
+        {
+          "week": 94,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "9452.00",
+          "delta_eur": "149.60",
+          "fill_pct": "96.919",
+          "lost_units": 312
+        },
+        {
+          "week": 102,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6418.60",
+          "delta_eur": "338.60",
+          "fill_pct": "90.531",
+          "lost_units": 1191
+        }
+      ]
+    },
+    "seasonal": {
+      "mean_eur": "11558.90",
+      "holding_eur": "10753.90",
+      "lost_eur": "805.00",
+      "mean_fill_pct": "93.766",
+      "min_fill_pct": "91.426",
+      "fill_delta_pp": "3.912",
+      "lost_units": 3220,
+      "mean_delta_eur": "3536.00",
+      "cost_change_pct": "44.074",
+      "worst_change_pct": "76.637",
+      "wins": 0,
+      "ties": 0,
+      "losses": 4,
+      "leave_one_out_eur": [
+        "2939.87",
+        "4114.07"
+      ],
+      "flags": [
+        "no_mean_gain"
+      ],
+      "windows": [
+        {
+          "week": 78,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "12272.00",
+          "delta_eur": "5324.40",
+          "fill_pct": "94.599",
+          "lost_units": 722
+        },
+        {
+          "week": 86,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "13028.40",
+          "delta_eur": "3266.80",
+          "fill_pct": "91.426",
+          "lost_units": 1234
+        },
+        {
+          "week": 94,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "11104.20",
+          "delta_eur": "1801.80",
+          "fill_pct": "95.330",
+          "lost_units": 473
+        },
+        {
+          "week": 102,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "9831.00",
+          "delta_eur": "3751.00",
+          "fill_pct": "93.711",
+          "lost_units": 791
+        }
+      ]
+    },
+    "mean": {
+      "mean_eur": "7738.00",
+      "holding_eur": "6359.75",
+      "lost_eur": "1378.25",
+      "mean_fill_pct": "89.681",
+      "min_fill_pct": "83.401",
+      "fill_delta_pp": "-0.173",
+      "lost_units": 5513,
+      "mean_delta_eur": "-284.90",
+      "cost_change_pct": "-3.551",
+      "worst_change_pct": "5.569",
+      "wins": 2,
+      "ties": 0,
+      "losses": 2,
+      "leave_one_out_eur": [
+        "-492.73",
+        "3.47"
+      ],
+      "flags": [
+        "lower_fill",
+        "sign_flip"
+      ],
+      "windows": [
+        {
+          "week": 78,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6469.80",
+          "delta_eur": "-477.80",
+          "fill_pct": "87.873",
+          "lost_units": 1621
+        },
+        {
+          "week": 86,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "8611.60",
+          "delta_eur": "-1150.00",
+          "fill_pct": "83.401",
+          "lost_units": 2389
+        },
+        {
+          "week": 94,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "9452.00",
+          "delta_eur": "149.60",
+          "fill_pct": "96.919",
+          "lost_units": 312
+        },
+        {
+          "week": 102,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6418.60",
+          "delta_eur": "338.60",
+          "fill_pct": "90.531",
+          "lost_units": 1191
+        }
+      ]
+    },
+    "minimax": {
+      "mean_eur": "7653.35",
+      "holding_eur": "6271.10",
+      "lost_eur": "1382.25",
+      "mean_fill_pct": "89.649",
+      "min_fill_pct": "83.401",
+      "fill_delta_pp": "-0.205",
+      "lost_units": 5529,
+      "mean_delta_eur": "-369.55",
+      "cost_change_pct": "-4.606",
+      "worst_change_pct": "1.608",
+      "wins": 2,
+      "ties": 1,
+      "losses": 1,
+      "leave_one_out_eur": [
+        "-542.60",
+        "-109.40"
+      ],
+      "flags": [
+        "lower_fill"
+      ],
+      "windows": [
+        {
+          "week": 78,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6469.80",
+          "delta_eur": "-477.80",
+          "fill_pct": "87.873",
+          "lost_units": 1621
+        },
+        {
+          "week": 86,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "8611.60",
+          "delta_eur": "-1150.00",
+          "fill_pct": "83.401",
+          "lost_units": 2389
+        },
+        {
+          "week": 94,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "9452.00",
+          "delta_eur": "149.60",
+          "fill_pct": "96.919",
+          "lost_units": 312
+        },
+        {
+          "week": 102,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6080.00",
+          "delta_eur": "0.00",
+          "fill_pct": "90.404",
+          "lost_units": 1207
+        }
+      ]
+    }
+  },
+  "validation": {
+    "MA8": {
+      "mean_eur": "6554.47",
+      "holding_eur": "5983.47",
+      "lost_eur": "571.00",
+      "mean_fill_pct": "94.767",
+      "min_fill_pct": "93.866",
+      "fill_delta_pp": "0.000",
+      "lost_units": 1713,
+      "mean_delta_eur": "0.00",
+      "cost_change_pct": "0.000",
+      "worst_change_pct": "0.000",
+      "wins": 0,
+      "ties": 3,
+      "losses": 0,
+      "leave_one_out_eur": [
+        "0.00",
+        "0.00"
+      ],
+      "flags": [
+        "no_mean_gain"
+      ],
+      "windows": [
+        {
+          "week": 110,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "7317.60",
+          "delta_eur": "0.00",
+          "fill_pct": "94.940",
+          "lost_units": 553
+        },
+        {
+          "week": 118,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6045.40",
+          "delta_eur": "0.00",
+          "fill_pct": "93.866",
+          "lost_units": 688
+        },
+        {
+          "week": 126,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6300.40",
+          "delta_eur": "0.00",
+          "fill_pct": "95.495",
+          "lost_units": 472
+        }
+      ]
+    },
+    "MA13": {
+      "mean_eur": "6381.53",
+      "holding_eur": "5840.20",
+      "lost_eur": "541.33",
+      "mean_fill_pct": "95.001",
+      "min_fill_pct": "94.073",
+      "fill_delta_pp": "0.234",
+      "lost_units": 1624,
+      "mean_delta_eur": "-172.93",
+      "cost_change_pct": "-2.638",
+      "worst_change_pct": "3.513",
+      "wins": 2,
+      "ties": 0,
+      "losses": 1,
+      "leave_one_out_eur": [
+        "-365.60",
+        "74.00"
+      ],
+      "flags": [
+        "sign_flip"
+      ],
+      "windows": [
+        {
+          "week": 110,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6650.80",
+          "delta_eur": "-666.80",
+          "fill_pct": "95.077",
+          "lost_units": 538
+        },
+        {
+          "week": 118,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6257.80",
+          "delta_eur": "212.40",
+          "fill_pct": "95.854",
+          "lost_units": 465
+        },
+        {
+          "week": 126,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6236.00",
+          "delta_eur": "-64.40",
+          "fill_pct": "94.073",
+          "lost_units": 621
+        }
+      ]
+    },
+    "seasonal": {
+      "mean_eur": "10571.33",
+      "holding_eur": "10115.67",
+      "lost_eur": "455.67",
+      "mean_fill_pct": "95.844",
+      "min_fill_pct": "94.142",
+      "fill_delta_pp": "1.077",
+      "lost_units": 1367,
+      "mean_delta_eur": "4016.87",
+      "cost_change_pct": "61.284",
+      "worst_change_pct": "79.495",
+      "wins": 0,
+      "ties": 0,
+      "losses": 3,
+      "leave_one_out_eur": [
+        "3622.40",
+        "4261.60"
+      ],
+      "flags": [
+        "no_mean_gain"
+      ],
+      "windows": [
+        {
+          "week": 110,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "10845.00",
+          "delta_eur": "3527.40",
+          "fill_pct": "96.148",
+          "lost_units": 421
+        },
+        {
+          "week": 118,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "10851.20",
+          "delta_eur": "4805.80",
+          "fill_pct": "94.142",
+          "lost_units": 657
+        },
+        {
+          "week": 126,
+          "candidate": "official_seasonal_cov4_sf0",
+          "total_eur": "10017.80",
+          "delta_eur": "3717.40",
+          "fill_pct": "97.242",
+          "lost_units": 289
+        }
+      ]
+    },
+    "mean": {
+      "mean_eur": "6381.53",
+      "holding_eur": "5840.20",
+      "lost_eur": "541.33",
+      "mean_fill_pct": "95.001",
+      "min_fill_pct": "94.073",
+      "fill_delta_pp": "0.234",
+      "lost_units": 1624,
+      "mean_delta_eur": "-172.93",
+      "cost_change_pct": "-2.638",
+      "worst_change_pct": "3.513",
+      "wins": 2,
+      "ties": 0,
+      "losses": 1,
+      "leave_one_out_eur": [
+        "-365.60",
+        "74.00"
+      ],
+      "flags": [
+        "sign_flip"
+      ],
+      "windows": [
+        {
+          "week": 110,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6650.80",
+          "delta_eur": "-666.80",
+          "fill_pct": "95.077",
+          "lost_units": 538
+        },
+        {
+          "week": 118,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6257.80",
+          "delta_eur": "212.40",
+          "fill_pct": "95.854",
+          "lost_units": 465
+        },
+        {
+          "week": 126,
+          "candidate": "ma13_cov3_sf0",
+          "total_eur": "6236.00",
+          "delta_eur": "-64.40",
+          "fill_pct": "94.073",
+          "lost_units": 621
+        }
+      ]
+    },
+    "minimax": {
+      "mean_eur": "6554.47",
+      "holding_eur": "5983.47",
+      "lost_eur": "571.00",
+      "mean_fill_pct": "94.767",
+      "min_fill_pct": "93.866",
+      "fill_delta_pp": "0.000",
+      "lost_units": 1713,
+      "mean_delta_eur": "0.00",
+      "cost_change_pct": "0.000",
+      "worst_change_pct": "0.000",
+      "wins": 0,
+      "ties": 3,
+      "losses": 0,
+      "leave_one_out_eur": [
+        "0.00",
+        "0.00"
+      ],
+      "flags": [
+        "no_mean_gain"
+      ],
+      "windows": [
+        {
+          "week": 110,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "7317.60",
+          "delta_eur": "0.00",
+          "fill_pct": "94.940",
+          "lost_units": 553
+        },
+        {
+          "week": 118,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6045.40",
+          "delta_eur": "0.00",
+          "fill_pct": "93.866",
+          "lost_units": 688
+        },
+        {
+          "week": 126,
+          "candidate": "naive_ma8_cov3_sf0",
+          "total_eur": "6300.40",
+          "delta_eur": "0.00",
+          "fill_pct": "95.495",
+          "lost_units": 472
+        }
+      ]
+    }
+  }
+}

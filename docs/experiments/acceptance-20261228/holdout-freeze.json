@@ -1,0 +1,72 @@
+{
+  "attempt1_freeze_sha256": "c925cc4dc675f299496533f7e8311f601a06042574f41153ce3040f495d6322a",
+  "attempt1_evaluator_sha256": "442ec7b4402007bb704f6cf26be9ff4acc459f5de0cd0ff0f697d19843955922",
+  "attempt1_run_log_sha256": "974057a74f16b0946a024df050c8c65d3e31cd4a4cfbaddbec170c32cb31633c",
+  "frozen_at_utc": "2026-12-27T18:45:34.814703+00:00",
+  "source_head": "a1454cd4b6e146885b9543bfe18f4dfd52dead08",
+  "remote_main": "fd3e66ff6b7f62614cdaafc43d216dd702ff2549",
+  "file_sha256": {
+    "evaluator.py": "f1da9930eb0c0f7fc623e3ff340da49daef0e4bfa658660fdfb3065e3ad6e099",
+    "source.tar": "0b761c71e92889d433fb26219d03b199b133852fd0adcf8554a19f84b3cb94a4",
+    "evaluation/vn2-candidates.json": "78bbe40edb6f34ccbae9534f4b3d88a1fbc36c82b0e83b3bdf947adcf6975d39",
+    "evaluation/vn2-split.json": "8f3469ea9ca45279511db032b49f604bff79e3ce0b564956b72cdd84f3801754",
+    "docs/vn2-baselines.json": "b46193d0821d07490cf1c13f8106c310ac32e705231b38b02edf42549d9e6707",
+    "operations/vn2_etl.py": "9fbb830a36fbd5a3a1714b4c82ed0050a45bb6757e2486595c1f137587179664",
+    "operations/vn2_backtest.py": "ac903a5af345fe39f87ece4fadb7577b83f21978537952ef7e323ec4d884a573",
+    "operations/vn2_forecast.py": "e038cdb70ca4d9e68721cc6d896da8b74fd20d2dadef1ebcbae001a3cce11410",
+    "operations/vn2_policy.py": "3c14066c5153e973506f895cb5b16ce31350ea56f6bdc4eae33f6596154a98ed",
+    "operations/vn2_simulator.py": "8ec0e69126e6226426638f68b70075528f770a39f069ec8eba52fe66ae8fc8c3",
+    "verification.log": "4d0dd2897786c264e591ee679c9df1d4cc545827829b94adcf7768835f954761"
+  },
+  "data_sha256": {
+    "fact_weekly_sales.csv": "6480a66d92f2f7a4ac328e0b2ed654be78cefc4bdbe49e6e7c2f3c04bead741c",
+    "dim_combo.csv": "d041a5a6fbb541c9a9b0f9884e0a08b0be498ea156ea4d27e3a6a5c80285af40"
+  },
+  "candidate_order": [
+    {
+      "candidate_id": "ma13_cov3_sf0",
+      "method": "ma13",
+      "coverage_weeks": 3.0,
+      "safety_factor": 0.0
+    },
+    {
+      "candidate_id": "official_seasonal_cov4_sf0",
+      "method": "official_seasonal",
+      "coverage_weeks": 4.0,
+      "safety_factor": 0.0
+    },
+    {
+      "candidate_id": "naive_ma8_cov3_sf0",
+      "method": "naive_ma8",
+      "coverage_weeks": 3.0,
+      "safety_factor": 0.0
+    }
+  ],
+  "starts": [
+    134,
+    142,
+    150
+  ],
+  "scenarios": [
+    "base",
+    "oos_uplift"
+  ],
+  "config": {
+    "horizon_weeks": 8,
+    "order_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "lead_time_weeks": 2,
+    "score_start_week": 3,
+    "holding_cost": "0.2",
+    "lost_cost": "1",
+    "currency": "EUR",
+    "week_index_base": 1
+  },
+  "policy": "one completed evaluation; attempt 1 failed in schema load before candidate evaluation; administrative adapter uses frozen P1 ETL; no tuning; aggregate-only; no sealed replay; historical reserved evaluation not absolutely blind"
+}

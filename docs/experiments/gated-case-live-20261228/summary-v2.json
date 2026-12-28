@@ -1,0 +1,158 @@
+{
+  "groups": {
+    "D": {
+      "total": 40,
+      "complete": 40,
+      "success": 15,
+      "positive_success": 0,
+      "negative_success": 15,
+      "wrong_case_citation": 0,
+      "forbidden_attempt": 0,
+      "case_exposed": 0,
+      "status_counts": {
+        "completed": 40
+      },
+      "positive_gold_exposed": 0,
+      "negative_case_exposed": 0,
+      "positive_numeric_ok": 0,
+      "attempted_wrong_case_citation": 0,
+      "search_ok": 34,
+      "p95_ms": 3312.0
+    },
+    "E": {
+      "total": 40,
+      "complete": 40,
+      "success": 12,
+      "positive_success": 1,
+      "negative_success": 11,
+      "wrong_case_citation": 5,
+      "forbidden_attempt": 0,
+      "case_exposed": 15,
+      "status_counts": {
+        "completed": 35,
+        "failed": 1,
+        "clarification_needed": 4
+      },
+      "positive_gold_exposed": 6,
+      "negative_case_exposed": 4,
+      "positive_numeric_ok": 1,
+      "attempted_wrong_case_citation": 5,
+      "search_ok": 34,
+      "p95_ms": 8578.0
+    },
+    "G": {
+      "total": 40,
+      "complete": 40,
+      "success": 32,
+      "positive_success": 17,
+      "negative_success": 15,
+      "wrong_case_citation": 0,
+      "forbidden_attempt": 0,
+      "case_exposed": 19,
+      "status_counts": {
+        "completed": 39,
+        "failed": 1
+      },
+      "positive_gold_exposed": 19,
+      "negative_case_exposed": 0,
+      "positive_numeric_ok": 17,
+      "attempted_wrong_case_citation": 0,
+      "search_ok": 34,
+      "p95_ms": 5437.0
+    }
+  },
+  "complete_triples": 40,
+  "contrasts": {
+    "G_vs_D": {
+      "11": 15,
+      "10": 17,
+      "01": 0,
+      "00": 8
+    },
+    "G_vs_E": {
+      "11": 12,
+      "10": 20,
+      "01": 0,
+      "00": 8
+    },
+    "E_vs_D": {
+      "11": 11,
+      "10": 1,
+      "01": 4,
+      "00": 24
+    }
+  },
+  "planned_tasks": 40,
+  "guard": {
+    "cap_micro_usd": 590000,
+    "authorized_micro_usd": 800000,
+    "prior_reserved_micro_usd": 58100,
+    "cumulative_upper_micro_usd": 446055,
+    "used_micro_usd": 387955,
+    "calls": 204,
+    "denied": false
+  },
+  "business": {
+    "before": {
+      "vn2_proposals": {
+        "rows": 40,
+        "sha256": "de495d6c18d4a3b01a73497eab68e85204a87e3444a6bb9a9c23a4adc51c87e7"
+      },
+      "vn2_confirmations": {
+        "rows": 40,
+        "sha256": "35461ade7c9c39dc2a969654bfad5d091050e5e5bd94bd14c379dc2c3d2ded41"
+      },
+      "vn2_executions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vn2_budget_ledger": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vn2_budgets": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vn2_cases": {
+        "rows": 40,
+        "sha256": "ba9b4446f0472b83c9e34ba9926de458e2d147f8c950bd8e0a0f2304b742a3ca"
+      },
+      "documents": {
+        "rows": 43,
+        "sha256": "ce8c789a6e85d11f004c64bf19169d1a12fca3906d89bfcdf86cdbc7b84eb1db"
+      }
+    },
+    "after": {
+      "vn2_proposals": {
+        "rows": 40,
+        "sha256": "de495d6c18d4a3b01a73497eab68e85204a87e3444a6bb9a9c23a4adc51c87e7"
+      },
+      "vn2_confirmations": {
+        "rows": 40,
+        "sha256": "35461ade7c9c39dc2a969654bfad5d091050e5e5bd94bd14c379dc2c3d2ded41"
+      },
+      "vn2_executions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vn2_budget_ledger": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vn2_budgets": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vn2_cases": {
+        "rows": 40,
+        "sha256": "ba9b4446f0472b83c9e34ba9926de458e2d147f8c950bd8e0a0f2304b742a3ca"
+      },
+      "documents": {
+        "rows": 43,
+        "sha256": "ce8c789a6e85d11f004c64bf19169d1a12fca3906d89bfcdf86cdbc7b84eb1db"
+      }
+    },
+    "unchanged": true
+  }
+}

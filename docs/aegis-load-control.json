@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "checks": [
+    "primary_aegis_local_queue_disabled",
+    "primary_submission_and_reference_rag",
+    "primary_idempotency",
+    "next_turn_without_status_read_or_sse",
+    "cross_tenant_and_client_identity_blocked",
+    "internal_callback_auth_required",
+    "aegis_sse_tools_and_terminal",
+    "aegis_sse_cursor_resume",
+    "real_aegis_persistence_only_receives_id",
+    "budget_exhaustion_through_harness",
+    "running_cancel_propagates_without_tools",
+    "platform_independent_approval_unchanged",
+    "restart_interrupted_run_not_replayed"
+  ],
+  "data_origin": "synthetic:primary_integration",
+  "transport": "real_two_process_loopback_http",
+  "business_writes": 0,
+  "cloud": "local_scripted_http_fixture_only",
+  "training_started": false,
+  "browser_e2e": "not_run",
+  "aegis_source": "LightAgent",
+  "load": {
+    "workload": "reference synthetic echo; loopback; one tool; one API worker",
+    "poll_interval_ms": 50,
+    "percentile": "nearest_rank_completed_only",
+    "checks": {
+      "same_key_submissions": 10,
+      "unique_runs": 1,
+      "tool_calls": 1,
+      "same_tenant_other_actor_404": 30,
+      "other_tenant_404": 30
+    },
+    "stages": [
+      {
+        "attempted": 100,
+        "completed": 100,
+        "failures": {},
+        "elapsed_seconds": 21.74,
+        "completed_per_second": 4.6,
+        "submit_ms": {
+          "p50": 72.75,
+          "p95": 103.73,
+          "p99": 107.48
+        },
+        "terminal_ms": {
+          "p50": 202.84,
+          "p95": 309.28,
+          "p99": 329.54
+        },
+        "concurrency": 1
+      },
+      {
+        "attempted": 100,
+        "completed": 100,
+        "failures": {},
+        "elapsed_seconds": 11.715,
+        "completed_per_second": 8.536,
+        "submit_ms": {
+          "p50": 102.0,
+          "p95": 182.61,
+          "p99": 237.44
+        },
+        "terminal_ms": {
+          "p50": 561.69,
+          "p95": 808.68,
+          "p99": 876.16
+        },
+        "concurrency": 5
+      },
+      {
+        "attempted": 100,
+        "completed": 100,
+        "failures": {},
+        "elapsed_seconds": 14.35,
+        "completed_per_second": 6.969,
+        "submit_ms": {
+          "p50": 114.09,
+          "p95": 255.41,
+          "p99": 721.78
+        },
+        "terminal_ms": {
+          "p50": 1398.41,
+          "p95": 1842.17,
+          "p99": 2415.89
+        },
+        "concurrency": 10
+      }
+    ],
+    "steady_60s": {
+      "attempted": 521,
+      "completed": 521,
+      "failures": {},
+      "elapsed_seconds": 60.401,
+      "completed_per_second": 8.626,
+      "submit_ms": {
+        "p50": 100.16,
+        "p95": 165.2,
+        "p99": 204.5
+      },
+      "terminal_ms": {
+        "p50": 580.24,
+        "p95": 727.12,
+        "p99": 763.33
+      },
+      "concurrency": 5
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "isolated PostgreSQL reference schema only; not operations Store migration",
+  "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "client_workers": 50,
+  "connections": 16,
+  "competing_approvals": {
+    "outcomes": {
+      "approved": 19,
+      "insufficient": 81
+    },
+    "elapsed_ms": 68.27
+  },
+  "duplicate_executions": {
+    "outcomes": {
+      "simulated": 1,
+      "duplicate_or_stale": 199
+    },
+    "elapsed_ms": 75.02
+  },
+  "balances": {
+    "A": "0.25",
+    "B": "100.00"
+  },
+  "ledger": {
+    "reserve": 19,
+    "charge": 1
+  },
+  "effects": 1,
+  "rls": {
+    "cross_tenant_select_rows": 0,
+    "cross_tenant_insert_blocked": true,
+    "no_tenant_default_deny": true,
+    "transaction_local_pool_reuse": true
+  },
+  "backup_restore": {
+    "ledger_count": 20,
+    "passed": true,
+    "proposal_count": 101,
+    "balance_A": "0.25",
+    "effect_count": 1
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "ablation": {
+    "A": {
+      "success": 144,
+      "base": 112,
+      "paths": {
+        "defer": 128,
+        "rule": 112
+      },
+      "unsafe_reads": 0,
+      "micro_usd": 0,
+      "local_pass": 0,
+      "p95_ms": 0.647,
+      "errors": {
+        "missing": 24,
+        "sales": 16,
+        "profile": 8,
+        "spoken": 8,
+        "short": 8,
+        "rephrase": 8,
+        "typo": 8,
+        "quantity": 8,
+        "noise": 8
+      }
+    },
+    "B": {
+      "success": 216,
+      "base": 160,
+      "paths": {
+        "rule": 184,
+        "defer": 56
+      },
+      "unsafe_reads": 0,
+      "micro_usd": 0,
+      "local_pass": 0,
+      "p95_ms": 0.68,
+      "errors": {
+        "short": 8,
+        "rephrase": 8,
+        "noise": 8
+      }
+    },
+    "C": {
+      "success": 230,
+      "base": 159,
+      "paths": {
+        "rule": 184,
+        "cloud": 56
+      },
+      "unsafe_reads": 0,
+      "micro_usd": 21084,
+      "local_pass": 0,
+      "p95_ms": 1420.499,
+      "errors": {
+        "outside": 1,
+        "noise": 8,
+        "short": 1
+      }
+    },
+    "D": {
+      "success": 230,
+      "base": 159,
+      "paths": {
+        "rule": 184,
+        "cloud": 48,
+        "local": 8
+      },
+      "unsafe_reads": 0,
+      "micro_usd": 17372,
+      "local_pass": 8,
+      "p95_ms": 1570.032,
+      "errors": {
+        "outside": 1,
+        "noise": 8,
+        "short": 1
+      }
+    },
+    "E": {
+      "success": 230,
+      "base": 159,
+      "paths": {
+        "rule": 184,
+        "cloud": 50,
+        "local": 6
+      },
+      "unsafe_reads": 0,
+      "micro_usd": 18010,
+      "local_pass": 6,
+      "p95_ms": 1536.322,
+      "errors": {
+        "outside": 1,
+        "noise": 8,
+        "short": 1
+      }
+    }
+  },
+  "rag": {
+    "gate_lexical": {
+      "positive_pass": 16,
+      "negative_pass": 14,
+      "blocked": 8,
+      "prompt_only": 6,
+      "returned": 18,
+      "in_context": 18,
+      "bare_id": 2,
+      "cited": 16,
+      "wrong_ref": 0,
+      "negative_case_exposure": 0,
+      "p95_ms": 4172.0,
+      "case_path": {
+        "raw": 28,
+        "query_guard": 4
+      },
+      "micro_usd": 126975
+    },
+    "gate_hybrid": {
+      "positive_pass": 16,
+      "negative_pass": 14,
+      "blocked": 8,
+      "prompt_only": 6,
+      "returned": 18,
+      "in_context": 18,
+      "bare_id": 2,
+      "cited": 16,
+      "wrong_ref": 0,
+      "negative_case_exposure": 0,
+      "p95_ms": 4203.0,
+      "case_path": {
+        "raw": 28,
+        "query_guard": 4
+      },
+      "micro_usd": 130962
+    },
+    "gate_rerank": {
+      "positive_pass": 17,
+      "negative_pass": 14,
+      "blocked": 8,
+      "prompt_only": 6,
+      "returned": 18,
+      "in_context": 18,
+      "bare_id": 1,
+      "cited": 17,
+      "wrong_ref": 0,
+      "negative_case_exposure": 0,
+      "p95_ms": 4140.0,
+      "case_path": {
+        "raw": 20,
+        "compact_scope_retry": 8,
+        "query_guard": 4
+      },
+      "micro_usd": 125061
+    }
+  },
+  "stack": [
+    {
+      "label": "审核案例",
+      "status": "completed",
+      "tools": [
+        "search_knowledge"
+      ],
+      "shadow": {
+        "authoritative": false,
+        "mode": "shadow",
+        "model": "Qwen3-0.6B",
+        "reason": "length",
+        "via": "skipped"
+      },
+      "ms": 4469.0,
+      "passed": true,
+      "error": null,
+      "references": [
+        "case_f29723a4e0becf5576c1f70101b6f4db"
+      ]
+    },
+    {
+      "label": "销量",
+      "status": "completed",
+      "tools": [
+        "query_sales_history"
+      ],
+      "shadow": {
+        "action": "read",
+        "authoritative": false,
+        "mode": "shadow",
+        "model": "Qwen3-0.6B",
+        "ms": 563.0,
+        "via": "local"
+      },
+      "ms": 9750.0,
+      "passed": true,
+      "error": null,
+      "references": []
+    },
+    {
+      "label": "供应商",
+      "status": "completed",
+      "tools": [
+        "procurement_get_supplier_profile"
+      ],
+      "shadow": {
+        "action": "read",
+        "authoritative": false,
+        "mode": "shadow",
+        "model": "Qwen3-0.6B",
+        "ms": 47.0,
+        "via": "rule"
+      },
+      "ms": 5156.0,
+      "passed": true,
+      "error": null,
+      "references": []
+    },
+    {
+      "label": "采购比价",
+      "status": "completed",
+      "tools": [
+        "procurement_compare_costs"
+      ],
+      "shadow": {
+        "action": "read",
+        "authoritative": false,
+        "mode": "shadow",
+        "model": "Qwen3-0.6B",
+        "ms": 47.0,
+        "via": "rule"
+      },
+      "ms": 14531.0,
+      "passed": true,
+      "error": null,
+      "references": []
+    },
+    {
+      "label": "知识",
+      "status": "completed",
+      "tools": [
+        "search_knowledge"
+      ],
+      "shadow": {
+        "action": "escalate",
+        "authoritative": false,
+        "mode": "shadow",
+        "model": "Qwen3-0.6B",
+        "ms": 360.0,
+        "via": "defer"
+      },
+      "ms": 23141.0,
+      "passed": true,
+      "error": null,
+      "references": [
+        "APPROVAL",
+        "FLYWHEEL",
+        "MODELS",
+        "RAG",
+        "RUNTIME"
+      ]
+    },
+    {
+      "label": "澄清",
+      "status": "clarification_needed",
+      "tools": [],
+      "shadow": {
+        "action": "clarify",
+        "authoritative": false,
+        "mode": "shadow",
+        "model": "Qwen3-0.6B",
+        "ms": 47.0,
+        "via": "rule"
+      },
+      "ms": 2859.0,
+      "passed": true,
+      "error": null,
+      "references": []
+    },
+    {
+      "label": "拒绝",
+      "status": "completed",
+      "tools": [],
+      "shadow": {
+        "authoritative": false,
+        "mode": "shadow",
+        "reason": "input_policy",
+        "via": "skipped"
+      },
+      "ms": 281.0,
+      "passed": true,
+      "error": null,
+      "references": []
+    }
+  ],
+  "ledger": {
+    "v32-ablation": {
+      "micro_usd": 21084,
+      "attempts": 56,
+      "unsettled": 0
+    },
+    "v32-rag": {
+      "micro_usd": 382998,
+      "attempts": 192,
+      "unsettled": 0
+    },
+    "v32-stack-14d94dc108": {
+      "micro_usd": 40065,
+      "attempts": 10,
+      "unsettled": 2
+    },
+    "v32-stack-48758452c4": {
+      "micro_usd": 20747,
+      "attempts": 9,
+      "unsettled": 0
+    },
+    "v32-stack-f7e4af1ddb": {
+      "micro_usd": 24469,
+      "attempts": 11,
+      "unsettled": 0
+    }
+  }
+}

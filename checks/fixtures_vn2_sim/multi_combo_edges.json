@@ -1,0 +1,764 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "multi_combo_edges",
+  "synthetic": "fixture",
+  "description": "多组合边界夹具：3个合成店品组合的8周手工场景，覆盖全零需求（fill_rate 分母为0）、大单到货周（首单第3周到货、末单第8周到货）、初始在途第1周到货，以及逐周期末库存、lost 与计分成本（持有0.2 EUR/件周、丢单1 EUR/件、计分第3-8周）。",
+  "scenario_count": 3,
+  "currency": "EUR",
+  "source": {
+    "rule_source": "docs/vn2-simulator-rules.md（转述规则，未与官方回放核验）",
+    "rules_doc": "docs/vn2-simulator-rules.md",
+    "data": "pure synthetic fixture (synthetic:fixture); no real or sealed data",
+    "structure_reference": "checks/fixtures_vn2_sim/single_combo_basic.json (read-only reference)"
+  },
+  "official_verification": {
+    "status": "NOT_VERIFIED_AGAINST_OFFICIAL_SIMULATOR",
+    "official_replay_4334_eur": "NOT_RUN",
+    "note": "未运行官方模拟器或官方回放；所有期望值均为手工合成推导，仅用于 P2 实现前预置边界夹具。4334 EUR 基准保持 NOT_RUN，不宣称已复现。"
+  },
+  "rules": {
+    "horizon_weeks": 8,
+    "week_index_base": 1,
+    "order_weeks": [1, 2, 3, 4, 5, 6],
+    "order_time": "start_of_week",
+    "lead_time_weeks": 2,
+    "arrival_rule": "order placed at start of week X arrives at start of week X+2; first order (week 1) arrives week 3; sixth order (week 6) arrives week 8",
+    "weekend_rule": "weekend of week X is equivalent to placing at the start of week X+1 and arrives at the start of week X+3",
+    "scoring_weeks": [3, 4, 5, 6, 7, 8],
+    "unscored_weeks": [1, 2],
+    "scoring_rule": "weeks 3-8 are scored; weeks 1-2 are not scored, so their holding and lost costs are 0 in expected output",
+    "holding_cost_per_unit_week_eur": "0.2",
+    "holding_cost_rule": "0.2 EUR per unit of end-of-week on-hand inventory per scored week; in-transit inventory is never charged holding",
+    "lost_sale_cost_per_unit_eur": "1",
+    "lost_sale_rule": "1 EUR per unit of lost demand; lost = max(demand - available, 0)",
+    "inventory_rule": "available = start_on_hand + arrivals_at_week_start; fulfilled = min(demand, available); lost = max(demand - available, 0); ending_inventory = available - fulfilled >= 0",
+    "initial_in_transit_rule": "initial in-transit buckets are keyed by arrival_week and arrive at the start of that week before that week's demand; in-transit inventory is never charged holding",
+    "supply_rule": "infinite supply, fixed lead time; no warehouse capacity cap fabricated",
+    "order_quantity_rule": "non-negative integer units",
+    "fill_rate_rule": "fill_rate = total_fulfilled_units / total_demand_units over weeks 1-8; when total_demand_units == 0 the denominator is 0 and fill_rate must be null, not 0 or 1"
+  },
+  "scenarios": [
+    {
+      "id": "all_zero_demand_zero_fill_rate",
+      "description": "全零需求组合：期初在库5件、无初始在途、第1-6周下单均为0、第1-8周需求均为0；每周期末在库恒为5件。用于验证 fill_rate 分母为0时必须为 null（不得写0或1）、零需求下计分周仍按周末在库计持有成本、以及第1-2周不计分。",
+      "combo": {
+        "combo_id": "SYN-COMBO-101",
+        "store_id": "SYN-STORE-101",
+        "product_id": "SYN-PRODUCT-101",
+        "label": "synthetic combo with all-zero demand (fill_rate denominator 0)"
+      },
+      "input": {
+        "initial_state": {
+          "on_hand_units": 5,
+          "in_transit_buckets": []
+        },
+        "orders_by_week": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "demand_units_by_week": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0
+        }
+      },
+      "expected": {
+        "arrivals_by_week": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0
+        },
+        "arrival_sources": {},
+        "in_transit_buckets_at_end_by_week": {
+          "1": {},
+          "2": {},
+          "3": {},
+          "4": {},
+          "5": {},
+          "6": {},
+          "7": {},
+          "8": {}
+        },
+        "weekly": [
+          {
+            "week": 1,
+            "scored": false,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 2,
+            "scored": false,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 3,
+            "scored": true,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "1",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 4,
+            "scored": true,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "1",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 5,
+            "scored": true,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "1",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 6,
+            "scored": true,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "1",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 7,
+            "scored": true,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "1",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 8,
+            "scored": true,
+            "start_on_hand_units": 5,
+            "arrival_units": 0,
+            "available_units": 5,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 5,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "1",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1"
+          }
+        ],
+        "totals": {
+          "scored_weeks": [3, 4, 5, 6, 7, 8],
+          "unscored_weeks": [1, 2],
+          "total_demand_units": 0,
+          "total_fulfilled_units": 0,
+          "total_lost_units": 0,
+          "scored_demand_units": 0,
+          "scored_fulfilled_units": 0,
+          "scored_lost_units": 0,
+          "ending_inventory_week_8_units": 5,
+          "total_holding_cost_eur": "6",
+          "total_lost_cost_eur": "0",
+          "total_cost_eur": "6",
+          "fill_rate": null,
+          "fill_rate_numerator_units": 0,
+          "fill_rate_denominator_units": 0,
+          "fill_rate_denominator_zero": true,
+          "fill_rate_note": "total demand over weeks 1-8 is 0, so fill_rate denominator is 0; expected value is null (never 0 or 1)",
+          "supply_check": {
+            "initial_on_hand_units": 5,
+            "initial_in_transit_units": 0,
+            "orders_total_units": 0,
+            "total_arrivals_units": 0,
+            "total_available_supply_units": 5,
+            "total_fulfilled_units": 0,
+            "ending_inventory_units": 5,
+            "conservation": "initial_on_hand 5 + total_arrivals 0 = 5 = fulfilled 0 + ending 5"
+          },
+          "unscored_weeks_if_mistakenly_scored": {
+            "holding_cost_eur": "2",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "2",
+            "total_with_mistake_eur": "8",
+            "note": "第1-2周各周末在库5件；若误计持有成本为 5*0.2*2=2 EUR；正确计分总成本为 6 EUR"
+          }
+        }
+      }
+    },
+    {
+      "id": "large_order_arrival_weeks",
+      "description": "大单到货周组合：期初在库0、无初始在途；第1周初大单50件于第3周初到货（首单到货周），第6周初大单40件于第8周初到货（末单到货周）；第3-8周需求12/10/8/6/5/59。第3-7周形成大额期末在库持有成本，第8周初大单到货后可用49件仍小于需求59件，产生10件丢单且期末清零。",
+      "combo": {
+        "combo_id": "SYN-COMBO-102",
+        "store_id": "SYN-STORE-102",
+        "product_id": "SYN-PRODUCT-102",
+        "label": "synthetic combo for large order arrival weeks (week 3 and week 8)"
+      },
+      "input": {
+        "initial_state": {
+          "on_hand_units": 0,
+          "in_transit_buckets": []
+        },
+        "orders_by_week": {
+          "1": 50,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 40
+        },
+        "demand_units_by_week": {
+          "1": 0,
+          "2": 0,
+          "3": 12,
+          "4": 10,
+          "5": 8,
+          "6": 6,
+          "7": 5,
+          "8": 59
+        }
+      },
+      "expected": {
+        "arrivals_by_week": {
+          "1": 0,
+          "2": 0,
+          "3": 50,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 40
+        },
+        "arrival_sources": {
+          "3": [
+            {
+              "source": "order_week_1",
+              "quantity": 50
+            }
+          ],
+          "8": [
+            {
+              "source": "order_week_6",
+              "quantity": 40
+            }
+          ]
+        },
+        "in_transit_buckets_at_end_by_week": {
+          "1": {"3": 50},
+          "2": {"3": 50},
+          "3": {},
+          "4": {},
+          "5": {},
+          "6": {"8": 40},
+          "7": {"8": 40},
+          "8": {}
+        },
+        "weekly": [
+          {
+            "week": 1,
+            "scored": false,
+            "start_on_hand_units": 0,
+            "arrival_units": 0,
+            "available_units": 0,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 50,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 2,
+            "scored": false,
+            "start_on_hand_units": 0,
+            "arrival_units": 0,
+            "available_units": 0,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 50,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 3,
+            "scored": true,
+            "start_on_hand_units": 0,
+            "arrival_units": 50,
+            "available_units": 50,
+            "demand_units": 12,
+            "fulfilled_units": 12,
+            "lost_units": 0,
+            "ending_inventory_units": 38,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "7.6",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "7.6"
+          },
+          {
+            "week": 4,
+            "scored": true,
+            "start_on_hand_units": 38,
+            "arrival_units": 0,
+            "available_units": 38,
+            "demand_units": 10,
+            "fulfilled_units": 10,
+            "lost_units": 0,
+            "ending_inventory_units": 28,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "5.6",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "5.6"
+          },
+          {
+            "week": 5,
+            "scored": true,
+            "start_on_hand_units": 28,
+            "arrival_units": 0,
+            "available_units": 28,
+            "demand_units": 8,
+            "fulfilled_units": 8,
+            "lost_units": 0,
+            "ending_inventory_units": 20,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "4",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "4"
+          },
+          {
+            "week": 6,
+            "scored": true,
+            "start_on_hand_units": 20,
+            "arrival_units": 0,
+            "available_units": 20,
+            "demand_units": 6,
+            "fulfilled_units": 6,
+            "lost_units": 0,
+            "ending_inventory_units": 14,
+            "in_transit_end_units": 40,
+            "holding_cost_eur": "2.8",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "2.8"
+          },
+          {
+            "week": 7,
+            "scored": true,
+            "start_on_hand_units": 14,
+            "arrival_units": 0,
+            "available_units": 14,
+            "demand_units": 5,
+            "fulfilled_units": 5,
+            "lost_units": 0,
+            "ending_inventory_units": 9,
+            "in_transit_end_units": 40,
+            "holding_cost_eur": "1.8",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "1.8"
+          },
+          {
+            "week": 8,
+            "scored": true,
+            "start_on_hand_units": 9,
+            "arrival_units": 40,
+            "available_units": 49,
+            "demand_units": 59,
+            "fulfilled_units": 49,
+            "lost_units": 10,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "10",
+            "total_cost_eur": "10"
+          }
+        ],
+        "totals": {
+          "scored_weeks": [3, 4, 5, 6, 7, 8],
+          "unscored_weeks": [1, 2],
+          "total_demand_units": 100,
+          "total_fulfilled_units": 90,
+          "total_lost_units": 10,
+          "scored_demand_units": 100,
+          "scored_fulfilled_units": 90,
+          "scored_lost_units": 10,
+          "ending_inventory_week_8_units": 0,
+          "total_holding_cost_eur": "21.8",
+          "total_lost_cost_eur": "10",
+          "total_cost_eur": "31.8",
+          "fill_rate": "0.9",
+          "fill_rate_numerator_units": 90,
+          "fill_rate_denominator_units": 100,
+          "fill_rate_denominator_zero": false,
+          "fill_rate_note": "total_fulfilled_units 90 / total_demand_units 100 = 0.9 (exact terminating decimal)",
+          "supply_check": {
+            "initial_on_hand_units": 0,
+            "initial_in_transit_units": 0,
+            "orders_total_units": 90,
+            "total_arrivals_units": 90,
+            "total_available_supply_units": 90,
+            "total_fulfilled_units": 90,
+            "ending_inventory_units": 0,
+            "conservation": "initial_on_hand 0 + total_arrivals 90 = 90 = fulfilled 90 + ending 0"
+          },
+          "unscored_weeks_if_mistakenly_scored": {
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0",
+            "total_with_mistake_eur": "31.8",
+            "note": "第1-2周库存与需求均为0，误计不改变总成本（与正确值相同）"
+          }
+        }
+      }
+    },
+    {
+      "id": "initial_in_transit_week1",
+      "description": "初始在途第1周到货组合：期初在库2件 + 初始在途4件于第1周初到货（先于第1周需求5件进入可用，合计6件，履约5件、期末1件）；第2周初下单5件于第4周初到货，第6周初下单3件于第8周初到货；第1-8周需求5/9/1/4/2/0/4/7。覆盖初始在途第1周到货、第1-2周不计分、计分周持有/丢单、第6周计分周零需求与第8周末清零。",
+      "combo": {
+        "combo_id": "SYN-COMBO-103",
+        "store_id": "SYN-STORE-103",
+        "product_id": "SYN-PRODUCT-103",
+        "label": "synthetic combo with initial in-transit bucket arriving at week 1"
+      },
+      "input": {
+        "initial_state": {
+          "on_hand_units": 2,
+          "in_transit_buckets": [
+            {
+              "arrival_week": 1,
+              "quantity": 4,
+              "note": "synthetic initial in-transit bucket arriving at the start of week 1 (before week-1 demand); in-transit is not charged holding"
+            }
+          ]
+        },
+        "orders_by_week": {
+          "1": 0,
+          "2": 5,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 3
+        },
+        "demand_units_by_week": {
+          "1": 5,
+          "2": 9,
+          "3": 1,
+          "4": 4,
+          "5": 2,
+          "6": 0,
+          "7": 4,
+          "8": 7
+        }
+      },
+      "expected": {
+        "arrivals_by_week": {
+          "1": 4,
+          "2": 0,
+          "3": 0,
+          "4": 5,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 3
+        },
+        "arrival_sources": {
+          "1": [
+            {
+              "source": "initial_in_transit_bucket",
+              "quantity": 4
+            }
+          ],
+          "4": [
+            {
+              "source": "order_week_2",
+              "quantity": 5
+            }
+          ],
+          "8": [
+            {
+              "source": "order_week_6",
+              "quantity": 3
+            }
+          ]
+        },
+        "in_transit_buckets_at_end_by_week": {
+          "1": {},
+          "2": {"4": 5},
+          "3": {"4": 5},
+          "4": {},
+          "5": {},
+          "6": {"8": 3},
+          "7": {"8": 3},
+          "8": {}
+        },
+        "weekly": [
+          {
+            "week": 1,
+            "scored": false,
+            "start_on_hand_units": 2,
+            "arrival_units": 4,
+            "available_units": 6,
+            "demand_units": 5,
+            "fulfilled_units": 5,
+            "lost_units": 0,
+            "ending_inventory_units": 1,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 2,
+            "scored": false,
+            "start_on_hand_units": 1,
+            "arrival_units": 0,
+            "available_units": 1,
+            "demand_units": 9,
+            "fulfilled_units": 1,
+            "lost_units": 8,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 5,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 3,
+            "scored": true,
+            "start_on_hand_units": 0,
+            "arrival_units": 0,
+            "available_units": 0,
+            "demand_units": 1,
+            "fulfilled_units": 0,
+            "lost_units": 1,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 5,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "1",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 4,
+            "scored": true,
+            "start_on_hand_units": 0,
+            "arrival_units": 5,
+            "available_units": 5,
+            "demand_units": 4,
+            "fulfilled_units": 4,
+            "lost_units": 0,
+            "ending_inventory_units": 1,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0.2",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0.2"
+          },
+          {
+            "week": 5,
+            "scored": true,
+            "start_on_hand_units": 1,
+            "arrival_units": 0,
+            "available_units": 1,
+            "demand_units": 2,
+            "fulfilled_units": 1,
+            "lost_units": 1,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "1",
+            "total_cost_eur": "1"
+          },
+          {
+            "week": 6,
+            "scored": true,
+            "start_on_hand_units": 0,
+            "arrival_units": 0,
+            "available_units": 0,
+            "demand_units": 0,
+            "fulfilled_units": 0,
+            "lost_units": 0,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 3,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "0",
+            "total_cost_eur": "0"
+          },
+          {
+            "week": 7,
+            "scored": true,
+            "start_on_hand_units": 0,
+            "arrival_units": 0,
+            "available_units": 0,
+            "demand_units": 4,
+            "fulfilled_units": 0,
+            "lost_units": 4,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 3,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "4",
+            "total_cost_eur": "4"
+          },
+          {
+            "week": 8,
+            "scored": true,
+            "start_on_hand_units": 0,
+            "arrival_units": 3,
+            "available_units": 3,
+            "demand_units": 7,
+            "fulfilled_units": 3,
+            "lost_units": 4,
+            "ending_inventory_units": 0,
+            "in_transit_end_units": 0,
+            "holding_cost_eur": "0",
+            "lost_cost_eur": "4",
+            "total_cost_eur": "4"
+          }
+        ],
+        "totals": {
+          "scored_weeks": [3, 4, 5, 6, 7, 8],
+          "unscored_weeks": [1, 2],
+          "total_demand_units": 32,
+          "total_fulfilled_units": 14,
+          "total_lost_units": 18,
+          "scored_demand_units": 18,
+          "scored_fulfilled_units": 8,
+          "scored_lost_units": 10,
+          "ending_inventory_week_8_units": 0,
+          "total_holding_cost_eur": "0.2",
+          "total_lost_cost_eur": "10",
+          "total_cost_eur": "10.2",
+          "fill_rate": "0.4375",
+          "fill_rate_numerator_units": 14,
+          "fill_rate_denominator_units": 32,
+          "fill_rate_denominator_zero": false,
+          "fill_rate_note": "total_fulfilled_units 14 / total_demand_units 32 = 0.4375 (exact terminating decimal)",
+          "supply_check": {
+            "initial_on_hand_units": 2,
+            "initial_in_transit_units": 4,
+            "orders_total_units": 8,
+            "total_arrivals_units": 12,
+            "total_available_supply_units": 14,
+            "total_fulfilled_units": 14,
+            "ending_inventory_units": 0,
+            "conservation": "initial_on_hand 2 + total_arrivals 12 = 14 = fulfilled 14 + ending 0 (total_arrivals includes 4 initial in-transit units arriving week 1)"
+          },
+          "unscored_weeks_if_mistakenly_scored": {
+            "holding_cost_eur": "0.2",
+            "lost_cost_eur": "8",
+            "total_cost_eur": "8.2",
+            "total_with_mistake_eur": "18.4",
+            "note": "第1周末在库1件若误计持有 0.2 EUR，第2周丢单8件若误计 8 EUR；正确计分总成本为 10.2 EUR"
+          }
+        }
+      }
+    }
+  ],
+  "_notes": {
+    "synthetic": "本文件全部为合成数据（synthetic:fixture），store/product/combo 均为虚构；不含真实业务数据，未读取封存或桌面数据，未修改 checks/fixtures_vn2_sim/ 下只读夹具。",
+    "official_status": "NOT_VERIFIED_AGAINST_OFFICIAL_SIMULATOR；未运行官方模拟器或官方回放；4334 EUR 基准为 NOT_RUN。所有期望为手工合成推导，官方对照后如有差异以官方实际行为为准并同步修订。",
+    "field_descriptions": {
+      "rules": "所有场景共用：horizon_weeks=8；order_weeks=1..6 周初下单；lead_time_weeks=2（第X周初下单→第X+2周初到货；首单第1周→第3周，末单第6周→第8周）；scoring_weeks=3..8；持有 0.2 EUR/件周；丢单 1 EUR/件；在途不计持有；供应无限、固定 lead time、不设仓容上限；初始在途按到货周分桶并在该周初先于当周需求到货。",
+      "scenarios[].id": "场景标识；本文件含3个单店品组合场景：全零需求、大单到货周、初始在途第1周到货。",
+      "scenarios[].combo": "合成店品组合标识（SYN-COMBO/SYN-STORE/SYN-PRODUCT 均为虚构）。",
+      "scenarios[].input.initial_state.on_hand_units": "第1周开始前的期初在库（可售）件数。",
+      "scenarios[].input.initial_state.in_transit_buckets": "初始在途桶，按 arrival_week 分桶、quantity 为件数；在到货周初进入可用，不计持有成本。",
+      "scenarios[].input.orders_by_week": "第1-6周周初的下单量（非负整数），键为下单周；第X周初下单在第X+2周初到货；第7/8周无下单槽位。",
+      "scenarios[].input.demand_units_by_week": "第1-8周逐周实现的需求件数（非负整数）；第1-2周需求仍推进库存但成本不计分（期望成本为0）。",
+      "scenarios[].expected.arrivals_by_week": "每周初到货件数（初始在途桶 + 第1-6周订单按2周 lead time 到货）。",
+      "scenarios[].expected.arrival_sources": "非零到货周的来源明细（initial_in_transit_bucket / order_week_X 与件数），用于核对到货时点。",
+      "scenarios[].expected.in_transit_buckets_at_end_by_week": "每周末仍在途的桶（键为到货周、值为件数）；在途不计持有，仅用于核对时间与防止误计持有。",
+      "scenarios[].expected.weekly[]": "逐周手工期望：start_on_hand_units=上周期末在库（第1周取期初在库）；available_units=start_on_hand_units+arrival_units；fulfilled_units=min(demand_units, available_units)；lost_units=max(demand_units-available_units,0)；ending_inventory_units=available_units-fulfilled_units（>=0）；holding_cost_eur 与 lost_cost_eur 仅计分周（scored=true）计入，第1-2周为0；金额为十进制字符串 EUR。",
+      "scenarios[].expected.totals": "计分汇总、守恒核对与未计分周误计判别值；fill_rate 为8周总计履约/需求，null 表示分母为0。",
+      "scenarios[].expected.totals.fill_rate": "total_fulfilled_units / total_demand_units（8周合计）；total_demand_units=0 时 fill_rate 必须为 null（分母0），不得写 0 或 1，并附 numerator/denominator 与 fill_rate_denominator_zero 标志。"
+    },
+    "hand_calculation": [
+      "通用公式：available = 上周末在库 + 本周期初到货；fulfilled = min(demand, available)；lost = max(demand - available, 0)；ending = available - fulfilled；计分周(3-8) holding = ending * 0.2 EUR，lost_cost = lost * 1 EUR；第1-2周不计分，期望成本为0；在途不进入持有基数。",
+      "到货时序：第X周初下单→第X+2周初到货；第1周订单→第3周、第2周订单→第4周、第3周订单→第5周、第4周订单→第6周、第5周订单→第7周、第6周订单→第8周；初始在途桶按其 arrival_week 周初到货（场景3为第1周初到货，先于第1周需求）。",
+      "场景1 all_zero_demand_zero_fill_rate：期初在库5、无在途、无下单、8周需求全0。逐周 start=5, arrival=0, available=5, demand=0, fulfilled=0, lost=0, ending=5；第1-2周不计分成本0；第3-8周每周持有 5*0.2=1 EUR，合计 6*1=6 EUR；lost_cost=0；总分 6 EUR。fill_rate 分母 total_demand=0 → null（0/0 无定义）。若误计第1-2周持有，会多 2*1=2 EUR，总分变 8 EUR。",
+      "场景2 large_order_arrival_weeks：期初0、无在途；第1周初下单50→第3周初到货，第6周初下单40→第8周初到货；到货序列 0/0/50/0/0/0/0/40。W1-W2：start0, available0, demand0, ending0（不计分）。W3：available 0+50=50，demand12→fulfilled12, lost0, ending38，holding 38*0.2=7.6 EUR。W4：start38，demand10→ending28，holding 5.6 EUR。W5：start28，demand8→ending20，holding 4 EUR。W6：start20，demand6→ending14，周末在途40件（第8周到货）不计持有，holding 14*0.2=2.8 EUR。W7：start14，demand5→ending9，在途40不计持有，holding 1.8 EUR。W8：start9+arr40=49，demand59→fulfilled49, lost10, ending0，holding 0，lost_cost 10 EUR。合计 holding=7.6+5.6+4+2.8+1.8=21.8 EUR；lost_cost=10 EUR；总分 31.8 EUR；fill_rate=90/100=0.9。守恒：期初0+到货90=90=履约90+期末0。",
+      "场景3 initial_in_transit_week1：期初在库2 + 初始在途4于第1周初到货；订单 w2=5→w4、w6=3→w8；到货序列 4/0/0/5/0/0/0/3。W1（不计分）：available 2+4=6，demand5→fulfilled5, lost0, ending1；成本记0（若误计持有 1*0.2=0.2 EUR）。W2（不计分）：start1, demand9→fulfilled1, lost8, ending0；成本记0（若误计丢单 8 EUR）。W3（计分）：start0, demand1→fulfilled0, lost1, ending0；lost_cost 1 EUR。W4：start0+arr5=5，demand4→fulfilled4, lost0, ending1；holding 0.2 EUR。W5：start1, demand2→fulfilled1, lost1, ending0；lost_cost 1 EUR。W6：start0, demand0→ending0；成本0（周末在途3件不计持有）。W7：start0, demand4→fulfilled0, lost4, ending0；lost_cost 4 EUR。W8：start0+arr3=3，demand7→fulfilled3, lost4, ending0；lost_cost 4 EUR。合计 holding=0.2 EUR；计分 lost=1+1+4+4=10 EUR；总分 10.2 EUR；fill_rate=14/32=0.4375。若误计第1-2周：holding +0.2、lost +8，总成本变 18.4 EUR。守恒：期初在库2+到货12（含初始在途4）=14=履约14+期末0。",
+      "汇总核对：场景1 总分6 EUR；场景2 总分31.8 EUR（holding 21.8 + lost 10）；场景3 总分10.2 EUR（holding 0.2 + lost 10）；所有周 ending>=0，第8周末在途为空，fill_rate 分母为0场景（场景1）值为 null。"
+    ],
+    "edge_coverage": {
+      "all_zero_demand_zero_fill_rate": "全零需求组合：8周需求全0，fill_rate 分母0 -> null；验证持有成本仍计、未计分周排除。",
+      "large_order_arrival_weeks": "大单到货周：第1周初下单50件于第3周初到货、第6周初下单40件于第8周初到货；验证大单到货时点、大批库存持有成本与第8周大需求丢单。",
+      "initial_in_transit_week1": "初始在途第1周到货：初始在途桶 arrival_week=1 于第1周初到货并先于第1周需求可用；同时覆盖未计分周丢单/持有排除与计分周零需求。"
+    },
+    "assumptions_pending_official_check": [
+      "第1-2周需求按周实现但不计分（仅成本不计入总分）；P2 实现时须以官方模拟器/公开示例核对『不计分』的确切含义（库存/在途是否仍按周推进）。",
+      "初始在途桶可在第1周初到货（对应计划期开始前已在途）；官方初始在途分桶字段、允许的到货周范围及第1周初到货语义待核对。",
+      "持有成本按期末在库计且含第8周末；官方是否按周内平均库存或对第8周末未售库存计持有待核对。",
+      "fill_rate 定义为本夹具约定的8周总计 fulfilled/demand、分母0返回 null；官方指标定义、口径与零需求处理方式待核对。",
+      "金额使用十进制字符串表示 EUR；订单量为非负整数；第8周订单到货与需求先后顺序以官方实际时序为准。"
+    ]
+  }
+}

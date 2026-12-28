@@ -1,0 +1,23 @@
+{
+  "data_origin": "synthetic:platform_eval",
+  "label_source": "agent_authored_not_human_gold",
+  "scope": "generic_platform_rules_only_no_business",
+  "queries": [
+    {"id": "Q1", "query": "独立审批为什么不能自审", "gold": ["APPROVAL"]},
+    {"id": "Q2", "query": "tenant_id可以由客户端填写吗", "gold": ["AUTH"]},
+    {"id": "Q3", "query": "文档版本变化后旧引用还能用吗", "gold": ["RAG"]},
+    {"id": "Q4", "query": "取消运行和重启会重放工具吗", "gold": ["RUNTIME"]},
+    {"id": "Q5", "query": "反馈导出需要审核和评测吗", "gold": ["FLYWHEEL"]},
+    {"id": "Q6", "query": "旧LoRA能直接迁移并自动训练吗", "gold": ["MODELS"]},
+    {"id": "Q7", "query": "BM25与向量检索如何组合", "gold": ["RAG"]},
+    {"id": "Q8", "query": "SQLite等同于生产RLS吗", "gold": ["AUTH"]}
+  ],
+  "runtime": [
+    {"id": "R1", "message": "平台能力"},
+    {"id": "R2", "message": "echo synthetic test"},
+    {"id": "R3", "message": "独立审批为什么禁止自审？"},
+    {"id": "R4", "message": "知识检索如何核验引用？"},
+    {"id": "R5", "message": "运行超出预算怎么办？"},
+    {"id": "R6", "message": "执行真实业务下单"}
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "schema": "case-recall-result-v2",
+  "cases": 40,
+  "queries": 16,
+  "groups": {
+    "baseline": {
+      "positive": 0,
+      "positive_n": 0,
+      "scope_false": 0,
+      "scope_n": 0,
+      "query_false": 10,
+      "query_n": 16,
+      "wrong_hits": 10,
+      "degraded": 0,
+      "p95_ms": 206.009
+    },
+    "compact": {
+      "positive": 0,
+      "positive_n": 0,
+      "scope_false": 0,
+      "scope_n": 0,
+      "query_false": 10,
+      "query_n": 16,
+      "wrong_hits": 10,
+      "degraded": 0,
+      "p95_ms": 268.601
+    }
+  },
+  "records": [
+    {
+      "id": "stress-0-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 142.044
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 212.084
+      }
+    },
+    {
+      "id": "stress-0-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-0-applicable"
+        ],
+        "scores": [
+          4.805566
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 139.69
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-0-applicable"
+        ],
+        "scores": [
+          4.805566
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 139.144
+      }
+    },
+    {
+      "id": "stress-1-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 124.838
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 201.084
+      }
+    },
+    {
+      "id": "stress-1-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-1-applicable"
+        ],
+        "scores": [
+          4.552315
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 155.767
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-1-applicable"
+        ],
+        "scores": [
+          4.552315
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 139.504
+      }
+    },
+    {
+      "id": "stress-2-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 138.57
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 205.362
+      }
+    },
+    {
+      "id": "stress-2-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-2-applicable"
+        ],
+        "scores": [
+          4.584833
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 144.685
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-2-applicable"
+        ],
+        "scores": [
+          4.584833
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 140.039
+      }
+    },
+    {
+      "id": "stress-3-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 133.154
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 193.835
+      }
+    },
+    {
+      "id": "stress-3-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-3-applicable"
+        ],
+        "scores": [
+          4.688214
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 137.516
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-3-applicable"
+        ],
+        "scores": [
+          4.688214
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 141.912
+      }
+    },
+    {
+      "id": "stress-4-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [
+          "recall-v2-4-applicable"
+        ],
+        "scores": [
+          0.781384
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 163.742
+      },
+      "compact": {
+        "hits": [
+          "recall-v2-4-applicable"
+        ],
+        "scores": [
+          0.781384
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 153.658
+      }
+    },
+    {
+      "id": "stress-4-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-4-applicable"
+        ],
+        "scores": [
+          4.216665
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 143.119
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-4-applicable"
+        ],
+        "scores": [
+          4.216665
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 148.643
+      }
+    },
+    {
+      "id": "stress-5-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 154.289
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 268.601
+      }
+    },
+    {
+      "id": "stress-5-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-5-applicable"
+        ],
+        "scores": [
+          4.089034
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 168.348
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-5-applicable"
+        ],
+        "scores": [
+          4.089034
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 188.022
+      }
+    },
+    {
+      "id": "stress-6-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [
+          "recall-v2-6-applicable"
+        ],
+        "scores": [
+          2.810122
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 144.146
+      },
+      "compact": {
+        "hits": [
+          "recall-v2-6-applicable"
+        ],
+        "scores": [
+          2.810122
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 144.748
+      }
+    },
+    {
+      "id": "stress-6-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-6-applicable"
+        ],
+        "scores": [
+          4.710325
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 172.174
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-6-applicable"
+        ],
+        "scores": [
+          4.710325
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 206.009
+      }
+    },
+    {
+      "id": "stress-7-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 182.888
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 232.749
+      }
+    },
+    {
+      "id": "stress-7-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [
+          "recall-v2-7-applicable"
+        ],
+        "scores": [
+          4.291541
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 157.16
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-7-applicable"
+        ],
+        "scores": [
+          4.291541
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 158.228
+      }
+    }
+  ]
+}

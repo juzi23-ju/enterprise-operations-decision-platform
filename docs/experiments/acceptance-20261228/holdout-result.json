@@ -1,0 +1,500 @@
+{
+  "freeze_sha256": "12f0f1b86722216e0cf336b9e6bac25cd60e9e8a1d587c8d12f46ba8ccc453ae",
+  "scenarios": {
+    "base": {
+      "candidates": {
+        "ma13_cov3_sf0": {
+          "windows": [
+            {
+              "start_week": 134,
+              "total_cost": 8866.8,
+              "holding_cost": 3783.8,
+              "lost_cost": 5083.0,
+              "fill_rate": 0.7476793248945147,
+              "lost_units": 5083,
+              "ending_units": 2595,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.6160986692632245,
+              "mae": 3.4533410384829324,
+              "orders_total": 16559,
+              "initial_on_hand_total": 3887,
+              "demand_total": 20145
+            },
+            {
+              "start_week": 142,
+              "total_cost": 10194.6,
+              "holding_cost": 10015.6,
+              "lost_cost": 179.0,
+              "fill_rate": 0.9819973850950418,
+              "lost_units": 179,
+              "ending_units": 7870,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.8106282734664485,
+              "mae": 2.242648003082053,
+              "orders_total": 15918,
+              "initial_on_hand_total": 5309,
+              "demand_total": 9943
+            },
+            {
+              "start_week": 150,
+              "total_cost": 8590.6,
+              "holding_cost": 8444.6,
+              "lost_cost": 146.0,
+              "fill_rate": 0.9836175942549371,
+              "lost_units": 146,
+              "ending_units": 5941,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.6283317221378248,
+              "mae": 1.558066863576042,
+              "orders_total": 12729,
+              "initial_on_hand_total": 5019,
+              "demand_total": 8912
+            }
+          ],
+          "mean": {
+            "total_cost": 9217.333333333334,
+            "fill_rate": 0.9044314347481646,
+            "lost_units": 1802.6666666666667,
+            "holding_cost": 7414.666666666667,
+            "lost_cost": 1802.6666666666667
+          }
+        },
+        "official_seasonal_cov4_sf0": {
+          "windows": [
+            {
+              "start_week": 134,
+              "total_cost": 11350.8,
+              "holding_cost": 10157.8,
+              "lost_cost": 1193.0,
+              "fill_rate": 0.9407793497145693,
+              "lost_units": 1193,
+              "ending_units": 8361,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.5773621919584733,
+              "mae": 3.236216292989272,
+              "orders_total": 26215,
+              "initial_on_hand_total": 3887,
+              "demand_total": 20145
+            },
+            {
+              "start_week": 142,
+              "total_cost": 10478.0,
+              "holding_cost": 10215.0,
+              "lost_cost": 263.0,
+              "fill_rate": 0.9735492306145027,
+              "lost_units": 263,
+              "ending_units": 8307,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.6762182779020909,
+              "mae": 1.8707953080635753,
+              "orders_total": 16271,
+              "initial_on_hand_total": 5309,
+              "demand_total": 9943
+            },
+            {
+              "start_week": 150,
+              "total_cost": 12807.8,
+              "holding_cost": 12600.8,
+              "lost_cost": 207.0,
+              "fill_rate": 0.9767728904847397,
+              "lost_units": 207,
+              "ending_units": 11305,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.8378966786694937,
+              "mae": 2.0777226489433853,
+              "orders_total": 18032,
+              "initial_on_hand_total": 5019,
+              "demand_total": 8912
+            }
+          ],
+          "mean": {
+            "total_cost": 11545.533333333333,
+            "fill_rate": 0.9637004902712706,
+            "lost_units": 554.3333333333334,
+            "holding_cost": 10991.199999999999,
+            "lost_cost": 554.3333333333334
+          }
+        },
+        "naive_ma8_cov3_sf0": {
+          "windows": [
+            {
+              "start_week": 134,
+              "total_cost": 8859.8,
+              "holding_cost": 4032.8,
+              "lost_cost": 4827.0,
+              "fill_rate": 0.7603871928518243,
+              "lost_units": 4827,
+              "ending_units": 3117,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.6022027798461157,
+              "mae": 3.375452142459655,
+              "orders_total": 17337,
+              "initial_on_hand_total": 3887,
+              "demand_total": 20145
+            },
+            {
+              "start_week": 142,
+              "total_cost": 12784.8,
+              "holding_cost": 12630.8,
+              "lost_cost": 154.0,
+              "fill_rate": 0.9845117167856784,
+              "lost_units": 154,
+              "ending_units": 9177,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.8874836568440109,
+              "mae": 2.4552726766833612,
+              "orders_total": 17250,
+              "initial_on_hand_total": 5309,
+              "demand_total": 9943
+            },
+            {
+              "start_week": 150,
+              "total_cost": 6326.0,
+              "holding_cost": 6049.0,
+              "lost_cost": 277.0,
+              "fill_rate": 0.9689183123877917,
+              "lost_units": 277,
+              "ending_units": 4897,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.5388801615798923,
+              "mae": 1.3362548692264886,
+              "orders_total": 11554,
+              "initial_on_hand_total": 5019,
+              "demand_total": 8912
+            }
+          ],
+          "mean": {
+            "total_cost": 9323.533333333333,
+            "fill_rate": 0.9046057406750981,
+            "lost_units": 1752.6666666666667,
+            "holding_cost": 7570.866666666667,
+            "lost_cost": 1752.6666666666667
+          }
+        }
+      },
+      "frozen_vs_comparators": {
+        "official_seasonal_cov4_sf0": {
+          "cost_reduction_percent": 20.165374199546136,
+          "fill_rate_difference_percentage_points": -5.926905552310602,
+          "mean_lost_units_difference": 1248.3333333333335
+        },
+        "naive_ma8_cov3_sf0": {
+          "cost_reduction_percent": 1.1390531486632276,
+          "fill_rate_difference_percentage_points": -0.017430592693357116,
+          "mean_lost_units_difference": 50.0
+        }
+      }
+    },
+    "oos_uplift": {
+      "candidates": {
+        "ma13_cov3_sf0": {
+          "windows": [
+            {
+              "start_week": 134,
+              "total_cost": 8766.6,
+              "holding_cost": 3678.6,
+              "lost_cost": 5088.0,
+              "fill_rate": 0.7499631431519976,
+              "lost_units": 5088,
+              "ending_units": 2526,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.600570052582435,
+              "mae": 3.4003895381190787,
+              "orders_total": 16695,
+              "initial_on_hand_total": 3887,
+              "demand_total": 20349
+            },
+            {
+              "start_week": 142,
+              "total_cost": 10130.2,
+              "holding_cost": 9951.2,
+              "lost_cost": 179.0,
+              "fill_rate": 0.9821677625024905,
+              "lost_units": 179,
+              "ending_units": 7813,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.7942127607399548,
+              "mae": 2.2182269594623447,
+              "orders_total": 16013,
+              "initial_on_hand_total": 5309,
+              "demand_total": 10038
+            },
+            {
+              "start_week": 150,
+              "total_cost": 8561.0,
+              "holding_cost": 8415.0,
+              "lost_cost": 146.0,
+              "fill_rate": 0.9836962590731435,
+              "lost_units": 146,
+              "ending_units": 5912,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.6212171970965926,
+              "mae": 1.5478575403450159,
+              "orders_total": 12751,
+              "initial_on_hand_total": 5019,
+              "demand_total": 8955
+            }
+          ],
+          "mean": {
+            "total_cost": 9152.6,
+            "fill_rate": 0.9052757215758772,
+            "lost_units": 1804.3333333333333,
+            "holding_cost": 7348.266666666666,
+            "lost_cost": 1804.3333333333333
+          }
+        },
+        "official_seasonal_cov4_sf0": {
+          "windows": [
+            {
+              "start_week": 134,
+              "total_cost": 11238.2,
+              "holding_cost": 10043.2,
+              "lost_cost": 1195.0,
+              "fill_rate": 0.9412747555162416,
+              "lost_units": 1195,
+              "ending_units": 8285,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.5636925831262921,
+              "mae": 3.1915916455305835,
+              "orders_total": 26347,
+              "initial_on_hand_total": 3887,
+              "demand_total": 20349
+            },
+            {
+              "start_week": 142,
+              "total_cost": 10398.2,
+              "holding_cost": 10133.2,
+              "lost_cost": 265.0,
+              "fill_rate": 0.9736003187886033,
+              "lost_units": 265,
+              "ending_units": 8240,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.6634125642077473,
+              "mae": 1.852903539097765,
+              "orders_total": 16354,
+              "initial_on_hand_total": 5309,
+              "demand_total": 10038
+            },
+            {
+              "start_week": 150,
+              "total_cost": 12776.8,
+              "holding_cost": 12569.8,
+              "lost_cost": 207.0,
+              "fill_rate": 0.9768844221105528,
+              "lost_units": 207,
+              "ending_units": 11277,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.8312018766574835,
+              "mae": 2.071066445594815,
+              "orders_total": 18055,
+              "initial_on_hand_total": 5019,
+              "demand_total": 8955
+            }
+          ],
+          "mean": {
+            "total_cost": 11471.066666666668,
+            "fill_rate": 0.9639198321384659,
+            "lost_units": 555.6666666666666,
+            "holding_cost": 10915.4,
+            "lost_cost": 555.6666666666666
+          }
+        },
+        "naive_ma8_cov3_sf0": {
+          "windows": [
+            {
+              "start_week": 134,
+              "total_cost": 8761.0,
+              "holding_cost": 3928.0,
+              "lost_cost": 4833.0,
+              "fill_rate": 0.7624944714727997,
+              "lost_units": 4833,
+              "ending_units": 3048,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.5871603027175782,
+              "mae": 3.3244643850862547,
+              "orders_total": 17472,
+              "initial_on_hand_total": 3887,
+              "demand_total": 20349
+            },
+            {
+              "start_week": 142,
+              "total_cost": 12717.4,
+              "holding_cost": 12563.4,
+              "lost_cost": 154.0,
+              "fill_rate": 0.9846582984658299,
+              "lost_units": 154,
+              "ending_units": 9113,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.8712891014146245,
+              "mae": 2.433500278241514,
+              "orders_total": 17338,
+              "initial_on_hand_total": 5309,
+              "demand_total": 10038
+            },
+            {
+              "start_week": 150,
+              "total_cost": 6296.0,
+              "holding_cost": 6019.0,
+              "lost_cost": 277.0,
+              "fill_rate": 0.9690675600223339,
+              "lost_units": 277,
+              "ending_units": 4867,
+              "scored_weeks": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "wape": 0.533752093802345,
+              "mae": 1.3299248747913188,
+              "orders_total": 11575,
+              "initial_on_hand_total": 5019,
+              "demand_total": 8955
+            }
+          ],
+          "mean": {
+            "total_cost": 9258.133333333333,
+            "fill_rate": 0.9054067766536544,
+            "lost_units": 1754.6666666666667,
+            "holding_cost": 7503.466666666666,
+            "lost_cost": 1754.6666666666667
+          }
+        }
+      },
+      "frozen_vs_comparators": {
+        "official_seasonal_cov4_sf0": {
+          "cost_reduction_percent": 20.21143049759976,
+          "fill_rate_difference_percentage_points": -5.8644110562588665,
+          "mean_lost_units_difference": 1248.6666666666665
+        },
+        "naive_ma8_cov3_sf0": {
+          "cost_reduction_percent": 1.139898611671174,
+          "fill_rate_difference_percentage_points": -0.013105507777722014,
+          "mean_lost_units_difference": 49.666666666666515
+        }
+      }
+    }
+  },
+  "completed_utc": "2026-12-27T18:45:52.236768+00:00"
+}

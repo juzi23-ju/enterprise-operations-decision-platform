@@ -1,0 +1,80 @@
+{
+  "source": "synthetic:smoke_fixture",
+  "transport": "ASGI TestClient in process; not production network or load capacity",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "params": {
+    "baseline_id": "naive_ma8_cov3_sf0",
+    "candidate_id": "ma13_cov3_sf0",
+    "window_start": 62
+  },
+  "stages": [
+    {
+      "workers": 1,
+      "requests": 24,
+      "exact_matches": 24,
+      "p50_ms": 6.55,
+      "p95_ms": 7.55,
+      "requests_per_second": 148.78
+    },
+    {
+      "workers": 4,
+      "requests": 24,
+      "exact_matches": 24,
+      "p50_ms": 17.59,
+      "p95_ms": 28.58,
+      "requests_per_second": 212.47
+    },
+    {
+      "workers": 8,
+      "requests": 24,
+      "exact_matches": 24,
+      "p50_ms": 37.32,
+      "p95_ms": 59.99,
+      "requests_per_second": 204.45
+    },
+    {
+      "workers": 16,
+      "requests": 24,
+      "exact_matches": 24,
+      "p50_ms": 64.73,
+      "p95_ms": 72.9,
+      "requests_per_second": 203.91
+    }
+  ],
+  "business_table_rows_before": {
+    "vn2_proposals": 0,
+    "vn2_executions": 0,
+    "vn2_budget_ledger": 0,
+    "vn2_execution_effects": 0
+  },
+  "business_table_rows_after": {
+    "vn2_proposals": 0,
+    "vn2_executions": 0,
+    "vn2_budget_ledger": 0,
+    "vn2_execution_effects": 0
+  },
+  "cross_tenant_and_holdout_rejected": true,
+  "baseline": {
+    "total_cost": "41.2",
+    "fill_rate": 1.0,
+    "lost_units": 0,
+    "ending_units": 31
+  },
+  "candidate": {
+    "total_cost": "41",
+    "fill_rate": 1.0,
+    "lost_units": 0,
+    "ending_units": 31
+  },
+  "delta": {
+    "total_cost": "-0.2",
+    "holding_cost": "-0.2",
+    "lost_cost": "0",
+    "lost_units": 0,
+    "ending_units": 0,
+    "orders_total": 0,
+    "fill_rate_pp": 0.0
+  },
+  "alerts": []
+}

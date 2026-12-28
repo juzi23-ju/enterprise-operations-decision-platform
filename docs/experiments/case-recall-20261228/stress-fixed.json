@@ -1,0 +1,471 @@
+{
+  "schema": "case-recall-result-v2",
+  "cases": 40,
+  "queries": 16,
+  "groups": {
+    "baseline": {
+      "positive": 0,
+      "positive_n": 0,
+      "scope_false": 0,
+      "scope_n": 0,
+      "query_false": 10,
+      "query_n": 16,
+      "wrong_hits": 10,
+      "degraded": 0,
+      "p95_ms": 169.883
+    },
+    "compact": {
+      "positive": 0,
+      "positive_n": 0,
+      "scope_false": 0,
+      "scope_n": 0,
+      "query_false": 0,
+      "query_n": 16,
+      "wrong_hits": 0,
+      "degraded": 0,
+      "p95_ms": 198.38
+    }
+  },
+  "records": [
+    {
+      "id": "stress-0-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 150.686
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 30.286
+      }
+    },
+    {
+      "id": "stress-0-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 35.514
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-0-applicable"
+        ],
+        "scores": [
+          4.805566
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 153.173
+      }
+    },
+    {
+      "id": "stress-1-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 132.267
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 36.994
+      }
+    },
+    {
+      "id": "stress-1-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 32.654
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-1-applicable"
+        ],
+        "scores": [
+          4.552315
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 147.205
+      }
+    },
+    {
+      "id": "stress-2-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 169.883
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 41.428
+      }
+    },
+    {
+      "id": "stress-2-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 39.588
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-2-applicable"
+        ],
+        "scores": [
+          4.584833
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 138.976
+      }
+    },
+    {
+      "id": "stress-3-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 143.805
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 32.771
+      }
+    },
+    {
+      "id": "stress-3-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 35.43
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-3-applicable"
+        ],
+        "scores": [
+          4.688214
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 141.14
+      }
+    },
+    {
+      "id": "stress-4-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [
+          "recall-v2-4-applicable"
+        ],
+        "scores": [
+          0.781384
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 134.265
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 34.996
+      }
+    },
+    {
+      "id": "stress-4-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 33.053
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-4-applicable"
+        ],
+        "scores": [
+          4.216665
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 152.071
+      }
+    },
+    {
+      "id": "stress-5-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 134.274
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "compact_scope_retry",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 198.38
+      }
+    },
+    {
+      "id": "stress-5-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 38.057
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-5-applicable"
+        ],
+        "scores": [
+          4.089034
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 136.371
+      }
+    },
+    {
+      "id": "stress-6-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [
+          "recall-v2-6-applicable"
+        ],
+        "scores": [
+          2.810122
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 138.556
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 37.651
+      }
+    },
+    {
+      "id": "stress-6-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 33.288
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-6-applicable"
+        ],
+        "scores": [
+          4.710325
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 137.78
+      }
+    },
+    {
+      "id": "stress-7-0",
+      "gold": null,
+      "category": "query_negative",
+      "baseline": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": true,
+        "reason": "below_threshold",
+        "degraded": false,
+        "ms": 136.893
+      },
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_outside_case_domain",
+        "degraded": false,
+        "ms": 26.162
+      }
+    },
+    {
+      "id": "stress-7-1",
+      "gold": null,
+      "category": "query_negative",
+      "compact": {
+        "hits": [],
+        "scores": [],
+        "eligible": 1,
+        "path": "query_guard",
+        "abstain": true,
+        "reason": "query_entity_conflict",
+        "degraded": false,
+        "ms": 36.942
+      },
+      "baseline": {
+        "hits": [
+          "recall-v2-7-applicable"
+        ],
+        "scores": [
+          4.291541
+        ],
+        "eligible": 1,
+        "path": "raw",
+        "abstain": false,
+        "reason": null,
+        "degraded": false,
+        "ms": 160.163
+      }
+    }
+  ]
+}

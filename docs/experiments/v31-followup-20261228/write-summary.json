@@ -1,0 +1,154 @@
+{
+  "baseline": {
+    "sha256": "6d3d025751b506e73a5c0061c5bc38908725a79eeb815273973f5f729a7d660f",
+    "batches": 72,
+    "requests": 6660,
+    "cases": {
+      "after_effect": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 1110
+        },
+        "db_match": 12,
+        "max_p95_ms": 1839.598
+      },
+      "budget": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 228,
+          "409:insufficient_synthetic_budget": 882
+        },
+        "db_match": 12,
+        "max_p95_ms": 2643.589
+      },
+      "cross_tenant": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 555,
+          "404:proposal_not_found": 555
+        },
+        "db_match": 12,
+        "max_p95_ms": 1270.7
+      },
+      "duplicate_approval": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "409:invalid_approval_transition": 1098,
+          "200:ok": 12
+        },
+        "db_match": 12,
+        "max_p95_ms": 2980.625
+      },
+      "duplicate_execute": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 1110
+        },
+        "db_match": 12,
+        "max_p95_ms": 2477.844
+      },
+      "stale": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "409:stale_state_version": 1110
+        },
+        "db_match": 12,
+        "max_p95_ms": 1280.548,
+        "reject_status_counts": {
+          "409": 12
+        },
+        "final_balances": {
+          "94.75": 12
+        }
+      }
+    },
+    "platform": {
+      "scope": "synthetic SQLite, in-process single ASGI app, no network/model",
+      "python": "3.12.16",
+      "sqlite": "3.54.1",
+      "cpu_count": 24
+    }
+  },
+  "fixed": {
+    "sha256": "79a7d9a1fc0efe67d47948d829d3186d47fcf915b5d30eb334b4f3ea1f6e67da",
+    "batches": 72,
+    "requests": 6660,
+    "cases": {
+      "after_effect": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 1110
+        },
+        "db_match": 12,
+        "max_p95_ms": 1414.25
+      },
+      "budget": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 228,
+          "409:insufficient_synthetic_budget": 882
+        },
+        "db_match": 12,
+        "max_p95_ms": 2503.175
+      },
+      "cross_tenant": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 555,
+          "404:proposal_not_found": 555
+        },
+        "db_match": 12,
+        "max_p95_ms": 977.181
+      },
+      "duplicate_approval": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "409:invalid_approval_transition": 1098,
+          "200:ok": 12
+        },
+        "db_match": 12,
+        "max_p95_ms": 3286.147
+      },
+      "duplicate_execute": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "200:ok": 1110
+        },
+        "db_match": 12,
+        "max_p95_ms": 2429.113
+      },
+      "stale": {
+        "batches": 12,
+        "requests": 1110,
+        "outcomes": {
+          "409:stale_state_version": 1110
+        },
+        "db_match": 12,
+        "max_p95_ms": 1262.558,
+        "reject_status_counts": {
+          "200": 12
+        },
+        "final_balances": {
+          "100.00": 12
+        }
+      }
+    },
+    "platform": {
+      "scope": "synthetic SQLite, in-process single ASGI app, no network/model",
+      "python": "3.12.16",
+      "sqlite": "3.54.1",
+      "cpu_count": 24
+    }
+  }
+}

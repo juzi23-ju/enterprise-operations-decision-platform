@@ -1,0 +1,10 @@
+{
+  "docs/experiments/v31-unified-20261228/comparison/hybrid.jsonl": "91efdd2c6c3948aceca1e2c7060af593fe74727dfcf9c11d81607e4e21b1505a",
+  "docs/experiments/v31-unified-20261228/comparison/matrix.jsonl": "ac87583657f8158968afc5cc09811989cc9c7079f540897e2ca6313bdb1dc480",
+  "docs/experiments/v31-unified-20261228/comparison/summary.json": "77dcb1a0f263b441969e058e35cc1690e2f764398b1f0671fea7bccb08aee002",
+  "docs/experiments/v31-unified-20261228/paired.jsonl": "1a3522289708d0ad2f317732f59844d37b046c6309cf419e5497f9cf3f9769d1",
+  "docs/experiments/v31-unified-20261228/summary.json": "2e376ad2895ca8c3fbbc136f9254cd2004ca3adc0cd75a94e93b4883d74aa597",
+  "docs/experiments/v32-20261228/ablation.jsonl": "13e7b4b4f31dcef0f0d3da64ef4a44bc285cdd682ff922e60ea2cd039c4d6c16",
+  "docs/experiments/v32-20261228/rag.jsonl": "0a04b703cc291075595f40edc4822223516a25cfcc89cbc65b116103b0100752",
+  "docs/experiments/v32-20261228/summary.json": "7f3e6e5f8723c2e18ffe07ff79ddc16dcea0e6fe717a2aa94e8936ebf0f4b92d"
+}

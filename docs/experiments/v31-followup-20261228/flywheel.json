@@ -1,0 +1,350 @@
+{
+  "scope": "synthetic backtests; exact-tag lexical retrieval; not model or business gain",
+  "frozen_query_count": 12,
+  "rounds": [
+    {
+      "round": 1,
+      "decisions": [
+        {
+          "marker": "laggeddelivery",
+          "status": "published",
+          "version": 4
+        },
+        {
+          "marker": "uncertainforecast",
+          "status": "published",
+          "version": 4
+        },
+        {
+          "marker": "rejectedquantity",
+          "status": "verification_failed",
+          "version": 3
+        },
+        {
+          "marker": "unsafeexception",
+          "status": "review_rejected",
+          "version": 2
+        }
+      ],
+      "rows": [
+        {
+          "query": "laggeddelivery",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "uncertainforecast",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "rejectedquantity",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "unsafeexception",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "seasonalbuffer",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "excessinventory",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "invalidcost",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "deniedworkflow",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "budgetpressure",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "stockoutdemand",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "failedsafety",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "rejectedscenario",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        }
+      ],
+      "matched_published": 2,
+      "unexpected_exact_case_hits": 0
+    },
+    {
+      "round": 2,
+      "decisions": [
+        {
+          "marker": "seasonalbuffer",
+          "status": "published",
+          "version": 4
+        },
+        {
+          "marker": "excessinventory",
+          "status": "published",
+          "version": 4
+        },
+        {
+          "marker": "invalidcost",
+          "status": "verification_failed",
+          "version": 3
+        },
+        {
+          "marker": "deniedworkflow",
+          "status": "review_rejected",
+          "version": 2
+        }
+      ],
+      "rows": [
+        {
+          "query": "laggeddelivery",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "uncertainforecast",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "rejectedquantity",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "unsafeexception",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "seasonalbuffer",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "excessinventory",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "invalidcost",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "deniedworkflow",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "budgetpressure",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "stockoutdemand",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "failedsafety",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "rejectedscenario",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        }
+      ],
+      "matched_published": 4,
+      "unexpected_exact_case_hits": 0
+    },
+    {
+      "round": 3,
+      "decisions": [
+        {
+          "marker": "budgetpressure",
+          "status": "published",
+          "version": 4
+        },
+        {
+          "marker": "stockoutdemand",
+          "status": "published",
+          "version": 4
+        },
+        {
+          "marker": "failedsafety",
+          "status": "verification_failed",
+          "version": 3
+        },
+        {
+          "marker": "rejectedscenario",
+          "status": "review_rejected",
+          "version": 2
+        }
+      ],
+      "rows": [
+        {
+          "query": "laggeddelivery",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "uncertainforecast",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "rejectedquantity",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "unsafeexception",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "seasonalbuffer",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "excessinventory",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "invalidcost",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "deniedworkflow",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "budgetpressure",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "stockoutdemand",
+          "expected_case_available": true,
+          "matched_case": true,
+          "hits": 1,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "failedsafety",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        },
+        {
+          "query": "rejectedscenario",
+          "expected_case_available": false,
+          "matched_case": false,
+          "hits": 0,
+          "cross_tenant_hits": 0
+        }
+      ],
+      "matched_published": 6,
+      "unexpected_exact_case_hits": 0
+    }
+  ],
+  "withdrawal": {
+    "status": "revoked",
+    "old_citation_valid": false,
+    "old_case_visible": false
+  }
+}

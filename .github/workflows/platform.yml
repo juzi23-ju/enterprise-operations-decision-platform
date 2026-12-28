@@ -1,0 +1,58 @@
+name: Operations platform
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      OPS_EXECUTOR: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest checks
+      - run: uv run --frozen ruff check app operations checks scripts
+      - run: uv run --frozen ruff format --check app operations checks scripts
+      - run: node --check operations/static/app.js
+      - run: node --test tests/ui/platform.test.cjs
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_PASSWORD: ci-ephemeral-db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      XY_PG_INTEGRATION: "1"
+      OPS_EXECUTOR: local
+      OPS_POSTGRES_DSN: postgresql://ops_app:ci-ephemeral-app@127.0.0.1:5432/postgres
+      OPS_POSTGRES_MAINTENANCE_DSN: postgresql://postgres:ci-ephemeral-db@127.0.0.1:5432/postgres
+      XY_PG_MIGRATE_DSN: postgresql://ops_app:ci-ephemeral-app@127.0.0.1:5432/xy_migrate
+      XY_PG_MIGRATE_OWNER_DSN: postgresql://postgres:ci-ephemeral-db@127.0.0.1:5432/xy_migrate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --group postgres
+      - name: Prepare isolated fixture roles
+        run: |
+          uv run --frozen --group postgres python - <<'PY'
+          import os, psycopg
+          with psycopg.connect(os.environ["OPS_POSTGRES_MAINTENANCE_DSN"], autocommit=True) as db:
+              db.execute("CREATE ROLE ops_app LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB PASSWORD 'ci-ephemeral-app'")
+              db.execute("CREATE DATABASE xy_migrate")
+          PY
+      - run: uv run --frozen --group postgres pytest -q checks/test_postgres_contract.py checks/test_postgres_platform_integration.py checks/test_postgres_migration.py
